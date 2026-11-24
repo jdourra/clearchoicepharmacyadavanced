@@ -4,18 +4,19 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/clinical-seo"
+import { PARTNER_COMPOUNDING_PHARMACIES, PARTNER_COMPOUNDING_ROUTE } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: { absolute: "Compounded Medications | Clear Choice Pharmacy" },
+  title: { absolute: "Partner Pharmacies | Clear Choice Pharmacy" },
   description:
-    "Clear Choice Pharmacy is licensed in Michigan only and does not compound or dispense compounded medications. Ola Health reviews those intakes. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses 503A prescriptions.",
+    "Clear Choice Pharmacy does not compound any medication. Ola Health reviews compounded-medication intakes. RxAve routes an approved prescription to Vios Compounding Pharmacy, MediVera Compounding Pharmacy, or The Pharmacy Hub.",
   alternates: { canonical: `${SITE_URL}/compounding` },
 }
 
 export default function CompoundingPage() {
   const breadcrumbs = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Compounding", path: "/compounding" },
+    { name: "Partner pharmacies", path: "/compounding" },
   ])
 
   return (
@@ -26,16 +27,30 @@ export default function CompoundingPage() {
         <section className="border-b bg-slate-50">
           <div className="container max-w-3xl mx-auto px-4 py-12 md:py-16">
             <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-2">Pharmacy services</p>
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">Compounded medications</h1>
+            <h1 className="text-3xl md:text-4xl font-bold mb-4">Partner compounding pharmacies</h1>
             <p className="text-muted-foreground leading-relaxed">
-              Clear Choice Pharmacy is licensed in Michigan only. It does not compound or dispense compounded
-              medications. Ola Health reviews the intake. If treatment is approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the 503A
-              prescription, including semaglutide, tirzepatide, ED troches, and hormone therapy.
+              Clear Choice Pharmacy does not compound any medication. Ola Health reviews the intake. {PARTNER_COMPOUNDING_ROUTE} This
+              covers semaglutide, tirzepatide, ED troches, and hormone therapy.
             </p>
           </div>
         </section>
 
         <section className="container max-w-3xl mx-auto px-4 py-12 space-y-8">
+          <div>
+            <h2 className="text-xl font-bold mb-3">Pharmacies that compound these medications</h2>
+            <ul className="space-y-4 text-sm text-muted-foreground">
+              {PARTNER_COMPOUNDING_PHARMACIES.map((pharmacy) => (
+                <li key={pharmacy.name}>
+                  <p className="font-medium text-foreground">{pharmacy.name}</p>
+                  <p>
+                    {pharmacy.street}, {pharmacy.city}, {pharmacy.state} {pharmacy.zip}
+                  </p>
+                  <p>{pharmacy.phone}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div>
             <h2 className="text-xl font-bold mb-3">What compounding means</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -53,8 +68,8 @@ export default function CompoundingPage() {
               <Link href="/weight-loss" className="text-primary hover:underline">
                 medical weight loss program
               </Link>
-              , Ola Health reviews the intake. If a prescription is approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the semaglutide or
-              tirzepatide. Clear Choice Pharmacy does not compound or dispense those vials. Learn
+              , Ola Health reviews the intake. If a prescription is approved, RxAve routes it to Vios Compounding Pharmacy, MediVera Compounding Pharmacy, or The Pharmacy Hub. That pharmacy compounds, dispenses, and ships the semaglutide or
+              tirzepatide. Clear Choice Pharmacy does not compound those vials. Learn
               more about{" "}
               <Link href="/weight-loss/semaglutide" className="text-primary hover:underline">
                 Semaglutide kits
@@ -70,7 +85,7 @@ export default function CompoundingPage() {
           <div>
             <h2 className="text-xl font-bold mb-3">Other compounded services</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              ED troches are handled the same way as weight loss: Ola Health reviews the intake and RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses the prescription. See{" "}
+              ED troches are handled the same way as weight loss: Ola Health reviews the intake and RxAve routes an approved prescription to one of the partner pharmacies above, which compounds and dispenses it. See{" "}
               <Link href="/mens-health" className="text-primary hover:underline">
                 sildenafil and tadalafil
               </Link>

@@ -188,8 +188,8 @@ export default function RootLayout({
         },
         {
           "@type": "OfferCatalog",
-          name: "Compounding",
-          description: "Patient-specific compounded medications are reviewed by Ola Health. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships it. Clear Choice Pharmacy does not compound or dispense them.",
+          name: "Partner compounding pharmacies",
+          description: "Patient-specific compounded medications are reviewed by Ola Health. RxAve routes an approved prescription to Vios Compounding Pharmacy, MediVera Compounding Pharmacy, or The Pharmacy Hub. That pharmacy compounds, dispenses, and ships it. Clear Choice Pharmacy does not compound any medication.",
           url: `${SITE_URL}/compounding`,
         },
         {
@@ -239,7 +239,7 @@ export default function RootLayout({
       "Tirzepatide",
       "Medical weight loss",
       "GLP-1 weight management",
-      "Compounding pharmacy",
+      "Partner compounding pharmacies",
     ],
   }
 

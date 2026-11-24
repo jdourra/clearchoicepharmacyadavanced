@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Start Your Intake | ED Troches | Clear Choice Pharmacy",
-    description: "Secure intake for custom compounded ED troches. Transparent pricing and discreet delivery.",
+    description: "Secure intake for compounded ED troches. A partner pharmacy compounds and ships an approved prescription.",
     url: `${SITE_URL}/mens-health/start`,
     type: "website",
   },

@@ -5,10 +5,10 @@ import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/clinical-seo"
 import { PHARMACY_PHONE_DISPLAY, PHARMACY_PHONE_TEL_HREF } from "@/lib/phone"
-import { LEGAL_BUSINESS_NAME, MICHIGAN_PHARMACY_LICENSE } from "@/lib/site-config"
+import { LEGAL_BUSINESS_NAME, MICHIGAN_PHARMACY_LICENSE, PARTNER_COMPOUNDING_PHARMACY_LIST } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: { absolute: "About Clear Choice Pharmacy | Medical Weight Loss & Compounding in Westland, MI" },
+  title: { absolute: "About Clear Choice Pharmacy | Westland, MI" },
   description:
     `${LEGAL_BUSINESS_NAME}, doing business as Clear Choice Pharmacy in Westland, Michigan. Michigan pharmacy license ${MICHIGAN_PHARMACY_LICENSE}.`,
   alternates: { canonical: `${SITE_URL}/about` },
@@ -32,8 +32,8 @@ export default function AboutPage() {
             <p className="text-muted-foreground leading-relaxed">
               {LEGAL_BUSINESS_NAME} does business as Clear Choice Pharmacy in Westland, Michigan. Michigan pharmacy
               license {MICHIGAN_PHARMACY_LICENSE}. Clear Choice is licensed in Michigan only and does
-              not compound or dispense compounded medications. Weight loss, hormone therapy, and ED medication are
-              reviewed by Ola Health. If treatment is approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the compounded prescription.
+              not compound any medication. Weight loss, hormone therapy, and ED medication are
+              reviewed by Ola Health. If treatment is approved, RxAve routes the prescription to {PARTNER_COMPOUNDING_PHARMACY_LIST}. That pharmacy compounds, dispenses, and ships it.
             </p>
           </div>
         </section>
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               From 8276 Merriman Rd we fill non-compounded prescriptions for Michigan patients. Compounded medications,
               including semaglutide and tirzepatide, are not prepared or shipped from this pharmacy. Ola Health reviews
-              those intakes, and RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses the prescription.
+              those intakes, and RxAve routes an approved prescription to {PARTNER_COMPOUNDING_PHARMACY_LIST}.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Primary clinical focus on this site:{" "}
@@ -57,7 +57,7 @@ export default function AboutPage() {
               </Link>
               ,{" "}
               <Link href="/compounding" className="text-primary hover:underline">
-                compounding
+                partner pharmacies
               </Link>
               ,{" "}
               <Link href="/mens-health" className="text-primary hover:underline">
@@ -71,8 +71,8 @@ export default function AboutPage() {
             <h2 className="text-xl font-bold mb-3">Pharmacy vs prescribing clinician</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Ola Health reviews a weight-loss, hormone, or ED intake and decides whether a prescription is appropriate.
-              If it is approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the compounded medication. Clear Choice Pharmacy collects the
-              intake and the payment and does not compound or dispense compounded medication. Non-compounded
+              If it is approved, RxAve routes the prescription to {PARTNER_COMPOUNDING_PHARMACY_LIST}, which compounds, dispenses, and ships the medication. Clear Choice Pharmacy collects the
+              intake and the payment and does not compound any medication. Non-compounded
               prescriptions we fill are dispensed to Michigan patients under Michigan pharmacy license 5301013716.
             </p>
           </div>

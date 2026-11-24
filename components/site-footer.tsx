@@ -95,7 +95,7 @@ export function SiteFooter() {
                 Low cost prescription drugs
               </Link>
               <Link href="/compounding" className="text-muted-foreground hover:text-foreground transition-colors">
-                Compounding
+                Partner pharmacies
               </Link>
               <Link href="/mens-health" className="text-muted-foreground hover:text-foreground transition-colors">
                 Men&apos;s health

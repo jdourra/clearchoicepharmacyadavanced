@@ -99,7 +99,7 @@ function TabletCard({
 
 export function CashPayEdTabletsSection({
   heading = "Low Cost ED Tablets (Generic Cialis & Viagra)",
-  subheading = "Cash-pay Sildenafil and Tadalafil tablets—Drug Cost + 15% + $5. Separate from our compounded troche programs.",
+  subheading = "Cash-pay Sildenafil and Tadalafil tablets—Drug Cost + 15% + $5. Separate from compounded troches, which a partner pharmacy compounds.",
 }: {
   heading?: string
   subheading?: string

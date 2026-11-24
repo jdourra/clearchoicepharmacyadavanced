@@ -60,7 +60,7 @@ const STEPS = [
   {
     step: 3,
     title: "Pharmacy Preparation",
-    description: "If approved, your eRx is sent to Clear Choice Pharmacy in Westland, MI to compound your IV bag.",
+    description: "If approved, the prescription is routed to a partner compounding pharmacy, which compounds the IV bag.",
   },
   {
     step: 4,
@@ -83,7 +83,7 @@ const VIAL_STEPS = [
   {
     step: 3,
     title: "Pharmacy Compounding",
-    description: "If approved, Clear Choice Pharmacy prepares your 30-day kit with supplies.",
+    description: "If approved, a partner compounding pharmacy prepares the 30-day kit with supplies.",
   },
   {
     step: 4,

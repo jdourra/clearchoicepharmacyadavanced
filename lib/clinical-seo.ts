@@ -19,7 +19,7 @@ export const SITE_NAV_LINKS = [
   { name: "Weight Loss Medications", path: "/weight-loss/medications" },
   { name: "Weight Loss FAQ", path: "/weight-loss/faq" },
   { name: "Low Cost Prescription Drugs", path: "/prescriptions" },
-  { name: "Compounding", path: "/compounding" },
+  { name: "Partner pharmacies", path: "/compounding" },
   { name: "Tadalafil & Sildenafil", path: "/mens-health" },
   { name: "About", path: "/about" },
   { name: "Contact", path: "/contact" },

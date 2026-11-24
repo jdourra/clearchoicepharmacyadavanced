@@ -10,14 +10,14 @@ import { SITE_URL } from "@/lib/clinical-seo"
 export const metadata: Metadata = {
   title: "Pharmacy Services | Medical Weight Loss, Prescriptions & More",
   description:
-    "Medical weight loss and GLP-1 care, plus low cost prescriptions, compounding, and men's health—Clear Choice Pharmacy, Westland, MI.",
+    "Medical weight loss and GLP-1 care, low-cost prescriptions, and men's health. Partner pharmacies compound the medications. Clear Choice Pharmacy, Westland, MI, does not.",
   alternates: {
     canonical: `${SITE_URL}/services`,
   },
   openGraph: {
     title: "Pharmacy Services | Clear Choice Pharmacy",
     description:
-      "Medical weight management and GLP-1 care, plus prescriptions, compounding, and ED medications from Clear Choice Pharmacy in Westland, MI.",
+      "Medical weight management, prescriptions, and ED medications. Compounded medications come from partner pharmacies, not from Clear Choice Pharmacy in Westland, MI.",
     url: `${SITE_URL}/services`,
     type: "website",
   },
@@ -44,8 +44,7 @@ export default function ServicesPage() {
               <Link href="/weight-loss" className="text-primary hover:underline">
                 medical weight loss and GLP-1 care
               </Link>
-              . Ola Health reviews those intakes, and RxAve routes an approved prescription to a licensed
-              compounding pharmacy. Non-compounded prescriptions that Clear Choice Pharmacy dispenses itself are for
+              . Ola Health reviews those intakes, and RxAve routes an approved prescription to Vios Compounding Pharmacy, MediVera Compounding Pharmacy, or The Pharmacy Hub. Clear Choice Pharmacy does not compound any medication. Non-compounded prescriptions that Clear Choice Pharmacy dispenses itself are for
               Michigan patients.
             </p>
             <p className="text-sm text-muted-foreground">
@@ -55,7 +54,7 @@ export default function ServicesPage() {
               </Link>{" "}
               or{" "}
               <Link href="/compounding" className="text-primary hover:underline">
-                learn about compounding
+                see the partner pharmacies
               </Link>
               .
             </p>

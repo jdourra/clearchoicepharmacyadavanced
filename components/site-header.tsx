@@ -65,7 +65,7 @@ export function SiteHeader() {
     { href: "/prescriptions", label: "Low cost prescriptions" },
     { href: "/medications", label: "See how much your medications cost" },
     { href: "/pricing", label: "How pricing works" },
-    { href: "/compounding", label: "Compounding pharmacy" },
+    { href: "/compounding", label: "Partner pharmacies" },
   ]
 
   const weightLossLinks = [
@@ -80,7 +80,7 @@ export function SiteHeader() {
   const clinicalLinks = [
     { href: "/services", label: "All services" },
     { href: "/prescriptions", label: "Low cost prescription drugs" },
-    { href: "/compounding", label: "Compounding" },
+    { href: "/compounding", label: "Partner pharmacies" },
     { href: "/mens-health", label: "Men's health (ED)" },
     { href: "/about", label: "About us" },
     { href: "/contact", label: "Contact" },
