@@ -49,30 +49,9 @@ export const FULFILLMENT_PHARMACY = "RxAve"
 
 /** Compounding pharmacies RxAve uses for Clear Choice patients. Clear Choice does not compound. */
 export const PARTNER_COMPOUNDING_PHARMACIES = [
-  {
-    name: "Vios Compounding Pharmacy",
-    street: "31035 Schoolcraft Rd",
-    city: "Livonia",
-    state: "MI",
-    zip: "48150",
-    phone: "(800) 518-9831",
-  },
-  {
-    name: "MediVera Compounding Pharmacy",
-    street: "5225 Crooks Rd",
-    city: "Troy",
-    state: "MI",
-    zip: "48083",
-    phone: "(877) 531-1147",
-  },
-  {
-    name: "The Pharmacy Hub",
-    street: "15600 NW 15th Ave, Ste C",
-    city: "Miami Gardens",
-    state: "FL",
-    zip: "33169",
-    phone: "(305) 731-2318",
-  },
+  { name: "Vios Compounding Pharmacy", city: "Livonia", state: "MI" },
+  { name: "MediVera Compounding Pharmacy", city: "Troy", state: "MI" },
+  { name: "The Pharmacy Hub", city: "Miami Gardens", state: "FL" },
 ] as const
 
 export const PARTNER_COMPOUNDING_PHARMACY_LIST =

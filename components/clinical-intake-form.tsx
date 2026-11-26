@@ -1674,8 +1674,8 @@ export function ClinicalIntakeForm({
               />
               <Label htmlFor="agreeToTelehealth" className="font-normal text-sm cursor-pointer">
                 {requiresSyncVisit(formData.state)
-                  ? "I consent to a live video visit and understand a physician will review my information during that visit *"
-                  : "I consent to asynchronous telemedicine services and understand a physician will review my information remotely *"}
+                  ? "I consent to a live video visit and understand a physician will review my information during that visit. *"
+                  : "I consent to telemedicine. Some states and some services require a live video visit before a prescription can be issued. *"}
               </Label>
             </div>
             

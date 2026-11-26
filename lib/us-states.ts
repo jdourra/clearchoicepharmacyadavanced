@@ -120,11 +120,8 @@ export function offeredSyncVisitStateNames(): string[] {
   ).map(stateListLabel)
 }
 
-export const LIVE_VIDEO_VISIT_NOTE = (() => {
-  const names = offeredSyncVisitStateNames()
-  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}` : names.join("")
-  return `${list} require a live video visit for weight loss, hormone therapy, and ED medication.`
-})()
+export const LIVE_VIDEO_VISIT_NOTE =
+  "Some states and some services require a live video visit before a prescription can be issued."
 
 /** Any offered U.S. state or the District of Columbia. Does not allow territories or paused states. */
 export function requireUsState(value: unknown, fieldLabel = "State"): string | null {

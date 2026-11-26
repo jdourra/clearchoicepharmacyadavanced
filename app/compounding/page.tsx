@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/clinical-seo"
+import { PHARMACY_PHONE_DISPLAY, PHARMACY_PHONE_TEL_HREF } from "@/lib/phone"
 import { PARTNER_COMPOUNDING_PHARMACIES, PARTNER_COMPOUNDING_ROUTE } from "@/lib/site-config"
 
 export const metadata: Metadata = {
@@ -38,17 +39,23 @@ export default function CompoundingPage() {
         <section className="container max-w-3xl mx-auto px-4 py-12 space-y-8">
           <div>
             <h2 className="text-xl font-bold mb-3">Pharmacies that compound these medications</h2>
-            <ul className="space-y-4 text-sm text-muted-foreground">
+            <ul className="space-y-3 text-sm text-muted-foreground">
               {PARTNER_COMPOUNDING_PHARMACIES.map((pharmacy) => (
                 <li key={pharmacy.name}>
                   <p className="font-medium text-foreground">{pharmacy.name}</p>
                   <p>
-                    {pharmacy.street}, {pharmacy.city}, {pharmacy.state} {pharmacy.zip}
+                    {pharmacy.city}, {pharmacy.state}
                   </p>
-                  <p>{pharmacy.phone}</p>
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+              Questions go to Clear Choice Pharmacy at{" "}
+              <a href={PHARMACY_PHONE_TEL_HREF} className="text-primary hover:underline">
+                {PHARMACY_PHONE_DISPLAY}
+              </a>
+              . Please do not contact the dispensing pharmacy directly.
+            </p>
           </div>
 
           <div>

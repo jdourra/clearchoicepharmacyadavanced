@@ -652,7 +652,7 @@ export function EdTabletTelemedicineIntakeForm({
               ) : null}
               {[
                 ["agreeToTerms", "I agree to the Terms of Service"],
-                ["agreeToTelehealth", "I consent to asynchronous telehealth"],
+                ["agreeToTelehealth", "I consent to telemedicine. Some states and some services require a live video visit before a prescription can be issued."],
                 ["agreeToPrivacy", "I agree to the Privacy Policy"],
               ].map(([key, label]) => (
                 <div key={key} className="flex items-start gap-2" data-field={key}>
