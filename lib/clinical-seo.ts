@@ -8,7 +8,7 @@ export const HOME_TITLE =
   "Semaglutide & Tirzepatide Weight Loss | Clear Choice Pharmacy"
 
 export const HOME_DESCRIPTION =
-  "Semaglutide and tirzepatide weight loss. Intakes are open in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews the intake. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships an approved kit."
+  "Semaglutide and tirzepatide weight loss kits from $134/mo. A licensed doctor reviews your intake before any prescription. Clear Choice Pharmacy, Westland, MI."
 
 /** Primary service pages — used for JSON-LD navigation hints and consistent SEO labels. */
 export const SITE_NAV_LINKS = [

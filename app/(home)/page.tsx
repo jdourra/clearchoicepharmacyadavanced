@@ -38,13 +38,11 @@ export default function HomePage() {
               <span className="block text-sky-300">Semaglutide</span>
               <span className="block text-sky-300">&amp; Tirzepatide</span>
               <span className="block mt-1 text-white text-[0.72em] sm:text-[0.78em] font-bold leading-tight">
-                Weight Loss in Every State
+                Weight Loss
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-200 text-balance max-w-xl mb-6 sm:mb-8 leading-relaxed">
-              Provider-guided medical weight management with compounded semaglutide and tirzepatide. {LIVE_VIDEO_VISIT_NOTE}{" "}
-              RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships approved medication. Individual results may
-              vary.
+              Cash-pay kits from $134/mo. A licensed doctor reviews your intake before any prescription.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto max-w-md sm:max-w-none">
               <Button

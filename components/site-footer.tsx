@@ -12,6 +12,7 @@ import {
   PHARMACY_DBA,
   NATIONAL_PARTNER_CARE_NOTE,
 } from "@/lib/site-config"
+import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export function SiteFooter() {
   return (
@@ -47,6 +48,7 @@ export function SiteFooter() {
               {LEGAL_BUSINESS_NAME}, doing business as {PHARMACY_DBA}. Michigan pharmacy license{" "}
               {MICHIGAN_PHARMACY_LICENSE}.
             </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{LIVE_VIDEO_VISIT_NOTE}</p>
             <p className="text-sm text-muted-foreground leading-relaxed">
               {NATIONAL_PARTNER_CARE_NOTE}
             </p>
