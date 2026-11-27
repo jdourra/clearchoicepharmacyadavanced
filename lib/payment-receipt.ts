@@ -145,7 +145,7 @@ async function buildReceiptPdf(params: {
   draw(params.amount == null ? "Amount: confirmed with the pharmacy" : `Amount: ${money(params.amount)}`)
   draw("This amount is the price on the intake.")
   draw(`Method: ${params.method}`)
-  draw("The payment shows as Optimeds Pharmacy LLC.")
+  draw(`The payment shows as ${LEGAL_BUSINESS_NAME}.`)
   y -= 8
   draw("If treatment is not approved, this payment is refunded.")
   draw("This confirms payment. It is not a prescription.")
