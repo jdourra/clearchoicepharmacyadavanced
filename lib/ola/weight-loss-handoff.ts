@@ -1,6 +1,14 @@
 import "server-only"
+import { sql } from "@/lib/db"
 import { fetchIdDocument } from "@/lib/intake-id-storage"
-import { createOlaConsult, createOlaPatient, OlaApiError, uploadOlaConsultFiles } from "@/lib/ola/client"
+import {
+  createOlaConsult,
+  createOlaPatient,
+  OlaApiError,
+  olaConsultPatientGuid,
+  updateOlaPatient,
+  uploadOlaConsultFiles,
+} from "@/lib/ola/client"
 import { getOlaConfig, isOlaHandoffEnabled, weightLossOlaService } from "@/lib/ola/config"
 import { toUsE164 } from "@/lib/phone"
 import { parseUsState, requiresSyncVisit } from "@/lib/us-states"
@@ -58,6 +66,33 @@ function allergyList(value: string): string[] {
     .slice(0, 20)
 }
 
+function isExistingUserError(error: OlaApiError): boolean {
+  return error.status === 409 || error.code === "USER_ALREADY_EXISTS" || error.message.includes("USER_ALREADY_EXISTS")
+}
+
+async function storedPatientGuid(email: string): Promise<{ patientGuid: string; orderGuid: string }> {
+  const rows = await sql(
+    `SELECT ola_patient_guid, partner_case_id, partner_status
+     FROM weight_loss_intake
+     WHERE lower(email) = lower($1)
+     ORDER BY updated_at DESC NULLS LAST
+     LIMIT 8`,
+    [email.trim()]
+  ).catch(() => [])
+
+  let patientGuid = ""
+  let orderGuid = ""
+  for (const row of rows as { ola_patient_guid?: unknown; partner_case_id?: unknown; partner_status?: unknown }[]) {
+    const status = String(row.partner_status || "")
+    const storedPatient = String(row.ola_patient_guid || "").trim()
+    const caseId = String(row.partner_case_id || "").trim()
+    if (!patientGuid && storedPatient) patientGuid = storedPatient
+    if (!patientGuid && caseId && status !== "sent_to_clinician_network") patientGuid = caseId
+    if (!orderGuid && caseId && status === "sent_to_clinician_network") orderGuid = caseId
+  }
+  return { patientGuid, orderGuid }
+}
+
 export async function handoffWeightLossToOla(
   input: WeightLossOlaHandoffInput,
   options?: { staffConfirmedPayment?: boolean }
@@ -87,24 +122,59 @@ export async function handoffWeightLossToOla(
     )
   }
 
+  const patientInput = {
+    firstName: input.firstName,
+    lastName: input.lastName,
+    email: input.email,
+    phone,
+    dob: input.dateOfBirth,
+    gender: input.gender,
+    street: input.address,
+    city: input.city,
+    state: state.code,
+    postalCode: input.zipCode,
+    allergies: allergyList(input.allergies),
+  }
+
   let patientGuid = input.existingPatientGuid?.trim() || ""
-  if (!patientGuid) try {
-    patientGuid = await createOlaPatient({
-      firstName: input.firstName,
-      lastName: input.lastName,
-      email: input.email,
-      phone,
-      dob: input.dateOfBirth,
-      gender: input.gender,
-      street: input.address,
-      city: input.city,
-      state: state.code,
-      postalCode: input.zipCode,
-      allergies: allergyList(input.allergies),
-    })
-  } catch (error) {
-    const message = error instanceof OlaApiError ? error.message : "Clinician network patient create failed"
-    return queued(`${message}. The intake is saved for staff.`, "clinician_network_error")
+  let reusedPatient = Boolean(patientGuid)
+  if (!patientGuid) {
+    const stored = await storedPatientGuid(input.email)
+    patientGuid = stored.patientGuid
+    reusedPatient = Boolean(patientGuid)
+    if (!patientGuid) {
+      try {
+        patientGuid = await createOlaPatient(patientInput)
+        reusedPatient = false
+      } catch (error) {
+        const olaError = error instanceof OlaApiError ? error : null
+        const duplicate = olaError ? isExistingUserError(olaError) : false
+        const recovered = duplicate
+          ? olaError?.patientGuid ||
+            (stored.orderGuid ? await olaConsultPatientGuid(stored.orderGuid, input.email) : null)
+          : null
+        if (!recovered) {
+          const message = olaError ? olaError.message : "Clinician network patient create failed"
+          const hint = duplicate
+            ? " This email already has an Ola profile, and no saved patient id was found."
+            : ""
+          return queued(`${message}.${hint} The intake is saved for staff.`, "clinician_network_error")
+        }
+        patientGuid = recovered
+        reusedPatient = true
+      }
+    }
+  }
+
+  let profileNote = ""
+  if (reusedPatient) {
+    try {
+      await updateOlaPatient(patientGuid, patientInput)
+      profileNote = " Existing patient profile was updated."
+    } catch (error) {
+      const message = error instanceof OlaApiError ? error.message : "Patient update failed"
+      profileNote = ` Existing patient was reused. Profile was not updated: ${message}.`
+    }
   }
 
   const service = weightLossOlaService(input.program, input.billingPlan)
@@ -114,7 +184,7 @@ export async function handoffWeightLossToOla(
       partnerStatus: "waiting_for_service_key",
       partnerCaseId: patientGuid,
       patientGuid,
-      detail: `Patient ${patientGuid} was created. This program still needs its own service key, so the consult was not sent.`,
+      detail: `Patient ${patientGuid} is ready.${profileNote} This program still needs its own service key, so the consult was not sent.`,
     }
   }
 
@@ -124,7 +194,7 @@ export async function handoffWeightLossToOla(
       partnerStatus: "waiting_for_pharmacy",
       partnerCaseId: patientGuid,
       patientGuid,
-      detail: `Patient ${patientGuid} was created. Partner pharmacy name, address, and phone are not set, so the consult was not sent.`,
+      detail: `Patient ${patientGuid} is ready.${profileNote} Partner pharmacy name, address, and phone are not set, so the consult was not sent.`,
     }
   }
 
@@ -135,7 +205,7 @@ export async function handoffWeightLossToOla(
       partnerStatus: "needs_video_visit",
       partnerCaseId: patientGuid,
       patientGuid,
-      detail: `Patient ${patientGuid} was created. This state needs a video visit time before the consult can be sent.`,
+      detail: `Patient ${patientGuid} is ready.${profileNote} This state needs a video visit time before the consult can be sent.`,
     }
   }
 
@@ -168,7 +238,7 @@ export async function handoffWeightLossToOla(
       partnerStatus: "clinician_network_error",
       partnerCaseId: patientGuid,
       patientGuid,
-      detail: `Patient ${patientGuid} was created. Consult was not created: ${message}`,
+      detail: `Patient ${patientGuid} is ready.${profileNote} Consult was not created: ${message}`,
     }
   }
 
@@ -194,7 +264,7 @@ export async function handoffWeightLossToOla(
     })
   }
 
-  let detail = `Consult ${orderGuid} created for patient ${patientGuid}.`
+  let detail = `Consult ${orderGuid} created for patient ${patientGuid}.${profileNote}`
   if (files.length > 0) {
     try {
       await uploadOlaConsultFiles(orderGuid, files)

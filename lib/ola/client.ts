@@ -3,11 +3,19 @@ import { getOlaConfig, type OlaConfig, type OlaPharmacyDetails } from "@/lib/ola
 
 export class OlaApiError extends Error {
   status: number
+  code: string
+  patientGuid: string | null
 
-  constructor(message: string, status: number) {
+  constructor(
+    message: string,
+    status: number,
+    extras?: { code?: string; patientGuid?: string | null }
+  ) {
     super(message)
     this.name = "OlaApiError"
     this.status = status
+    this.code = extras?.code || ""
+    this.patientGuid = extras?.patientGuid || null
   }
 }
 
@@ -29,15 +37,45 @@ function authHeaders(token: string, tenant: string, json = true): Record<string,
   }
 }
 
-async function errorMessage(response: Response): Promise<string> {
+function guidFromUnknown(value: unknown, depth = 0): string | null {
+  if (depth > 4 || !value || typeof value !== "object") return null
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = guidFromUnknown(item, depth + 1)
+      if (found) return found
+    }
+    return null
+  }
+  const record = value as Record<string, unknown>
+  for (const key of ["patient_guid", "patientGuid", "user_guid", "userGuid"]) {
+    const candidate = record[key]
+    if (typeof candidate === "string" && candidate.trim()) return candidate.trim()
+  }
+  for (const nested of Object.values(record)) {
+    const found = guidFromUnknown(nested, depth + 1)
+    if (found) return found
+  }
+  return null
+}
+
+async function readOlaError(response: Response): Promise<{ message: string; code: string; patientGuid: string | null }> {
   try {
     const body = (await response.json()) as { code?: unknown; message?: unknown }
     const code = typeof body.code === "string" ? body.code : ""
     const message = typeof body.message === "string" ? body.message : ""
-    return [code, message].filter(Boolean).join(": ") || `Request failed (${response.status})`
+    return {
+      message: [code, message].filter(Boolean).join(": ") || `Request failed (${response.status})`,
+      code,
+      patientGuid: guidFromUnknown(body),
+    }
   } catch {
-    return `Request failed (${response.status})`
+    return { message: `Request failed (${response.status})`, code: "", patientGuid: null }
   }
+}
+
+async function throwOla(response: Response): Promise<never> {
+  const parsed = await readOlaError(response)
+  throw new OlaApiError(parsed.message, response.status, parsed)
 }
 
 async function accessToken(config: OlaConfig): Promise<string> {
@@ -54,7 +92,7 @@ async function accessToken(config: OlaConfig): Promise<string> {
   })
 
   if (!response.ok) {
-    throw new OlaApiError(await errorMessage(response), response.status)
+    await throwOla(response)
   }
 
   const body = (await response.json()) as { result?: { token?: string } }
@@ -116,13 +154,63 @@ export async function createOlaPatient(input: OlaPatientInput): Promise<string> 
   })
 
   if (!response.ok) {
-    throw new OlaApiError(await errorMessage(response), response.status)
+    const parsed = await readOlaError(response)
+    throw new OlaApiError(parsed.message, response.status, parsed)
   }
 
   const body = (await response.json()) as { result?: { patient_guid?: string } }
   const patientGuid = body.result?.patient_guid
   if (!patientGuid) throw new OlaApiError("Clinician network did not return a patient id", 502)
   return patientGuid
+}
+
+export async function updateOlaPatient(patientGuid: string, input: OlaPatientInput): Promise<void> {
+  const config = getOlaConfig()
+  if (!config) throw new OlaApiError("Clinician network is not configured", 503)
+  const token = await accessToken(config)
+  const response = await fetch(`${config.baseUrl}/api/v1/service/patients/${encodeURIComponent(patientGuid)}`, {
+    method: "PUT",
+    headers: authHeaders(token, config.tenant),
+    body: JSON.stringify({
+      first_name: input.firstName,
+      last_name: input.lastName,
+      phone: input.phone,
+      address: {
+        street: input.street,
+        city: input.city,
+        state: input.state,
+        postalCode: input.postalCode,
+        country: "US",
+      },
+      dob: input.dob,
+      gender: input.gender,
+      tenant_name: config.tenant,
+      ...(input.allergies && input.allergies.length > 0 ? { allergies: input.allergies } : {}),
+    }),
+  })
+
+  if (!response.ok) await throwOla(response)
+}
+
+export async function olaConsultPatientGuid(orderGuid: string, email: string): Promise<string | null> {
+  const config = getOlaConfig()
+  const order = orderGuid.trim()
+  if (!config || !order) return null
+  const token = await accessToken(config)
+  const response = await fetch(`${config.baseUrl}/api/v1/service/consults/${encodeURIComponent(order)}`, {
+    headers: authHeaders(token, config.tenant, false),
+  })
+  if (!response.ok) return null
+  const body = (await response.json()) as {
+    result?: { consult?: { patient?: { user_guid?: string; email?: string } } }
+  }
+  const patient = body.result?.consult?.patient
+  const guid = patient?.user_guid?.trim() || ""
+  const foundEmail = patient?.email?.trim().toLowerCase() || ""
+  const expected = email.trim().toLowerCase()
+  if (!guid) return null
+  if (foundEmail && expected && foundEmail !== expected) return null
+  return guid
 }
 
 export type OlaConsultInput = {
@@ -175,7 +263,7 @@ export async function createOlaConsult(input: OlaConsultInput): Promise<string> 
   })
 
   if (!response.ok) {
-    throw new OlaApiError(await errorMessage(response), response.status)
+    await throwOla(response)
   }
 
   const body = (await response.json()) as { result?: { order_guid?: string } }
@@ -211,7 +299,7 @@ export async function uploadOlaConsultFiles(
   )
 
   if (!response.ok) {
-    throw new OlaApiError(await errorMessage(response), response.status)
+    await throwOla(response)
   }
 }
 
@@ -226,7 +314,7 @@ export async function listOlaScheduleSlots(stateCode: string): Promise<OlaSchedu
 
   if (response.status === 404) return []
   if (!response.ok) {
-    throw new OlaApiError(await errorMessage(response), response.status)
+    await throwOla(response)
   }
 
   const body = (await response.json()) as {

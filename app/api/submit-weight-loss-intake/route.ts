@@ -721,10 +721,14 @@ export async function POST(request: NextRequest) {
         []
       ).catch(() => [])
       await sql(
+        `ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS ola_patient_guid TEXT`,
+        []
+      ).catch(() => [])
+      await sql(
         `UPDATE weight_loss_intake
-         SET partner_name = $2, partner_status = $3, partner_case_id = $4
+         SET partner_name = $2, partner_status = $3, partner_case_id = $4, ola_patient_guid = COALESCE($5, ola_patient_guid)
          WHERE id = $1`,
-        [submissionId, handoff.partnerName, handoff.partnerStatus, handoff.partnerCaseId]
+        [submissionId, handoff.partnerName, handoff.partnerStatus, handoff.partnerCaseId, handoff.patientGuid]
       )
     } catch (handoffError) {
       console.error("Weight loss clinician handoff failed:", handoffError)
