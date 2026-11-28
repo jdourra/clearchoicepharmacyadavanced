@@ -75,7 +75,7 @@ export default function HomePage() {
                 Semaglutide &amp; Tirzepatide kits from $134/mo
               </h2>
               <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-                Cash-pay pricing is shown before you pay. A doctor reviews the intake. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships an approved kit. Clear Choice Pharmacy does not compound or ship these vials.
+                Cash-pay pricing is shown before you pay. A doctor reviews the intake before any prescription.
               </p>
             </div>
             <div className="grid md:grid-cols-2 gap-4 mb-4">
@@ -93,7 +93,7 @@ export default function HomePage() {
                   <h3 className="text-3xl md:text-4xl font-bold tracking-tight">Semaglutide</h3>
                   <p className="text-sm text-muted-foreground mt-3 mb-4 flex-1">
                     Once-weekly compounded semaglutide for provider-guided weight management. Kits from $134/mo on 90-day
-                    starter billing after a doctor approves treatment. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the kit.
+                    starter billing after a doctor approves treatment.
                   </p>
                   <Button asChild size="sm" className="w-fit">
                     <Link href="/weight-loss/semaglutide">
@@ -152,7 +152,7 @@ export default function HomePage() {
               </li>
               <li className="flex items-center justify-center sm:justify-start gap-2">
                 <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-                <span>RxAve routes approved GLP-1 prescriptions to a compounding pharmacy licensed to dispense in the patient's state</span>
+                <span>Cash-pay price shown before you pay</span>
               </li>
             </ul>
           </div>
@@ -166,10 +166,8 @@ export default function HomePage() {
                 Why choose Clear Choice Pharmacy for weight management
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Patients across the United States can start provider-guided Semaglutide and
-                Tirzepatide weight management. {weightLossHowYouPay()} Ola Health reviews the intake before
-                any prescription is written. {LIVE_VIDEO_VISIT_NOTE} If treatment is approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the
-                medication.
+                Patients can start provider-guided Semaglutide and Tirzepatide weight management. {weightLossHowYouPay()} A
+                licensed doctor reviews the intake before any prescription is written.
               </p>
             </div>
 
@@ -177,9 +175,7 @@ export default function HomePage() {
               <Card className="p-5">
                 <h3 className="font-semibold mb-2">How the program works</h3>
                 <p className="text-sm text-muted-foreground mb-3">
-                  Choose a kit, complete a secure intake, and upload your photo ID. {weightLossHowYouPay()} {LIVE_VIDEO_VISIT_NOTE}{" "}
-                  If treatment is approved, RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which ships your
-                  medication.
+                  Choose a kit, complete a secure intake, and upload your photo ID. {weightLossHowYouPay()}
                 </p>
                 <Link href="/weight-loss#how-it-works" className="text-sm text-primary hover:underline">
                   See program steps
@@ -211,8 +207,7 @@ export default function HomePage() {
               <h2 className="text-xl font-bold mb-3">Who can start an intake</h2>
               <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                 Clear Choice Pharmacy is located at 8276 Merriman Rd in Westland and is licensed in Michigan.
-                Weight loss, hormone therapy, and ED medication intakes are open in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. A
-                clinician licensed in your state reviews the intake, and RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it. Prescriptions this pharmacy dispenses itself remain for Michigan patients.
+                Weight loss, hormone therapy, and ED medication intakes are open in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Prescriptions this pharmacy dispenses itself remain for Michigan patients.
               </p>
               <Link href="/contact" className="text-sm text-primary hover:underline">
                 Contact the pharmacy
@@ -259,10 +254,8 @@ export default function HomePage() {
                   Where can patients start a Semaglutide or Tirzepatide intake?
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Yes, except in Alaska, Mississippi, and New Jersey. {weightLossHowYouPay()} A clinician licensed in
-                  your state reviews it. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships an approved kit.
-                  Clear Choice Pharmacy does not compound or ship these vials. {LIVE_VIDEO_VISIT_NOTE}
-                  Individual results may vary.{" "}
+                  Intakes are open except in Alaska, Mississippi, and New Jersey. {weightLossHowYouPay()} Individual results
+                  may vary.{" "}
                   <Link href="/weight-loss" className="text-primary hover:underline">
                     Explore the medical weight loss program
                   </Link>
@@ -273,8 +266,7 @@ export default function HomePage() {
                 <h3 className="font-semibold text-lg mb-2">Is compounded Semaglutide the same as Ozempic?</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially
-                  manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy, and does
-                  not compound these vials.{" "}
+                  manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.{" "}
                   <Link href="/weight-loss/semaglutide" className="text-primary hover:underline">
                     Learn about Semaglutide kits
                   </Link>
@@ -284,9 +276,11 @@ export default function HomePage() {
               <div>
                 <h3 className="font-semibold text-lg mb-2">Who evaluates and who fills the medication?</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Ola Health reviews your intake and decides whether a prescription is appropriate. {LIVE_VIDEO_VISIT_NOTE} RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships approved semaglutide or tirzepatide. Clear Choice Pharmacy collects payment and does not
-                  compound or dispense compounded medication. Other non-compounded prescriptions we fill are dispensed
-                  from Westland to Michigan patients.{" "}
+                  Ola Health reviews your intake and decides whether a prescription is appropriate. {LIVE_VIDEO_VISIT_NOTE}{" "}
+                  RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's
+                  state, which dispenses and ships an approved kit. Clear Choice Pharmacy does not compound or ship
+                  these vials. Other non-compounded prescriptions we fill are dispensed from Westland to Michigan
+                  patients.{" "}
                   <Link href="/about" className="text-primary hover:underline">
                     About Clear Choice Pharmacy
                   </Link>
@@ -296,8 +290,8 @@ export default function HomePage() {
               <div>
                 <h3 className="font-semibold text-lg mb-2">How do Semaglutide and Tirzepatide kits work?</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  After a doctor approves treatment, RxAve routes the approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which prepares and ships the kit. {weightLossHowYouPay()} Review dosing and starter options on each
-                  program page.{" "}
+                  Each kit is a cash-pay supply of weekly injections. {weightLossHowYouPay()} Review dosing and starter
+                  options on each program page.{" "}
                   <Link href="/weight-loss/medications" className="text-primary hover:underline">
                     Compare medication options
                   </Link>
@@ -317,8 +311,8 @@ export default function HomePage() {
                 <Link href="/weight-loss" className="text-primary hover:underline">
                   provider-guided Semaglutide and Tirzepatide weight management
                 </Link>
-                . RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which prepares and ships the kit. Clear Choice does not. Individual
-                results may vary. This content is informational and does not replace medical advice from your provider.
+                . Individual results may vary. This content is informational and does not replace medical advice from
+                your provider.
               </p>
               <p className="leading-relaxed">
                 Serving Westland, Northville, Farmington Hills, Wixom, South Lyon, and Metro Detroit communities.{" "}
