@@ -60,8 +60,12 @@ function orderFromRow(
 ): PatientHistoryOrder {
   const status = text(row.status)
   const paymentStatus = text(row.payment_status) || null
+  const sentToDoctor = text(row.partner_status).toLowerCase() === "sent_to_clinician_network"
   const countedInTotal = Boolean(
-    profit && PAID.has(String(paymentStatus ?? "").toLowerCase()) && !CLOSED.has(status.toLowerCase())
+    profit &&
+      sentToDoctor &&
+      PAID.has(String(paymentStatus ?? "").toLowerCase()) &&
+      !CLOSED.has(status.toLowerCase())
   )
   return {
     serviceType,
@@ -85,7 +89,7 @@ async function weightLossOrders(like: string | null) {
   const params = like ? [like] : []
   const limit = like ? 200 : 80
   const select = `id, first_name, last_name, email, phone, state, status, payment_status, created_at,
-            selected_program, selected_billing_plan, selected_dose_tier, partner_case_id`
+            selected_program, selected_billing_plan, selected_dose_tier, partner_case_id, partner_status`
   let found = await rows(
     `SELECT ${select}, billing_kit_count
      FROM weight_loss_intake ${where}

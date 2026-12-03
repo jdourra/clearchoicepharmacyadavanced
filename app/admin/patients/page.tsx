@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
+import { AdminProfitReport } from "@/components/admin-profit-report"
 import { AdminShell } from "@/components/admin-shell"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -106,8 +107,9 @@ export default function AdminPatientsPage() {
   return (
     <AdminShell
       title="Patients"
-      description="Search a name to see every order. Weight-loss profit is what the patient paid, minus the Rx Ave medication price, the doctor visit fee, and $30 refrigerated shipping. ED orders use $6 shipping."
+      description="Profit includes a weight-loss order after payment is received and the intake is sent to the doctor. It is what the patient paid, minus the Rx Ave vial, the physician fee, and $30 shipping."
     >
+      <AdminProfitReport />
       <form onSubmit={submit} className="mb-6 flex max-w-xl gap-2">
         <Input
           value={query}
@@ -173,7 +175,9 @@ export default function AdminPatientsPage() {
                       </div>
                       {order.profit ? <ProfitLines profit={order.profit} /> : null}
                       {order.profit && !order.countedInTotal ? (
-                        <p className="text-xs text-muted-foreground">Not included in collected profit until this order is paid and still open.</p>
+                        <p className="text-xs text-muted-foreground">
+                          Not included in collected profit until payment is received and this intake is sent to the doctor.
+                        </p>
                       ) : null}
                     </div>
                   ))}
