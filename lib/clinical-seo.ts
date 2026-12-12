@@ -6,7 +6,7 @@ export const HOME_TITLE =
   "Semaglutide & Tirzepatide Weight Loss | Clear Choice Pharmacy"
 
 export const HOME_DESCRIPTION =
-  "Semaglutide and tirzepatide weight loss kits from $134/mo. A licensed doctor reviews your intake before any prescription. Clear Choice Pharmacy, Westland, MI."
+  "Semaglutide and tirzepatide weight loss. Cash-pay compounded kits from $134/mo. Start an online intake. A licensed doctor reviews it before any prescription."
 
 /** Primary service pages — used for JSON-LD navigation hints and consistent SEO labels. */
 export const SITE_NAV_LINKS = [

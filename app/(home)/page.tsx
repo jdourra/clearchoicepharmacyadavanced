@@ -31,7 +31,7 @@ export default function HomePage() {
           />
           <div className="relative container max-w-5xl mx-auto px-4 py-10 sm:py-14 md:py-20 min-h-[min(85vh,640px)] flex flex-col justify-center">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-sky-200 mb-3">
-              Clear Choice Pharmacy · Westland, MI
+              Clear Choice Pharmacy
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance max-w-2xl mb-3 sm:mb-4">
               <span className="block text-sky-300">Semaglutide</span>
@@ -41,7 +41,7 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-200 text-balance max-w-xl mb-6 sm:mb-8 leading-relaxed">
-              Cash-pay kits from $134/mo. A licensed doctor reviews your intake before any prescription.
+              Cash-pay compounded kits from $134/mo. Start an online intake. A licensed doctor reviews it before any prescription.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto max-w-md sm:max-w-none">
               <Button
