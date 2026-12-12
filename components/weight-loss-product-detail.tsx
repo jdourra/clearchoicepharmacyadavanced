@@ -111,9 +111,9 @@ export function WeightLossProductDetail({ program, content }: WeightLossProductD
         </Link>
       </Button>
 
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-        <div>
-          <div className="relative aspect-square max-w-lg mx-auto lg:mx-0 rounded-2xl border bg-muted/30 overflow-hidden">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
+        <div className="order-2 lg:order-1 min-w-0">
+          <div className="relative aspect-[16/9] max-h-52 sm:aspect-square sm:max-h-none max-w-lg mx-auto lg:mx-0 rounded-2xl border bg-muted/30 overflow-hidden">
             <Image
               src={program.image.src}
               alt={program.image.alt}
@@ -128,7 +128,7 @@ export function WeightLossProductDetail({ program, content }: WeightLossProductD
           </p>
         </div>
 
-        <div className="space-y-6">
+        <div className="order-1 lg:order-2 min-w-0 space-y-6">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-2">
               {content.tagline}
@@ -211,7 +211,7 @@ export function WeightLossProductDetail({ program, content }: WeightLossProductD
                         key={option.plan}
                         htmlFor={`plan-${option.plan}`}
                         className={cn(
-                          "flex items-center justify-between gap-4 rounded-lg border p-4 cursor-pointer transition-colors",
+                          "flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border p-4 cursor-pointer transition-colors",
                           billingPlan === option.plan && "border-primary bg-primary/5"
                         )}
                       >

@@ -111,7 +111,7 @@ export function PremiumHero({
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.18),transparent_45%)]" />
-      <div className="container relative max-w-6xl mx-auto px-4 py-16 md:py-24">
+      <div className="container relative max-w-6xl mx-auto px-4 py-10 sm:py-16 md:py-24">
         <div
           className={cn(
             "items-center gap-10 lg:gap-14",
@@ -122,18 +122,18 @@ export function PremiumHero({
           <Badge className="mb-6 bg-sky-500/20 text-sky-100 border-sky-400/30 hover:bg-sky-500/20">
             {badge}
           </Badge>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance mb-4">
             {headline}
           </h1>
           <p className="text-lg md:text-xl text-sky-100 font-medium mb-4">{subheadline}</p>
           {description && (
             <p className="text-base md:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">{description}</p>
           )}
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8">
             <Button
               asChild
               size="lg"
-              className="bg-sky-500 hover:bg-sky-400 text-white border-0 shadow-lg shadow-sky-500/25"
+              className="w-full sm:w-auto h-auto whitespace-normal py-3 text-center bg-sky-500 hover:bg-sky-400 text-white border-0 shadow-lg shadow-sky-500/25"
             >
               {primaryCta.scrollTo ? (
                 <a href={primaryCta.scrollTo}>
@@ -157,7 +157,7 @@ export function PremiumHero({
                 asChild
                 size="lg"
                 variant="outline"
-                className="bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white"
+                className="w-full sm:w-auto h-auto whitespace-normal py-3 text-center bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white"
               >
                 {secondaryCta.scrollTo ? (
                   <a href={secondaryCta.scrollTo}>{secondaryCta.label}</a>
@@ -172,7 +172,7 @@ export function PremiumHero({
             )}
           </div>
           {highlight && (
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-2 text-sm text-sky-100">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-2 text-sm text-sky-100 text-balance">
               {highlight}
             </div>
           )}

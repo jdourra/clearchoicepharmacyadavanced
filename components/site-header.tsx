@@ -88,9 +88,9 @@ export function SiteHeader() {
   ]
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur pt-[env(safe-area-inset-top)]">
       <div className="w-full bg-primary text-primary-foreground">
-        <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-1.5 text-xs sm:text-sm">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1 py-1.5 text-xs sm:text-sm">
           <a
             href="https://maps.google.com/?q=8276+Merriman+Rd,+Westland,+MI+48185"
             target="_blank"
@@ -111,7 +111,7 @@ export function SiteHeader() {
           </span>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 flex h-[4.5rem] sm:h-20 items-center justify-between gap-2">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 flex h-14 sm:h-20 items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           {mounted ? (
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -125,7 +125,7 @@ export function SiteHeader() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[min(100vw-2rem,320px)] p-0">
+              <SheetContent side="left" className="w-[min(100vw-2rem,320px)] p-0 pb-[env(safe-area-inset-bottom)]">
                 <SheetHeader className="border-b px-4 py-4 text-left">
                   <SheetTitle asChild>
                     <div>
@@ -239,7 +239,7 @@ export function SiteHeader() {
             </Button>
           )}
 
-          <SiteLogo href="/" height={64} priority />
+          <SiteLogo href="/" height={44} className="sm:!h-16 sm:!w-16" priority />
         </div>
 
         <nav className="hidden md:flex items-center gap-5">

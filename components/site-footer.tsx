@@ -17,7 +17,7 @@ import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export function SiteFooter() {
   return (
-    <footer className="border-t py-10 bg-background">
+    <footer className="border-t py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] bg-background">
       <div className="container max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div className="space-y-3">

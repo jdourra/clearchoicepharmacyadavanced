@@ -74,7 +74,7 @@ export function PopularMedicationsMarquee() {
   const items = [...popularMeds, ...popularMeds]
 
   return (
-    <div className="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden border-y border-primary/15 bg-primary/5 py-4">
+    <div className="relative w-full max-w-full overflow-hidden border-y border-primary/15 bg-primary/5 py-4">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-primary/5 to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-primary/5 to-transparent" />
 

@@ -29,7 +29,7 @@ export default function HomePage() {
             className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-900/78 to-slate-900/35 sm:from-slate-950/88 sm:via-slate-900/65 sm:to-transparent"
             aria-hidden
           />
-          <div className="relative container max-w-5xl mx-auto px-4 py-10 sm:py-14 md:py-20 min-h-[min(85vh,640px)] flex flex-col justify-center">
+          <div className="relative container max-w-5xl mx-auto px-4 py-8 sm:py-14 md:py-20 sm:min-h-[min(85vh,640px)] flex flex-col justify-center">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-sky-200 mb-3">
               Clear Choice Pharmacy
             </p>
@@ -47,7 +47,7 @@ export default function HomePage() {
               <Button
                 asChild
                 size="lg"
-                className="w-full sm:w-auto bg-sky-500 hover:bg-sky-400 text-white border-0 shadow-lg shadow-sky-900/30"
+                className="w-full sm:w-auto h-auto whitespace-normal py-3 text-center bg-sky-500 hover:bg-sky-400 text-white border-0 shadow-lg shadow-sky-900/30"
               >
                 <Link href="/weight-loss">
                   Explore Semaglutide &amp; Tirzepatide
@@ -58,7 +58,7 @@ export default function HomePage() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="w-full sm:w-auto bg-white/10 border-white/35 text-white hover:bg-white/20 hover:text-white"
+                className="w-full sm:w-auto h-auto whitespace-normal py-3 text-center bg-white/10 border-white/35 text-white hover:bg-white/20 hover:text-white"
               >
                 <Link href="/weight-loss#programs">View kit pricing</Link>
               </Button>
