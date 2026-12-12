@@ -68,7 +68,7 @@ export default function WeightLossFaqPage() {
       <PremiumHero
         badge="FAQ"
         headline="Medical Weight Loss FAQ"
-        subheadline="Clear answers about GLP-1 care, eligibility, and pricing in Michigan."
+        subheadline="Clear answers about GLP-1 care, eligibility, and pricing."
         description="These questions cover how provider-guided weight management works at Clear Choice Pharmacy. For kit details and pricing tables, visit the program page."
         highlight="Informational only · Individual results may vary"
         primaryCta={{ label: "Medical weight loss program", href: "/weight-loss" }}
