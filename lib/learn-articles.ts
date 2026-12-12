@@ -6,7 +6,7 @@ const MI_DISCLAIMER =
   "This article is for educational purposes only and is not medical advice. Compounded medications require a valid prescription after clinician review. Clear Choice Pharmacy currently serves Michigan patients only. Individual results vary. Discuss your health history with a licensed provider before starting any therapy."
 
 const GLP_DISCLAIMER =
-  `This article is for educational purposes only and is not medical advice. Compounded semaglutide and tirzepatide require a valid prescription after a licensed doctor reviews the intake. ${LIVE_VIDEO_VISIT_NOTE} RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships approved GLP-1 medication. Clear Choice Pharmacy does not compound or ship these vials. Individual results vary.`
+  `This article is for educational purposes only and is not medical advice. Compounded semaglutide and tirzepatide require a valid prescription after a licensed doctor reviews the intake. ${LIVE_VIDEO_VISIT_NOTE} RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships approved GLP-1 medication. Individual results vary.`
 
 export const LEARN_ARTICLES: LearnArticle[] = [
   {
@@ -36,14 +36,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     ],
     intro: [
       "This guide explains Semaglutide in educational terms: how the therapy works, how brand-name products like Ozempic and Wegovy relate, common side effects, and what clinical review usually covers. Commercial kit pricing and checkout live on our Semaglutide program page.",
-      `At Clear Choice Pharmacy in Westland, Michigan, patients complete an intake. ${weightLossHowYouPay()} After a licensed doctor approves therapy, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the semaglutide. Clear Choice does not compound or ship these vials.`,
+      `At Clear Choice Pharmacy in Westland, Michigan, patients complete an intake. ${weightLossHowYouPay()} A licensed doctor reviews it before any medication is prepared.`,
     ],
     sections: [
       {
         heading: "What is Semaglutide?",
         paragraphs: [
           "Semaglutide is a once-weekly GLP-1 receptor agonist used in medical weight management. It mimics an incretin hormone involved in appetite regulation and glucose control. For many patients, that means feeling fuller sooner, reduced food noise, and support for sustained calorie control when combined with lifestyle changes.",
-          "This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Clear Choice Pharmacy does not compound or ship these vials and does not dispense brand-name Ozempic or Wegovy.",
+          "This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
         ],
       },
       {
@@ -63,7 +63,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         heading: "Who may be a candidate?",
         paragraphs: [
           "Eligibility depends on clinical review—not an online quiz alone. Providers commonly consider BMI, weight-related conditions, contraindications, and medication history. Patients with a personal or family history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia syndrome type 2, or those who are pregnant or planning pregnancy, are generally not candidates for GLP-1 therapy.",
-          "Patients in the United States can complete a secure intake. Ola Health reviews it before RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.",
+          "Patients in the United States can complete a secure intake. Ola Health reviews it before any medication is prepared.",
         ],
       },
       {
@@ -76,7 +76,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: "How semaglutide kits are priced",
         paragraphs: [
-          `The semaglutide program shows the kit price before you pay. ${weightLossHowYouPay()} A lower price is not a reason a compounded medication is offered. A licensed physician decides whether it is appropriate. Each 30-day kit includes four weekly injections. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships an approved prescription. Clear Choice Pharmacy does not compound or ship these vials and does not dispense brand-name Ozempic or Wegovy.`,
+          `The semaglutide program shows the kit price before you pay. A lower price is not a reason a compounded medication is offered. A licensed physician decides whether it is appropriate. Each 30-day kit includes four weekly injections. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.`,
           "For current kit pricing and intake steps, visit the Semaglutide program page.",
         ],
       },
@@ -85,7 +85,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Is Semaglutide the same as Ozempic?",
         answer:
-          "No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not compound or ship these vials and does not dispense brand-name Ozempic.",
+          "No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic.",
       },
       {
         question: "Do I need a prescription for Semaglutide?",
@@ -95,7 +95,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Can patients outside Michigan start semaglutide?",
         answer:
-          "Yes, except in Alaska, Mississippi, and New Jersey. Ola Health reviews the intake. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships an approved prescription. Clear Choice Pharmacy does not dispense these GLP-1 medications.",
+          "Yes, except in Alaska, Mississippi, and New Jersey. Ola Health reviews the intake. Clear Choice Pharmacy does not dispense these GLP-1 medications.",
       },
     ],
     disclaimer: GLP_DISCLAIMER,
@@ -127,14 +127,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     ],
     intro: [
       "This article covers Tirzepatide education—mechanism, brand-name context (Zepbound, Mounjaro), side effects, and clinical candidacy questions. Kit pricing and checkout are on the Tirzepatide program page; program overview lives on the medical weight loss hub.",
-      "A licensed doctor reviews the intake. If treatment is approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships tirzepatide. Clear Choice Pharmacy does not compound or ship these vials.",
+      "A licensed doctor reviews the intake before any medication is prepared.",
     ],
     sections: [
       {
         heading: "What is Tirzepatide?",
         paragraphs: [
           "Tirzepatide activates both GLP-1 and GIP receptors—two incretin pathways involved in appetite regulation and metabolic signaling. That dual action is why many patients and clinicians consider it when more advanced metabolic support may be appropriate.",
-          "This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Clear Choice Pharmacy does not compound or ship these vials and does not dispense brand-name Zepbound or Mounjaro.",
+          "This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Clear Choice Pharmacy does not dispense brand-name Zepbound or Mounjaro.",
         ],
       },
       {
@@ -175,7 +175,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Is Tirzepatide the same as Zepbound?",
         answer:
-          "No. This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not compound or ship these vials and does not dispense brand-name Zepbound.",
+          "No. This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Zepbound.",
       },
       {
         question: "How is Tirzepatide different from Semaglutide?",
@@ -185,7 +185,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Can patients outside Michigan start tirzepatide?",
         answer:
-          `You complete a secure online intake. ${weightLossHowYouPay()} After a doctor approves treatment, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the kit. Clear Choice Pharmacy does not compound or ship these vials.`,
+          `You complete a secure online intake. ${weightLossHowYouPay()} A doctor reviews it before any medication is prepared.`,
       },
     ],
     disclaimer: GLP_DISCLAIMER,
@@ -227,7 +227,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: "Brand names patients often compare",
         paragraphs: [
-          "This program uses compounded semaglutide and compounded tirzepatide. Neither compounded medication is FDA-approved, and neither is a commercially manufactured product. Clear Choice Pharmacy does not compound or ship these vials and does not dispense brand-name Ozempic, Wegovy, Zepbound, or Mounjaro.",
+          "This program uses compounded semaglutide and compounded tirzepatide. Neither compounded medication is FDA-approved, and neither is a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic, Wegovy, Zepbound, or Mounjaro.",
         ],
       },
       {
@@ -301,7 +301,6 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         heading: "What compounded Semaglutide is",
         paragraphs: [
           "Compounded semaglutide is prepared by a compounding pharmacy after a licensed clinician determines it is appropriate. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
-          "RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses semaglutide after a doctor approves the intake. Clear Choice Pharmacy does not compound or ship these vials and does not dispense brand-name Ozempic or Wegovy.",
         ],
       },
       {
@@ -327,12 +326,12 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Does Clear Choice Pharmacy sell Ozempic?",
         answer:
-          "No. RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses semaglutide or tirzepatide pursuant to a patient-specific prescription. Clear Choice Pharmacy does not compound or ship these vials. Brand-name Ozempic and Wegovy are not dispensed through this program.",
+          "No. Brand-name Ozempic and Wegovy are not dispensed through this program.",
       },
       {
         question: "Is compounded semaglutide offered because it costs less than Ozempic or Wegovy?",
         answer:
-          "No. A lower price, an insurance coverage denial, or a delay getting a brand-name product is not a reason this compounded medication is offered. Compounded semaglutide is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate for you. Clear Choice Pharmacy does not compound or ship these vials and does not dispense brand-name Ozempic or Wegovy.",
+          "No. A lower price, an insurance coverage denial, or a delay getting a brand-name product is not a reason this compounded medication is offered. Compounded semaglutide is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate for you. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
       },
     ],
     disclaimer: GLP_DISCLAIMER,
@@ -538,7 +537,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: "Starting hormone therapy",
         paragraphs: [
-          "Start an intake from the men's health page. Ola Health reviews it, and RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it. Testosterone is not dispensed by Clear Choice Pharmacy outside its Michigan license.",
+          "Start an intake from the men's health page. Ola Health reviews it. Testosterone is not dispensed by Clear Choice Pharmacy outside its Michigan license.",
         ],
       },
     ],

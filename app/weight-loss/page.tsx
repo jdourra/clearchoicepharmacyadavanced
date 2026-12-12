@@ -22,9 +22,7 @@ import {
   WEIGHT_LOSS_DOCTOR_REVIEW,
   WEIGHT_LOSS_PARTNER_FULFILLMENT,
   WEIGHT_LOSS_PROGRAMS,
-  weightLossHowYouPay,
 } from "@/lib/weight-loss-catalog"
-import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 import { buildWeightLossProductUrl } from "@/lib/intake-prefill"
 import {
   SITE_URL,
@@ -46,14 +44,14 @@ const PROGRAMS_URL = "/weight-loss#programs"
 export const metadata: Metadata = {
   title: { absolute: "Semaglutide & Tirzepatide Weight Loss | Clear Choice Pharmacy" },
   description:
-    "Provider-guided Semaglutide and Tirzepatide. You pay by card and are charged only if a doctor approves treatment. A partner pharmacy ships approved medication. Clear Choice does not compound.",
+    "Provider-guided Semaglutide and Tirzepatide. You pay by card and are charged only if a doctor approves treatment.",
   alternates: {
     canonical: `${SITE_URL}/weight-loss`,
   },
   openGraph: {
     title: "Semaglutide & Tirzepatide Weight Loss | Clear Choice Pharmacy",
     description:
-      `Provider-guided Semaglutide and Tirzepatide kits. ${weightLossHowYouPay()} a compounding pharmacy licensed to dispense in the patient's state ships the medication after RxAve routes the prescription if a doctor approves.`,
+      "Provider-guided Semaglutide and Tirzepatide kits. You pay by card and are charged only if a doctor approves treatment.",
     url: `${SITE_URL}/weight-loss`,
     type: "website",
   },
@@ -61,8 +59,8 @@ export const metadata: Metadata = {
 
 const glpBenefits = [
   "Custom titration: Semaglutide and Tirzepatide doses chosen to match the doctor's plan.",
-  `Transparent pricing: ${weightLossHowYouPay()} Doctor review and partner-pharmacy shipping are included.`,
-  `Licensed doctor review: Complete a secure online intake. ${LIVE_VIDEO_VISIT_NOTE}`,
+  "Transparent pricing: doctor review and partner-pharmacy shipping are included.",
+  "Licensed doctor review: complete a secure online intake before any prescription.",
   "Structured Support: Provider-guided weight management designed to support healthy habits alongside medication when appropriate.",
 ]
 
@@ -73,7 +71,7 @@ export default function WeightLossPage() {
     name: "Semaglutide & Tirzepatide Weight Loss | Clear Choice Pharmacy",
     url: `${SITE_URL}/weight-loss`,
     description:
-      "Provider-guided Semaglutide and Tirzepatide weight management. Intakes are open in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses the kit.",
+      "Provider-guided Semaglutide and Tirzepatide. You pay by card and are charged only if a doctor approves treatment.",
     about: [
       { "@type": "MedicalTherapy", name: "Medical Weight Management" },
       { "@type": "MedicalTherapy", name: "GLP-1 Weight Management" },
@@ -102,8 +100,8 @@ export default function WeightLossPage() {
           </>
         }
         subheadline="Provider-guided Semaglutide and Tirzepatide kits from $134/mo."
-        description="You pay by card and are charged only if a doctor approves treatment. Some states require a live video visit. A partner pharmacy compounds and ships approved medication. Clear Choice does not compound. Results may vary."
-        highlight="Charged only if a doctor approves treatment."
+        description="You pay by card and are charged only if a doctor approves treatment. Some states require a live video visit. Results may vary."
+        highlight="Provider-guided kits"
         heroImage={{
           src: "/images/home-hero-clinical.png",
           alt: "Licensed clinician supporting medical weight management at Clear Choice Pharmacy",
@@ -124,9 +122,7 @@ export default function WeightLossPage() {
         />
         <div className="mt-6 prose prose-sm max-w-3xl text-muted-foreground">
           <p>
-            At Clear Choice Pharmacy, you start with an online intake. You pay by card and are charged only if a
-            doctor approves treatment. A partner pharmacy compounds and ships approved medication. Clear Choice does
-            not compound. Learn more about{" "}
+            At Clear Choice Pharmacy, you start with an online intake. Learn more about{" "}
             <Link href="/weight-loss/glp-1" className="text-primary hover:underline">
               GLP-1 weight management
             </Link>
@@ -147,7 +143,7 @@ export default function WeightLossPage() {
         <SectionIntro
           eyebrow="Medication options"
           title="Semaglutide, Tirzepatide & MIC + B12"
-          description="All-in kit pricing includes doctor review and shipping from RxAve. No separate membership fee. Individual results may vary."
+          description="All-in kit pricing includes doctor review and shipping. No separate membership fee. Individual results may vary."
         />
         <AllInInclusions items={ALL_IN_INCLUSIONS.weightLoss} className="mt-6" />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
@@ -198,7 +194,7 @@ export default function WeightLossPage() {
         <PricingCompareNote
           className="mt-8"
           title="Transparent Semaglutide & Tirzepatide pricing"
-          body="Many cash-pay telehealth ads quote low starter prices that rise at maintenance or add membership fees. Our kits show starter-to-maintenance pricing up front and include doctor review. a compounding pharmacy licensed to dispense in the patient's state ships the medication after RxAve routes the prescription approved medication. There is no separate membership fee."
+          body="Many cash-pay telehealth ads quote low starter prices that rise at maintenance or add membership fees. Our kits show starter-to-maintenance pricing up front and include doctor review. There is no separate membership fee."
         />
         <p className="text-xs text-muted-foreground mt-4">
           Prescription required after provider review. Kit price reflects prescribed dose strength (4 weekly injections).
@@ -282,7 +278,7 @@ export default function WeightLossPage() {
       <ProcessSteps
         id="how-it-works"
         title="How our medical weight loss program works"
-        subtitle="Four clear steps from kit selection to RxAve"
+        subtitle="Four clear steps from kit selection to shipping"
         steps={[
           {
             step: 1,
@@ -294,7 +290,7 @@ export default function WeightLossPage() {
             step: 2,
             title: "Complete intake & ID",
             description:
-              `Submit a secure health questionnaire and upload photo ID. ${weightLossHowYouPay()}`,
+              "Submit a secure health questionnaire and upload photo ID.",
           },
           {
             step: 3,
@@ -313,7 +309,7 @@ export default function WeightLossPage() {
         <SectionIntro
           eyebrow="Trust & roles"
           title="Pharmacy vs prescribing clinician"
-          description={`${weightLossHowYouPay()} A licensed doctor decides whether a prescription is appropriate. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships approved medication.`}
+          description="A licensed doctor decides whether a prescription is appropriate. Clear Choice Pharmacy does not prescribe."
         />
         <FeatureGrid
           items={[
@@ -325,7 +321,7 @@ export default function WeightLossPage() {
             {
               icon: "flask-conical",
               title: "Partner pharmacy",
-              description: "RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships it. Clear Choice does not compound these vials.",
+              description: "Questions about an order go to Clear Choice Pharmacy. Please do not contact the dispensing pharmacy directly.",
             },
             {
               icon: "shield",
@@ -340,7 +336,7 @@ export default function WeightLossPage() {
         <SectionIntro
           eyebrow="Local care"
           title="Where intakes are available"
-          description={`Weight-loss intake is open in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships an approved prescription. ${LIVE_VIDEO_VISIT_NOTE}`}
+          description="Weight-loss intake is open in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it."
         />
         <p className="mt-4 text-sm text-muted-foreground max-w-3xl leading-relaxed">
           ED medication and hormone therapy use the same state-licensed review and dispensing. Prescriptions that Clear

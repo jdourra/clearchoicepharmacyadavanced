@@ -1,5 +1,3 @@
-import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
-
 /** Canonical site URLs and contact info for Clear Choice Pharmacy */
 const PRODUCTION_HOSTS = new Set(["clearchoicepharmacy.com", "www.clearchoicepharmacy.com"])
 
@@ -72,7 +70,7 @@ export const INTAKE_SERVICE_AREA =
   "every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey"
 
 export const NATIONAL_PARTNER_CARE_NOTE =
-  `Patients in ${INTAKE_SERVICE_AREA} can start an intake for weight loss, hormone therapy, and ED medication. Ola Health reviews it through a clinician licensed in the patient's state. If treatment is approved, ${PARTNER_COMPOUNDING_ROUTE} Clear Choice Pharmacy is licensed in Michigan only. Non-compounded prescriptions Clear Choice dispenses itself stay limited to Michigan patients. ${LIVE_VIDEO_VISIT_NOTE}`
+  `Patients in ${INTAKE_SERVICE_AREA} can start an intake for weight loss, hormone therapy, and ED medication. Ola Health reviews it. If treatment is approved, a partner pharmacy compounds and ships the medication. Clear Choice Pharmacy does not compound. Non-compounded prescriptions Clear Choice dispenses itself stay limited to Michigan patients.`
 
 export const HORMONE_THERAPY_CONTROLLED_NOTE =
   "Testosterone therapy is for patients with low testosterone. It is a Schedule III controlled medication and is not offered for athletic performance or bodybuilding. Submit laboratory results from the last 12 months with the intake. A licensed physician reviews those results and decides whether treatment is appropriate. The intake cannot be submitted without the lab report."

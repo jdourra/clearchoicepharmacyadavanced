@@ -43,8 +43,7 @@ export default function AboutPage() {
             <h2 className="text-xl font-bold mb-3">What we do</h2>
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               From 8276 Merriman Rd we fill non-compounded prescriptions for Michigan patients. Compounded medications,
-              including semaglutide and tirzepatide, are not prepared or shipped from this pharmacy. Ola Health reviews
-              those intakes, and RxAve routes an approved prescription to {PARTNER_COMPOUNDING_PHARMACY_LIST}.
+              including semaglutide and tirzepatide, are not prepared or shipped from this pharmacy.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Primary clinical focus on this site:{" "}
@@ -71,8 +70,7 @@ export default function AboutPage() {
             <h2 className="text-xl font-bold mb-3">Pharmacy vs prescribing clinician</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Ola Health reviews a weight-loss, hormone, or ED intake and decides whether a prescription is appropriate.
-              If it is approved, RxAve routes the prescription to {PARTNER_COMPOUNDING_PHARMACY_LIST}, which compounds, dispenses, and ships the medication. Clear Choice Pharmacy collects the
-              intake and the payment and does not compound any medication. Non-compounded
+              Clear Choice Pharmacy collects the intake and the payment. Non-compounded
               prescriptions we fill are dispensed to Michigan patients under Michigan pharmacy license 5301013716.
             </p>
           </div>

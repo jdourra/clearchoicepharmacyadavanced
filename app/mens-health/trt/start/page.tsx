@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Shield, Lock, Clock, Phone, Mail } from "lucide-react"
 import { TRT_PROGRAMS, type TrtBillingPlan } from "@/lib/trt-catalog"
-import { HORMONE_THERAPY_CONTROLLED_NOTE, NATIONAL_PARTNER_CARE_NOTE, SITE_URL } from "@/lib/site-config"
+import { HORMONE_THERAPY_CONTROLLED_NOTE, SITE_URL } from "@/lib/site-config"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export const metadata: Metadata = {
@@ -48,10 +48,9 @@ export default async function TrtStartPage({ searchParams }: PageProps) {
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
                   Finish your secure intake for physician-reviewed hormone therapy. A clinician licensed in your state
-                  reviews it. If approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships it.
+                  reviews it.
                 </p>
                 <p className="mt-3 text-sm text-muted-foreground">{HORMONE_THERAPY_CONTROLLED_NOTE}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{NATIONAL_PARTNER_CARE_NOTE}</p>
               </div>
               <TrtIntakeForm initialProgram={initialProgram} initialBillingPlan={initialBillingPlan} />
             </div>

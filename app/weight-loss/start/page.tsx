@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Start Your Intake | GLP Weight Loss | Clear Choice Pharmacy",
     description:
-      `Secure medical intake for Semaglutide and Tirzepatide. ${weightLossHowYouPay()} a compounding pharmacy licensed to dispense in the patient's state ships the medication after RxAve routes the prescription approved medication.`,
+      `Secure medical intake for Semaglutide and Tirzepatide. ${weightLossHowYouPay()}`,
     url: `${SITE_URL}/weight-loss/start`,
     type: "website",
   },
@@ -161,7 +161,7 @@ const trustFeatures = [
   {
     icon: Clock,
     title: "Review time",
-    description: WEIGHT_LOSS_DOCTOR_REVIEW,
+    description: "A licensed doctor reviews your intake.",
   },
 ]
 
@@ -169,7 +169,6 @@ const processSteps = [
   "Review your selected Semaglutide or Tirzepatide kit",
   "Complete the secure medical questionnaire and vitals",
   "Answer clinical screening questions and upload photo ID",
-  weightLossHowYouPay(),
   WEIGHT_LOSS_DOCTOR_REVIEW,
   WEIGHT_LOSS_PARTNER_FULFILLMENT,
 ]

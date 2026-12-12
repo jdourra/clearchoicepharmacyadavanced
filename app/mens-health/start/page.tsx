@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { ClinicalIntakeForm } from "@/components/clinical-intake-form"
-import { NATIONAL_PARTNER_CARE_NOTE, SITE_URL } from "@/lib/site-config"
+import { SITE_URL } from "@/lib/site-config"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
@@ -37,7 +37,7 @@ const trustFeatures = [
   {
     icon: Clock,
     title: "Review time",
-    description: `Ola Health reviews your intake. ${LIVE_VIDEO_VISIT_NOTE}`,
+    description: "Ola Health reviews your intake.",
   },
 ]
 
@@ -76,10 +76,8 @@ export default async function MensHealthStartPage({ searchParams }: PageProps) {
                   Complete Your ED Troche Order
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                  Finish your secure intake for ED medication. Ola Health reviews it. If
-                  approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships it.
+                  Finish your secure intake for ED medication. Ola Health reviews it.
                 </p>
-                <p className="mt-3 text-sm text-muted-foreground">{NATIONAL_PARTNER_CARE_NOTE}</p>
                 {linkedOrderId ? (
                   <p className="mt-3 text-sm rounded-lg border border-sky-200 bg-sky-50 text-sky-900 px-4 py-3">
                     Linked to prescription order <span className="font-mono font-medium">{linkedOrderId}</span>.

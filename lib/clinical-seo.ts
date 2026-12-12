@@ -1,6 +1,4 @@
-import { weightLossHowYouPay } from "@/lib/weight-loss-catalog"
 import { SITE_URL } from "@/lib/site-config"
-import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export { SITE_URL }
 
@@ -147,7 +145,7 @@ export const NATIONWIDE_SERVICES = [
     serviceType: "Medical weight loss",
     path: "/weight-loss",
     description:
-      "Patients can start an intake in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it. A pharmacy licensed to dispense in that state fills and ships an approved prescription. Clear Choice Pharmacy does not compound or ship these vials.",
+      "Patients can start an intake in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it.",
   }),
   nationwideServiceSchema({
     name: "Hormone therapy",
@@ -169,7 +167,7 @@ export const MENS_HEALTH_FAQS: FaqItem[] = [
   {
     question: "Do you offer Tadalafil and Sildenafil?",
     answer:
-      `Yes. Sildenafil, tadalafil, and a dual combination are available after Ola Health reviews your intake. ${LIVE_VIDEO_VISIT_NOTE} If approved, RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it. Pricing starts from $39/mo for Sildenafil and $49/mo for Tadalafil on quarterly billing.`,
+      "Yes. Sildenafil, tadalafil, and a dual combination are available after Ola Health reviews your intake. Pricing starts from $39/mo for Sildenafil and $49/mo for Tadalafil on quarterly billing.",
   },
   {
     question: "Is Tadalafil the same as Cialis?",
@@ -194,12 +192,12 @@ export const MENS_HEALTH_FAQS: FaqItem[] = [
   {
     question: "Do you serve patients outside Michigan?",
     answer:
-      `Yes for weight loss, hormone therapy, and ED medication, except in Alaska, Mississippi, and New Jersey. Ola Health reviews the intake, and RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it. Prescriptions that Clear Choice Pharmacy dispenses itself remain limited to Michigan patients. ${LIVE_VIDEO_VISIT_NOTE}`,
+      "Yes for weight loss, hormone therapy, and ED medication, except in Alaska, Mississippi, and New Jersey. Prescriptions that Clear Choice Pharmacy dispenses itself remain limited to Michigan patients.",
   },
   {
     question: "Is the consultation private?",
     answer:
-      "Yes. The online consultation is confidential. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the medication discreetly.",
+      "Yes. The online consultation is confidential, and approved medication ships discreetly.",
   },
 ]
 
@@ -207,17 +205,17 @@ export const WEIGHT_LOSS_FAQS: FaqItem[] = [
   {
     question: "Do you offer Semaglutide and Tirzepatide for weight management?",
     answer:
-      `Yes. ${weightLossHowYouPay()} A licensed doctor reviews the intake. If treatment is approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships compounded semaglutide or tirzepatide. Clear Choice Pharmacy does not compound or ship these vials. Individual results may vary.`,
+      "Yes. This is a cash-pay program. A licensed doctor reviews the intake. Individual results may vary.",
   },
   {
     question: "Is compounded Semaglutide the same as Ozempic or Wegovy?",
     answer:
-      "No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not compound these vials and does not dispense brand-name Ozempic or Wegovy.",
+      "No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
   },
   {
     question: "Is compounded Tirzepatide the same as Zepbound or Mounjaro?",
     answer:
-      "No. This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not compound these vials and does not dispense brand-name Zepbound or Mounjaro.",
+      "No. This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Zepbound or Mounjaro.",
   },
   {
     question: "What is the difference between Semaglutide and Tirzepatide?",
@@ -232,12 +230,12 @@ export const WEIGHT_LOSS_FAQS: FaqItem[] = [
   {
     question: "How much does provider-guided weight management cost?",
     answer:
-      "Compounded semaglutide kits are priced by weekly injection dose from $134–$289 depending on strength and billing plan. Tirzepatide kits range from $149–$319 by weekly dose. Every 30-day kit includes 4 weekly injections, doctor review, supplies, and shipping by the compounding pharmacy. Clear Choice Pharmacy does not compound or ship these vials. If a live visit is required, a $25 add-on applies on monthly billing and is waived with the 90-day (3-kit) supply.",
+      "Compounded semaglutide kits are priced by weekly injection dose from $134–$289 depending on strength and billing plan. Tirzepatide kits range from $149–$319 by weekly dose. Every 30-day kit includes 4 weekly injections, doctor review, supplies, and shipping. If a live visit is required, a $25 add-on applies on monthly billing and is waived with the 90-day (3-kit) supply.",
   },
   {
     question: "Who is eligible for provider-guided weight management?",
     answer:
-      "Eligibility is determined by a licensed doctor after your online health review. Approval is not guaranteed. If treatment is approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the medication.",
+      "Eligibility is determined by a licensed doctor after your online health review. Approval is not guaranteed.",
   },
 ]
 

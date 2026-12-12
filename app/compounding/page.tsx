@@ -30,7 +30,7 @@ export default function CompoundingPage() {
             <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-2">Pharmacy services</p>
             <h1 className="text-3xl md:text-4xl font-bold mb-4">Partner compounding pharmacies</h1>
             <p className="text-muted-foreground leading-relaxed">
-              Clear Choice Pharmacy does not compound any medication. Ola Health reviews the intake. {PARTNER_COMPOUNDING_ROUTE} This
+              Ola Health reviews the intake. {PARTNER_COMPOUNDING_ROUTE} This
               covers semaglutide, tirzepatide, ED troches, and hormone therapy.
             </p>
           </div>
@@ -75,8 +75,7 @@ export default function CompoundingPage() {
               <Link href="/weight-loss" className="text-primary hover:underline">
                 medical weight loss program
               </Link>
-              , Ola Health reviews the intake. If a prescription is approved, RxAve routes it to Vios Compounding Pharmacy, MediVera Compounding Pharmacy, or The Pharmacy Hub. That pharmacy compounds, dispenses, and ships the semaglutide or
-              tirzepatide. Clear Choice Pharmacy does not compound those vials. Learn
+              , Ola Health reviews the intake. If a prescription is approved, one of the pharmacies above compounds and ships the semaglutide or tirzepatide. Learn
               more about{" "}
               <Link href="/weight-loss/semaglutide" className="text-primary hover:underline">
                 Semaglutide kits

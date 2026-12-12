@@ -15,7 +15,7 @@ import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/clinical-seo"
 export const metadata: Metadata = {
   title: { absolute: "GLP-1 Weight Management | Clear Choice Pharmacy" },
   description:
-    "Learn how GLP-1 medications support provider-guided weight management. RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses approved semaglutide and tirzepatide. Clear Choice Pharmacy does not compound or ship these vials.",
+    "Learn how GLP-1 medications support provider-guided weight management. A licensed doctor reviews the intake before any prescription.",
   alternates: { canonical: `${SITE_URL}/weight-loss/glp-1` },
   openGraph: {
     title: "GLP-1 Weight Management | Clear Choice Pharmacy",
@@ -39,7 +39,7 @@ export default function Glp1Page() {
         badge="GLP-1 education"
         headline="GLP-1 Weight Management in Michigan"
         subheadline="How glucagon-like peptide-1 therapies fit into provider-guided care."
-        description="GLP-1 receptor agonists are prescription medications used under clinician supervision for weight management and related metabolic care. RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses approved semaglutide and tirzepatide. Clear Choice Pharmacy does not compound or ship these vials."
+        description="GLP-1 receptor agonists are prescription medications used under clinician supervision for weight management and related metabolic care."
         highlight="Educational overview · Not medical advice · Partner pharmacy fulfillment"
         primaryCta={{ label: "View medical weight loss program", href: "/weight-loss" }}
         secondaryCta={{ label: "Compare medications", href: "/weight-loss/medications" }}
@@ -60,8 +60,7 @@ export default function Glp1Page() {
           <p>
             These programs use compounded semaglutide and compounded tirzepatide. The compounded medication is not
             FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense
-            brand-name Ozempic, Wegovy, Mounjaro, or Zepbound. RxAve routes an approved prescription to a licensed
-            compounding pharmacy.
+            brand-name Ozempic, Wegovy, Mounjaro, or Zepbound.
           </p>
         </div>
       </ContentSection>
@@ -74,10 +73,10 @@ export default function Glp1Page() {
         />
         <BenefitList
           items={[
-            "Semaglutide: GLP-1 receptor agonist used in provider-guided weight management. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state.",
+            "Semaglutide: GLP-1 receptor agonist used in provider-guided weight management.",
             "Tirzepatide: Dual GLP-1/GIP pathway option when a doctor determines it is appropriate.",
-            "Evaluation first: Intake, photo ID, and doctor review happen before a compounding pharmacy licensed to dispense in the patient's state prepares the medication. RxAve routes the prescription.",
-            "Pharmacy role: RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships approved kits. Clear Choice does not.",
+            "Evaluation first: intake, photo ID, and doctor review happen before any prescription.",
+            "An approved kit ships after a doctor approves treatment.",
           ]}
         />
         <div className="mt-8 flex flex-wrap gap-3">

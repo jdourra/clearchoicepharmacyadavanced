@@ -87,7 +87,7 @@ export default function MensHealthPage() {
         badge="Men's Health · ED"
         headline="Tadalafil & Sildenafil"
         subheadline="Sildenafil from $39/mo and Tadalafil from $49/mo on quarterly billing—transparent cash-pay pricing."
-        description={`Sildenafil and tadalafil after Ola Health reviews your intake. ${LIVE_VIDEO_VISIT_NOTE} If approved, RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the medication.`}
+        description="Sildenafil and tadalafil after Ola Health reviews your intake."
         highlight="Start your intake · Provider review · Pharmacy-compounded · Discreet delivery"
         primaryCta={{
           label: "Start your intake",
@@ -261,7 +261,7 @@ export default function MensHealthPage() {
       <PremiumCta
         icon="heart"
         title="Ready to Get Started?"
-        description="Start your intake for ED medication. Ola Health reviews it before RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it."
+        description="Start your intake for ED medication. Ola Health reviews it before a prescription is issued."
         primaryCta={{
           label: "Start your intake",
           href: ED_LANDING_URL,

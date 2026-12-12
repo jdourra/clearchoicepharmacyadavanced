@@ -92,7 +92,7 @@ export const WEIGHT_LOSS_DOCTOR_REVIEW =
   `A licensed doctor reviews your intake. ${LIVE_VIDEO_VISIT_NOTE} Approval depends on that review and is not guaranteed.`
 
 export const WEIGHT_LOSS_PARTNER_FULFILLMENT =
-  "If treatment is approved, a partner pharmacy compounds and ships the medication. Clear Choice Pharmacy does not compound."
+  "Shipping starts after a doctor approves treatment."
 
 export function weightLossPaymentPatientNote(): string {
   return WEIGHT_LOSS_ONLINE_CARD_HOLD_ENABLED

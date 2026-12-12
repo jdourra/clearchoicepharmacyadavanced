@@ -9,7 +9,6 @@ import { Card } from "@/components/ui/card"
 import { SiteHeader } from "@/components/site-header"
 import { CompoundedMedicationNotice } from "@/components/compounded-medication-notice"
 import { weightLossHowYouPay } from "@/lib/weight-loss-catalog"
-import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -175,7 +174,7 @@ export default function HomePage() {
               <Card className="p-5">
                 <h3 className="font-semibold mb-2">How the program works</h3>
                 <p className="text-sm text-muted-foreground mb-3">
-                  Choose a kit, complete a secure intake, and upload your photo ID. {weightLossHowYouPay()}
+                  Choose a kit, complete a secure intake, and upload your photo ID.
                 </p>
                 <Link href="/weight-loss#how-it-works" className="text-sm text-primary hover:underline">
                   See program steps
@@ -254,8 +253,7 @@ export default function HomePage() {
                   Where can patients start a Semaglutide or Tirzepatide intake?
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Intakes are open except in Alaska, Mississippi, and New Jersey. {weightLossHowYouPay()} Individual results
-                  may vary.{" "}
+                  Intakes are open except in Alaska, Mississippi, and New Jersey. Individual results may vary.{" "}
                   <Link href="/weight-loss" className="text-primary hover:underline">
                     Explore the medical weight loss program
                   </Link>
@@ -276,11 +274,8 @@ export default function HomePage() {
               <div>
                 <h3 className="font-semibold text-lg mb-2">Who evaluates and who fills the medication?</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Ola Health reviews your intake and decides whether a prescription is appropriate. {LIVE_VIDEO_VISIT_NOTE}{" "}
-                  RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's
-                  state, which dispenses and ships an approved kit. Clear Choice Pharmacy does not compound or ship
-                  these vials. Other non-compounded prescriptions we fill are dispensed from Westland to Michigan
-                  patients.{" "}
+                  Ola Health reviews your intake. A partner pharmacy fills an approved prescription. Other
+                  non-compounded prescriptions we fill are dispensed from Westland to Michigan patients.{" "}
                   <Link href="/about" className="text-primary hover:underline">
                     About Clear Choice Pharmacy
                   </Link>
@@ -290,7 +285,7 @@ export default function HomePage() {
               <div>
                 <h3 className="font-semibold text-lg mb-2">How do Semaglutide and Tirzepatide kits work?</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Each kit is a cash-pay supply of weekly injections. {weightLossHowYouPay()} Review dosing and starter
+                  Each kit is a cash-pay supply of weekly injections. Review dosing and starter
                   options on each program page.{" "}
                   <Link href="/weight-loss/medications" className="text-primary hover:underline">
                     Compare medication options

@@ -278,7 +278,7 @@ export function WeightLossProductDetail({ program, content }: WeightLossProductD
                 <Link href={intakeUrl}>Start intake</Link>
               </Button>
               <p className="text-xs text-center text-muted-foreground">
-                Secure health questionnaire. {weightLossHowYouPay()}
+                Secure health questionnaire.
               </p>
             </CardContent>
           </Card>

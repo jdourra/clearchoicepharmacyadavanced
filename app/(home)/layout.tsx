@@ -1,7 +1,5 @@
 import type { Metadata } from "next"
 import { buildFaqJsonLd, HOME_DESCRIPTION, HOME_TITLE, SITE_KEYWORDS, SITE_URL } from "@/lib/clinical-seo"
-import { weightLossHowYouPay } from "@/lib/weight-loss-catalog"
-import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -36,7 +34,7 @@ const homeFaqJsonLd = buildFaqJsonLd([
   {
     question: "Where can patients start a Semaglutide or Tirzepatide intake?",
     answer:
-      `Intakes are open except in Alaska, Mississippi, and New Jersey. ${weightLossHowYouPay()}`,
+      "Intakes are open except in Alaska, Mississippi, and New Jersey.",
   },
   {
     question: "Is compounded Semaglutide the same as Ozempic?",
@@ -46,12 +44,12 @@ const homeFaqJsonLd = buildFaqJsonLd([
   {
     question: "Who evaluates and who fills the medication?",
     answer:
-      `Ola Health reviews your intake and decides whether a prescription is appropriate. ${LIVE_VIDEO_VISIT_NOTE} RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships an approved kit. Clear Choice Pharmacy does not compound or ship these vials.`,
+      "Ola Health reviews your intake. A partner pharmacy fills an approved prescription.",
   },
   {
     question: "How do Semaglutide and Tirzepatide kits work?",
     answer:
-      `Each kit is a cash-pay supply of weekly injections. ${weightLossHowYouPay()}`,
+      "Each kit is a cash-pay supply of weekly injections.",
   },
 ])
 
