@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
+import { SiteFooter } from "@/components/site-footer"
 
 type LegalPageShellProps = {
   title: string
@@ -17,6 +18,7 @@ export function LegalPageShell({ title, children }: LegalPageShellProps) {
         <h1 className="text-3xl font-bold mb-8">{title}</h1>
         <div className="prose prose-slate max-w-none space-y-4 text-muted-foreground">{children}</div>
       </main>
+      <SiteFooter />
     </div>
   )
 }

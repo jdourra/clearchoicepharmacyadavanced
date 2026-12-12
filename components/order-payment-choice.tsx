@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { CreditCard, Loader2, Phone, CheckCircle2, ArrowLeft } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
+import { SiteFooter } from "@/components/site-footer"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -237,6 +238,7 @@ export function OrderPaymentChoice({ orderId }: { orderId: string }) {
           </Card>
         </div>
       </main>
+      <SiteFooter />
     </div>
   )
 }

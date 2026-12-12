@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { MapPin, Phone, Printer } from "lucide-react"
 import { SiteLogo } from "@/components/site-logo"
+import { LegitScriptSeal } from "@/components/legitscript-seal"
 import {
   PHARMACY_FAX_DISPLAY,
   PHARMACY_PHONE_DISPLAY,
@@ -136,7 +137,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="border-t pt-6">
+        <div className="border-t pt-6 flex flex-col items-center gap-4">
+          <LegitScriptSeal />
           <p className="text-sm text-muted-foreground text-center">
             &copy; {new Date().getFullYear()} Clear Choice Pharmacy. All rights reserved.
           </p>
