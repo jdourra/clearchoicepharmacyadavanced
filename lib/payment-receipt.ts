@@ -48,7 +48,7 @@ function money(value: number): string {
 }
 
 function paymentMethod(status: string): string {
-  if (status === "paid_zelle") return "Zelle or Venmo"
+  if (status === "paid_zelle") return "Paid"
   if (status === "paid_in_person") return "Paid at the pharmacy"
   return "Card"
 }

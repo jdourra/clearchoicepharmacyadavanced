@@ -78,7 +78,6 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { applyResidentialProfile, usePatientProfilePrefill } from "@/lib/patient-profile-prefill"
-import { LEGAL_BUSINESS_NAME, ZELLE_PAYMENT_EMAIL } from "@/lib/site-config"
 
 type BillingPlan = WeightLossBillingPlan
 
@@ -919,27 +918,15 @@ export function WeightLossIntakeForm({
         treatmentLabel={selectedProgram?.name}
         returnHref="/weight-loss"
         returnLabel="Return to Weight Loss"
-        steps={
-          requireCardPayment
-            ? [
-                "You pay on this website before the intake is sent to the doctor",
-                WEIGHT_LOSS_DOCTOR_REVIEW,
-                "You'll receive an email with the decision. If treatment is not approved, you are refunded",
-                WEIGHT_LOSS_PARTNER_FULFILLMENT,
-              ]
-            : [
-                `Pay $${holdQuote?.totalBilled ?? ""} by Zelle or Venmo to ${ZELLE_PAYMENT_EMAIL}. The payment shows as ${LEGAL_BUSINESS_NAME}. Put your name in the memo.`,
-                "Your intake is sent after the payment arrives. If the name on the Zelle or Venmo screen is different, call (248) 987-6182 and do not send the payment.",
-                "A receipt is emailed after the pharmacy confirms the payment. If treatment is not approved, you are refunded.",
-                WEIGHT_LOSS_DOCTOR_REVIEW,
-                WEIGHT_LOSS_PARTNER_FULFILLMENT,
-              ]
-        }
+        steps={[
+          "You pay by card on this website before the intake is sent to the doctor",
+          WEIGHT_LOSS_DOCTOR_REVIEW,
+          "You'll receive an email with the decision. If treatment is not approved, you are refunded",
+          WEIGHT_LOSS_PARTNER_FULFILLMENT,
+        ]}
       >
         <p className="text-sm text-muted-foreground">
-          {requireCardPayment
-            ? "Thank you for completing your weight loss intake. A licensed doctor reviews it, and RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which ships the medication if treatment is approved."
-            : `Thank you for completing your weight loss intake. Pay $${holdQuote?.totalBilled ?? ""} by Zelle or Venmo to ${ZELLE_PAYMENT_EMAIL}. The payment shows as ${LEGAL_BUSINESS_NAME}, the legal name of Clear Choice Pharmacy.`}
+          Thank you for completing your weight loss intake. A licensed doctor reviews it, and RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which ships the medication if treatment is approved.
         </p>
       </IntakeSuccessPanel>
     )
@@ -1151,16 +1138,8 @@ export function WeightLossIntakeForm({
                   productName={selectedProgram.name}
                   productSubtitle={`${selectedProgram.subtitle} · ${selectedTierMeta?.label ?? "Selected"}`}
                   billingLabel={formData.selectedBillingPlan === "monthly" ? "Monthly" : "90-day (3-kit)"}
-                  priceLine={
-                    requireCardPayment
-                      ? `Kit: $${holdQuote.totalBilled} · card hold, charged only if approved`
-                      : `Kit: $${holdQuote.totalBilled} · pay by Zelle or Venmo after you submit`
-                  }
-                  paymentNote={
-                    requireCardPayment
-                      ? "Prescription required after clinician review. Payment is authorized as a hold and captured only if approved."
-                      : `Prescription required after clinician review. Pay $${holdQuote.totalBilled} by Zelle or Venmo at ${ZELLE_PAYMENT_EMAIL} after you submit. The payment shows as ${LEGAL_BUSINESS_NAME}.`
-                  }
+                  priceLine={`Kit: $${holdQuote.totalBilled} · card hold, charged only if approved`}
+                  paymentNote="Prescription required after clinician review. Payment is authorized as a hold and captured only if approved."
                   changeHref="/weight-loss#programs"
                 />
                 <div className="space-y-2 rounded-xl border-2 border-primary bg-primary/5 p-4">
@@ -1367,9 +1346,7 @@ export function WeightLossIntakeForm({
           <CardHeader>
             <CardTitle>Identity &amp; Consent</CardTitle>
             <CardDescription>
-              {requireCardPayment
-                ? `Verify your photo ID and pay on this website. ${WEIGHT_LOSS_DOCTOR_REVIEW}`
-                : `Verify your photo ID, then pay by Zelle or Venmo after you submit. ${WEIGHT_LOSS_DOCTOR_REVIEW}`}
+              {`Verify your photo ID and pay by card on this website. ${WEIGHT_LOSS_DOCTOR_REVIEW}`}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -1383,9 +1360,7 @@ export function WeightLossIntakeForm({
                     Kit total: ${holdQuote.totalBilled}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    {requireCardPayment
-                      ? "You pay this amount on this website. If a doctor does not approve treatment, you are refunded."
-                      : `Pay this amount by Zelle or Venmo to ${ZELLE_PAYMENT_EMAIL} after you submit. The payment shows as ${LEGAL_BUSINESS_NAME}. If a doctor does not approve treatment, you are refunded.`}
+                    You pay this amount by card on this website. If a doctor does not approve treatment, you are refunded.
                     {holdQuote.liveVisitAddon > 0
                       ? ` A $${holdQuote.liveVisitAddon} live-visit add-on may be added on monthly billing if your clinician requires a live visit.`
                       : " The live-visit add-on is waived on a 90-day supply."}
@@ -1507,20 +1482,9 @@ export function WeightLossIntakeForm({
                     isFieldInvalid("authorizeHold") && "text-destructive"
                   )}
                 >
-                  {requireCardPayment ? (
-                    <>
-                      I agree to pay <strong>${holdQuote?.totalBilled ?? 0}</strong> on this website for my{" "}
-                      {selectedTierMeta?.label ?? "selected"} kit(s). This amount is charged only if a doctor approves
-                      treatment. If treatment is not approved, I am refunded. *
-                    </>
-                  ) : (
-                    <>
-                      I will pay <strong>${holdQuote?.totalBilled ?? 0}</strong> by Zelle or Venmo to {ZELLE_PAYMENT_EMAIL} after
-                      I submit, for my {selectedTierMeta?.label ?? "selected"} kit(s). The payment will show as{" "}
-                      {LEGAL_BUSINESS_NAME}, the legal name of Clear Choice Pharmacy. If treatment is not approved, I
-                      will be refunded. *
-                    </>
-                  )}
+                  I agree to pay <strong>${holdQuote?.totalBilled ?? 0}</strong> by card on this website for my{" "}
+                  {selectedTierMeta?.label ?? "selected"} kit(s). This amount is charged only if a doctor approves
+                  treatment. If treatment is not approved, I am refunded. *
                 </Label>
               </div>
               <p className="text-xs text-muted-foreground">{weightLossPaymentPatientNote()}</p>

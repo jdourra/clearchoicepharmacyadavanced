@@ -19,10 +19,9 @@ import { IntakeIdentityPaymentSection } from "@/components/intake-identity-payme
 import { IntakeValidationAlert } from "@/components/intake-validation-alert"
 import { IntakeSuccessPanel } from "@/components/intake-success-panel"
 import { IntakePhysicianCallNotice } from "@/components/intake-physician-call-notice"
-import { emptyIntakePaymentValues, validateIntakeIdentityOnly } from "@/lib/intake-payment"
+import { emptyIntakePaymentValues, validateIntakePayment } from "@/lib/intake-payment"
 import { MichiganOnlyNotice } from "@/components/michigan-only-notice"
 import { MICHIGAN_STATE_NAME } from "@/lib/michigan-eligibility"
-import { LEGAL_BUSINESS_NAME, ZELLE_PAYMENT_EMAIL } from "@/lib/site-config"
 import { applyResidentialProfile, usePatientProfilePrefill } from "@/lib/patient-profile-prefill"
 import { scrollToFirstField } from "@/lib/intake-field-labels"
 import { authFetch } from "@/lib/session"
@@ -252,7 +251,7 @@ export function EdTabletTelemedicineIntakeForm({
     if (!formData.agreeToTelehealth) fields.push("agreeToTelehealth")
     if (!formData.agreeToPrivacy) fields.push("agreeToPrivacy")
     if (clinicalIntakeMode) {
-      const paymentCheck = validateIntakeIdentityOnly(identityValues)
+      const paymentCheck = validateIntakePayment(identityValues)
       if (!paymentCheck.valid) fields.push(...paymentCheck.fields)
       if (!formData.authorizeHold) fields.push("authorizeHold")
     }
@@ -260,7 +259,7 @@ export function EdTabletTelemedicineIntakeForm({
       setInvalidFields(new Set(fields))
       scrollToFirstField(fields)
       return clinicalIntakeMode
-        ? "Please upload your ID, confirm Zelle or Venmo payment, and accept all required consents."
+        ? "Please upload your ID, authorize the card payment, and accept all required consents."
         : "Please upload your ID and accept all required consents."
     }
     return ""
@@ -328,15 +327,14 @@ export function EdTabletTelemedicineIntakeForm({
           idBackKey: formData.idBackKey,
           idFrontUploaded: Boolean(formData.idFrontKey),
           idBackUploaded: Boolean(formData.idBackKey),
-          paymentOnFile: false,
-          stripePaymentIntentId: null,
+          paymentOnFile: clinicalIntakeMode ? formData.paymentAuthorized : false,
+          stripePaymentIntentId: clinicalIntakeMode ? formData.stripePaymentIntentId : null,
         },
         consents: {
           agreeToTerms: formData.agreeToTerms,
           agreeToTelehealth: formData.agreeToTelehealth,
           agreeToPrivacy: formData.agreeToPrivacy,
-          authorizeHold: false,
-          acknowledgePayAtPharmacy: clinicalIntakeMode ? formData.authorizeHold : true,
+          authorizeHold: clinicalIntakeMode ? formData.authorizeHold : false,
         },
       }
 
@@ -629,7 +627,7 @@ export function EdTabletTelemedicineIntakeForm({
               intakePrefix={`rx-ed-${orderId || "checkout"}`}
               invalidFields={invalidFields}
               idPrefix="rx-ed"
-              showPayment={false}
+              showPayment={clinicalIntakeMode}
             />
             <div className="space-y-3">
               {clinicalIntakeMode ? (
@@ -646,7 +644,7 @@ export function EdTabletTelemedicineIntakeForm({
                     onCheckedChange={(checked) => updateFormData("authorizeHold", checked === true)}
                   />
                   <Label htmlFor="authorizeHold" className="font-normal cursor-pointer leading-snug">
-                    I will pay ${totalBilled.toFixed(2)} by Zelle or Venmo to {ZELLE_PAYMENT_EMAIL} after I submit. The payment will show as {LEGAL_BUSINESS_NAME}. Put my name in the memo. If treatment is not approved, I will be refunded.
+                    I authorize a card hold of ${totalBilled.toFixed(2)}. The card is charged only if a clinician approves treatment. If treatment is not approved, the hold is released.
                   </Label>
                 </div>
               ) : null}

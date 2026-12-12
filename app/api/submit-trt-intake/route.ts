@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server"
 import { sql } from "@/lib/db"
 import { getTrtProgram } from "@/lib/trt-catalog"
-import { formatPaymentSummary, requireIntakeIdentitySubmission, type IntakeConsents, type IntakePaymentMetadata } from "@/lib/intake-payment"
-import { sendWeightLossZellePaymentEmail } from "@/lib/weight-loss-zelle-payment-email"
+import { formatPaymentSummary, requireIntakePaymentSubmission, type IntakeConsents, type IntakePaymentMetadata } from "@/lib/intake-payment"
+import { paymentStatusFromHold } from "@/lib/intake-payment-status"
+import { verifyPaymentHoldReady } from "@/lib/stripe-server"
 import { STANDARD_INTAKE_STATUS } from "@/lib/telehealth/intake-status"
 import {
   formatInjectionConsentsSummary,
@@ -166,14 +167,13 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    data.identity.stripePaymentIntentId = null
-    data.identity.paymentOnFile = false
-    if (data.consents && !data.consents.acknowledgePayAtPharmacy && data.consents.authorizeHold) {
-      data.consents.acknowledgePayAtPharmacy = true
-    }
-    const paymentError = requireIntakeIdentitySubmission(data.consents, data.identity)
+    const paymentError = requireIntakePaymentSubmission(data.consents, data.identity)
     if (paymentError) {
       return NextResponse.json({ error: paymentError }, { status: 400 })
+    }
+    const stripeCheck = await verifyPaymentHoldReady(data.identity.stripePaymentIntentId || "")
+    if (!stripeCheck.ok) {
+      return NextResponse.json({ error: stripeCheck.error || "Payment not authorized" }, { status: 400 })
     }
 
     if (!data.consents?.injection) {
@@ -292,14 +292,8 @@ export async function POST(request: NextRequest) {
         state: data.patientInfo.state,
         zip: data.patientInfo.zipCode,
       },
-      stripePaymentIntentId: null,
-      paymentStatus: "awaiting_pharmacy",
-    })
-
-    await sendWeightLossZellePaymentEmail({
-      to: data.patientInfo.email,
-      patientName: `${data.patientInfo.firstName} ${data.patientInfo.lastName}`.trim(),
-      submissionId,
+      stripePaymentIntentId: data.identity.stripePaymentIntentId,
+      paymentStatus: paymentStatusFromHold(data.identity.stripePaymentIntentId),
     })
 
     return NextResponse.json({ success: true, submissionId })

@@ -31,7 +31,7 @@ import {
 } from "@/lib/clinical-provider"
 import { IntakePhysicianCallNotice } from "@/components/intake-physician-call-notice"
 import { CompoundedMedicationNotice } from "@/components/compounded-medication-notice"
-import { LEGAL_BUSINESS_NAME, PHYSICIAN_DECIDES_DOSE, ZELLE_PAYMENT_EMAIL } from "@/lib/site-config"
+import { PHYSICIAN_DECIDES_DOSE } from "@/lib/site-config"
 import {
   ED_FORMULATIONS,
   calculateEdOrderPricing,
@@ -45,7 +45,7 @@ import { selectedSyncVisit, SyncVisitField, syncVisitSelectionError, useSyncVisi
 import { requiresSyncVisit } from "@/lib/us-states"
 import { IntakeOrderSummary } from "@/components/intake-order-summary"
 import { IntakeValidationAlert } from "@/components/intake-validation-alert"
-import { emptyIntakePaymentValues, getIntakeIdentityInvalidFields, paymentCapturedOnClient } from "@/lib/intake-payment"
+import { emptyIntakePaymentValues, getIntakePaymentInvalidFields, paymentCapturedOnClient } from "@/lib/intake-payment"
 import type { EdFormulationAddOn } from "@/lib/ed-add-ons"
 import { scrollToFirstField } from "@/lib/intake-field-labels"
 import { applyResidentialProfile, usePatientProfilePrefill } from "@/lib/patient-profile-prefill"
@@ -295,16 +295,22 @@ function getEdStepValidation(formData: FormData, currentStep: number): StepValid
           return { valid: false, message: "Please complete shipping address information.", fields }
         }
       }
-      for (const field of getIntakeIdentityInvalidFields(formData)) add(field)
-      if (fields.length > 0) {
-        return { valid: false, message: "Please upload the front and back of your photo ID.", fields }
+      for (const field of getIntakePaymentInvalidFields(formData)) add(field)
+      if (fields.includes("idUploading") || fields.includes("idFrontFile") || fields.includes("idBackFile") || fields.includes("stripePayment")) {
+        return {
+          valid: false,
+          message: fields.includes("stripePayment")
+            ? "Please upload your ID and authorize the card payment."
+            : "Please upload the front and back of your photo ID.",
+          fields,
+        }
       }
       if (!formData.agreeToTerms) add("agreeToTerms")
       if (!formData.agreeToTelehealth) add("agreeToTelehealth")
       if (!formData.agreeToPrivacy) add("agreeToPrivacy")
       if (!formData.authorizeHold) add("authorizeHold")
       if (fields.length > 0) {
-        return { valid: false, message: "Please agree to all terms and confirm you will pay by Zelle or Venmo.", fields }
+        return { valid: false, message: "Please agree to all terms and authorize the card payment.", fields }
       }
       return { valid: true, message: "", fields: [] }
     }
@@ -524,16 +530,15 @@ export function ClinicalIntakeForm({
             idBackKey: formData.idBackKey,
             idFrontUploading: formData.idFrontUploading,
             idBackUploading: formData.idBackUploading,
-            stripePaymentIntentId: null,
-            paymentAuthorized: false,
+            stripePaymentIntentId: formData.stripePaymentIntentId,
+            paymentAuthorized: formData.paymentAuthorized,
           }),
         },
         consents: {
           agreeToTerms: formData.agreeToTerms,
           agreeToTelehealth: formData.agreeToTelehealth,
           agreeToPrivacy: formData.agreeToPrivacy,
-          authorizeHold: false,
-          acknowledgePayAtPharmacy: formData.authorizeHold,
+          authorizeHold: formData.authorizeHold,
         },
         // NOTE: ID images would be uploaded to secure storage with BAA
         // NOTE: Payment info would be tokenized via Stripe/similar before transmission
@@ -1647,7 +1652,8 @@ export function ClinicalIntakeForm({
           }}
           onChange={updateFormData}
           totalBilled={totalBilled}
-          showPayment={false}
+          showPayment
+          invalidFields={new Set(validationFields)}
         />
         
         {/* Consents */}
@@ -1697,7 +1703,7 @@ export function ClinicalIntakeForm({
                 onCheckedChange={(checked) => updateFormData("authorizeHold", checked as boolean)}
               />
               <Label htmlFor="authorizeHold" className="font-normal text-sm cursor-pointer">
-                I will pay <strong>${totalBilled}</strong> by Zelle or Venmo to {ZELLE_PAYMENT_EMAIL} after I submit. The payment will show as {LEGAL_BUSINESS_NAME}. Put my name in the memo. If treatment is not approved, I will be refunded. *
+                I authorize a card hold of <strong>${totalBilled}</strong>. The card is charged only if a clinician approves treatment. If treatment is not approved, the hold is released. *
               </Label>
             </div>
           </div>
@@ -1742,7 +1748,7 @@ export function ClinicalIntakeForm({
         <CardDescription>
           {step === 1 && PHYSICIAN_DECIDES_DOSE}
           {step === 2 && "Complete required fields so your provider can review safely"}
-          {step === 3 && "Verify your identity, then pay by Zelle or Venmo after you submit"}
+          {step === 3 && "Verify your identity and authorize the card payment"}
           {step === 4 && "Review your submission status"}
         </CardDescription>
       </CardHeader>

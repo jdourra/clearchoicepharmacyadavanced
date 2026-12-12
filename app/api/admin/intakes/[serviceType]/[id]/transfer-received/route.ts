@@ -51,7 +51,7 @@ export async function POST(request: Request, { params }: RouteParams) {
     await notifyClinicianQueue({
       submissionId: id,
       subject: `[${serviceType.toUpperCase()} ${id}] Payment received — ${name}`,
-      body: `Zelle or Venmo payment was confirmed for ${name} (${String(intake.email || "")}). Review intake ${id} in the admin.`,
+      body: `Payment was confirmed for ${name} (${String(intake.email || "")}). Review intake ${id} in the admin.`,
     })
 
     const receipt = canEmailPaymentReceipt(serviceType)

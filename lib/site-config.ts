@@ -29,12 +29,8 @@ export const INTAKE_EMAIL = "intake@clearchoicepharmacy.com"
 /** Legal identity shown for pharmacy certification. */
 export const LEGAL_BUSINESS_NAME = "LNR Associates LLC"
 export const PHARMACY_DBA = "Clear Choice Pharmacy"
-/** Zelle and Venmo address. The transfer shows LEGAL_BUSINESS_NAME. */
-export const ZELLE_PAYMENT_EMAIL = "payment@clearchoicepharmacy.com"
-/** Zelle and Venmo use the same address. */
-export const CASH_PAY_TRANSFER_EMAIL = ZELLE_PAYMENT_EMAIL
 export const CASH_PAY_INSTRUCTION =
-  `After you submit, pay by Zelle or Venmo at ${CASH_PAY_TRANSFER_EMAIL}. The payment shows as ${LEGAL_BUSINESS_NAME}. Put your name in the memo. The intake is sent for review after the payment arrives. If treatment is not approved, the pharmacy refunds you. If the name on the Zelle or Venmo screen is different, call (248) 987-6182 and do not send the payment.`
+  "Pay by card on this website. The card is authorized during intake and charged only if a clinician approves treatment. If treatment is not approved, the authorization is released. Card numbers are not stored on this website."
 export const MICHIGAN_PHARMACY_LICENSE = "5301013716"
 export const PHARMACY_STREET = "8276 Merriman Rd"
 export const PHARMACY_CITY = "Westland"

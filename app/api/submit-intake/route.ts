@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server"
 import { sql } from "@/lib/db"
 import { ED_PRODUCT_LABELS, calculateEdOrderPricing, type EdBillingPlan } from "@/lib/ed-troche-catalog"
 import { formatEdAddOnsWithPricing, parseEdAddOns, type EdFormulationAddOn } from "@/lib/ed-add-ons"
-import { requireIntakeIdentitySubmission, type IntakePaymentMetadata } from "@/lib/intake-payment"
-import { sendWeightLossZellePaymentEmail } from "@/lib/weight-loss-zelle-payment-email"
+import { requireIntakePaymentSubmission, type IntakePaymentMetadata } from "@/lib/intake-payment"
+import { paymentStatusFromHold } from "@/lib/intake-payment-status"
+import { verifyPaymentHoldReady } from "@/lib/stripe-server"
 import { STANDARD_INTAKE_STATUS } from "@/lib/telehealth/intake-status"
 import { PRIMARY_PHYSICIAN } from "@/lib/clinical-provider"
 import { requireUsState } from "@/lib/us-states"
@@ -292,11 +293,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid email format" }, { status: 400 })
     }
 
-    data.identity.stripePaymentIntentId = null
-    data.identity.paymentOnFile = false
-    const paymentError = requireIntakeIdentitySubmission(data.consents, data.identity as IntakePaymentMetadata)
+    const paymentError = requireIntakePaymentSubmission(data.consents, data.identity as IntakePaymentMetadata)
     if (paymentError) {
       return NextResponse.json({ error: paymentError }, { status: 400 })
+    }
+    const stripeCheck = await verifyPaymentHoldReady(data.identity.stripePaymentIntentId || "")
+    if (!stripeCheck.ok) {
+      return NextResponse.json({ error: stripeCheck.error || "Payment not authorized" }, { status: 400 })
     }
 
     const hasHardStop =
@@ -425,20 +428,14 @@ export async function POST(request: NextRequest) {
         state: data.patientInfo.state,
         zip: data.patientInfo.zipCode,
       },
-      stripePaymentIntentId: null,
-      paymentStatus: "awaiting_pharmacy",
-    })
-
-    await sendWeightLossZellePaymentEmail({
-      to: data.patientInfo.email,
-      patientName: `${data.patientInfo.firstName} ${data.patientInfo.lastName}`.trim(),
-      submissionId,
+      stripePaymentIntentId: data.identity.stripePaymentIntentId,
+      paymentStatus: paymentStatusFromHold(data.identity.stripePaymentIntentId),
     })
 
     return NextResponse.json(
       {
         success: true,
-        message: `Your intake is saved. Pay by Zelle or Venmo, and a licensed clinician reviews it after the payment arrives.`,
+        message: `Your intake is saved. A licensed clinician reviews it after the card authorization.`,
         submissionId,
         estimatedReviewTime: PRIMARY_PHYSICIAN.reviewSla,
       },

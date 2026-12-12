@@ -158,7 +158,7 @@ async function emailPatientCancelled(
   const paymentLine = holdReleased
     ? "Any card authorization hold has been released. You will not be charged."
     : payment === "paid_zelle"
-      ? "If you already sent a Zelle or Venmo payment, call us and we will refund it."
+      ? "If you already paid, call us and we will refund it."
       : "No payment was collected."
 
   const text = `Hi ${patientName},

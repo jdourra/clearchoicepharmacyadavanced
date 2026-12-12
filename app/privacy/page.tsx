@@ -7,7 +7,6 @@ import {
   MICHIGAN_PHARMACY_LICENSE,
   PHARMACY_ADDRESS_LINE,
   TELEHEALTH_PROVIDER,
-  ZELLE_PAYMENT_EMAIL,
 } from "@/lib/site-config"
 
 export const metadata: Metadata = {
@@ -29,8 +28,7 @@ export default function PrivacyPage() {
         We collect information you submit on an intake: your name, contact details, date of birth, address, medical
         history, medications, identity documents, and the treatment you are asking about. We also keep records of
         orders, shipping, and payment. Weight loss, hormone therapy, ED medication, and pharmacy orders are paid by
-        Zelle or Venmo to {ZELLE_PAYMENT_EMAIL}. The transfer shows as {LEGAL_BUSINESS_NAME}. The memo is your name.
-        This website is not accepting card payments right now, and we do not store card numbers.
+        card on this website. Card numbers are processed by the card processor and are not stored on this website.
       </p>
       <h2 className="text-xl font-semibold text-foreground pt-4">How we use and share information</h2>
       <p>

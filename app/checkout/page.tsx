@@ -30,7 +30,6 @@ import {
 } from "@/lib/michigan-eligibility"
 import { formatPhoneInput } from "@/lib/phone"
 import { MichiganOnlyNotice } from "@/components/michigan-only-notice"
-import { LEGAL_BUSINESS_NAME, ZELLE_PAYMENT_EMAIL } from "@/lib/site-config"
 
 const PRESCRIPTION_UPLOAD_TYPES = new Set(["image/jpeg", "image/png", "application/pdf"])
 
@@ -46,7 +45,6 @@ export default function CheckoutPage() {
   const [transferRxNumbers, setTransferRxNumbers] = useState("")
   const [transferPharmacyName, setTransferPharmacyName] = useState("")
   const [transferPharmacyPhone, setTransferPharmacyPhone] = useState("")
-  const paymentPreference = "pay_by_phone" as const
   const router = useRouter()
   const [formData, setFormData] = useState({
     firstName: "",
@@ -177,9 +175,7 @@ export default function CheckoutPage() {
           prescription_method: prescriptionMethod,
           notes: prescriptionNotes,
           patient_state: formData.state || MICHIGAN_STATE_NAME,
-          ...(prescriptionMethod !== "telemedicine"
-            ? { payment_preference: paymentPreference }
-            : {}),
+          payment_preference: "pay_now",
         }),
       })
 
@@ -214,7 +210,7 @@ export default function CheckoutPage() {
         return
       }
 
-      router.push(`/confirmation?orderId=${data.order.id}&orderNumber=${data.order.order_number}`)
+      router.push(`/account/orders/${data.order.id}/pay`)
     } catch (err: any) {
       console.log("[v0] Order error:", err.message)
       setLoading(false)
@@ -746,9 +742,8 @@ export default function CheckoutPage() {
                     <div className="bg-muted/50 rounded-lg p-4 text-sm space-y-2">
                       <p className="font-semibold">Payment</p>
                       <p>
-                        After you place this order, pay ${total.toFixed(2)} by Zelle or Venmo to {ZELLE_PAYMENT_EMAIL}.
-                        The payment shows as {LEGAL_BUSINESS_NAME}. Put your name in the memo. Card payments are not
-                        accepted on this website right now.
+                        After you place this order, pay ${total.toFixed(2)} by card. You will go to the secure card
+                        checkout next. Card numbers are not stored on this website.
                       </p>
                     </div>
 

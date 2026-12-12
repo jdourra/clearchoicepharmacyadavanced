@@ -4,7 +4,6 @@ import {
   LEGAL_BUSINESS_NAME,
   MICHIGAN_PHARMACY_LICENSE,
   TELEHEALTH_PROVIDER,
-  ZELLE_PAYMENT_EMAIL,
 } from "@/lib/site-config"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
@@ -44,10 +43,10 @@ export default function TermsPage() {
       <h2 className="text-xl font-semibold text-foreground pt-4">Payment</h2>
       <p>
         Prices are shown before you submit. For weight loss, hormone therapy, ED medication, and prescriptions Clear
-        Choice Pharmacy dispenses, you pay by Zelle or Venmo at {ZELLE_PAYMENT_EMAIL} after you submit. The payment
-        shows as {LEGAL_BUSINESS_NAME}. Put your name in the memo. The intake is sent for review after the payment
-        arrives. If treatment is not approved, that payment is refunded. See the Refund Policy for when an approved
-        prescription can no longer be refunded. Card payments are not accepted on this website right now.
+        Choice Pharmacy dispenses, you pay by card on this website. The card is authorized when you submit and charged
+        only if a clinician approves treatment. If treatment is not approved, the authorization is released. See the
+        Refund Policy for when an approved prescription can no longer be refunded. Card numbers are not stored on this
+        website.
       </p>
       <h2 className="text-xl font-semibold text-foreground pt-4">Contact</h2>
       <p>

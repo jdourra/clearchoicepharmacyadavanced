@@ -1,5 +1,5 @@
 import type { RejuvenationVial } from "@/lib/rejuvenation-vial-catalog"
-import { CASH_PAY_INSTRUCTION, LEGAL_BUSINESS_NAME, PARTNER_COMPOUNDING_ROUTE, PHYSICIAN_DECIDES_DOSE, ZELLE_PAYMENT_EMAIL } from "@/lib/site-config"
+import { CASH_PAY_INSTRUCTION, PARTNER_COMPOUNDING_ROUTE, PHYSICIAN_DECIDES_DOSE } from "@/lib/site-config"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export type WeightLossBillingPlan = "monthly" | "quarterly"
@@ -77,19 +77,14 @@ export const WEIGHT_LOSS_INTAKE_HOLD_NOTE =
 export const WEIGHT_LOSS_PAY_AT_PHARMACY_NOTE =
   "If a card hold was not placed online, the pharmacy collects payment after approval on the card terminal, by phone, or in cash."
 
-/**
- * Online card holds stay off until LegitScript certification unlocks the live Stripe secret key.
- * Set this to true only after STRIPE_SECRET_KEY and the publishable key are from the same live account.
- */
-export const WEIGHT_LOSS_ONLINE_CARD_HOLD_ENABLED = false
+/** Card authorization on the intake. Requires the live Stripe keys on the server. */
+export const WEIGHT_LOSS_ONLINE_CARD_HOLD_ENABLED = true
 
 export const WEIGHT_LOSS_PHARMACY_COLLECTION_NOTE = CASH_PAY_INSTRUCTION
 
-/** One sentence for pages and metadata. Card wording returns when online card holds are turned on. */
+/** One sentence for pages and metadata. */
 export function weightLossHowYouPay(): string {
-  return WEIGHT_LOSS_ONLINE_CARD_HOLD_ENABLED
-    ? "You pay on this website. You are charged only if a doctor approves treatment."
-    : `After you submit, pay by Zelle or Venmo at ${ZELLE_PAYMENT_EMAIL}. The payment shows as ${LEGAL_BUSINESS_NAME}.`
+  return "You pay by card on this website. You are charged only if a doctor approves treatment."
 }
 
 /** Shown on weight-loss pages. Do not name the outside clinician network. */

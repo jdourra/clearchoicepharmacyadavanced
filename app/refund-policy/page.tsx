@@ -6,7 +6,6 @@ import {
   MICHIGAN_PHARMACY_LICENSE,
   PHARMACY_DBA,
   TELEHEALTH_PROVIDER,
-  ZELLE_PAYMENT_EMAIL,
 } from "@/lib/site-config"
 
 export const metadata: Metadata = {
@@ -24,8 +23,8 @@ export default function RefundPolicyPage() {
       </p>
       <h2 className="text-xl font-semibold text-foreground pt-4">Semaglutide and tirzepatide</h2>
       <p>
-        After you submit, pay by Zelle or Venmo at {ZELLE_PAYMENT_EMAIL}. The payment shows as {LEGAL_BUSINESS_NAME}. Put your
-        name in the memo. The intake is sent to {TELEHEALTH_PROVIDER} after the payment arrives. If treatment is not
+        You pay by card on this website. The card is authorized when you submit and charged only if treatment is
+        approved. The intake is sent to {TELEHEALTH_PROVIDER} after the card is authorized. If treatment is not
         approved, the medication payment is refunded. If treatment is approved, {FULFILLMENT_PHARMACY} routes the
         prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the medication. Clear Choice Pharmacy
         does not compound or dispense compounded medication. Once that pharmacy has started preparing the prescription,
@@ -35,8 +34,8 @@ export default function RefundPolicyPage() {
       <h2 className="text-xl font-semibold text-foreground pt-4">Medications Clear Choice Pharmacy dispenses</h2>
       <p>
         Non-compounded prescriptions filled at our Westland pharmacy are for Michigan patients. ED medication and hormone
-        therapy use the same Zelle or Venmo payment as weight loss. The payment shows as {LEGAL_BUSINESS_NAME}. Put your
-        name in the memo. {TELEHEALTH_PROVIDER} reviews the intake after the payment arrives. If treatment is approved,{" "}
+        therapy use the same card payment as weight loss. {TELEHEALTH_PROVIDER} reviews the intake after the card is
+        authorized. If treatment is approved,{" "}
         {FULFILLMENT_PHARMACY} routes the prescription to a compounding pharmacy licensed to dispense in the patient's state. If treatment is not approved,
         the payment is refunded. Once that pharmacy has
         started preparing an approved prescription, that order is not refundable. A dispensed compounded prescription cannot be returned.

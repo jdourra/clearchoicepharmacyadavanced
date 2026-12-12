@@ -2,11 +2,11 @@ import { NextResponse } from "next/server"
 import { sql } from "@/lib/db"
 import { savePrescriptionTelemedicineIntake } from "@/lib/order-prescription-admin"
 import {
-  requireIntakeIdentitySubmission,
+  requireIntakePaymentSubmission,
   type IntakeConsents,
   type IntakePaymentMetadata,
 } from "@/lib/intake-payment"
-import { sendWeightLossZellePaymentEmail } from "@/lib/weight-loss-zelle-payment-email"
+import { verifyPaymentHoldReady } from "@/lib/stripe-server"
 import { STANDARD_INTAKE_STATUS } from "@/lib/telehealth/intake-status"
 import { getUserIdFromRequest } from "@/lib/server-session"
 import type { RequestedMedicationLine } from "@/lib/prescription-telemedicine-clinical-intake"
@@ -118,16 +118,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: miError }, { status: 403 })
     }
 
-    if (identity) {
-      identity.stripePaymentIntentId = null
-      identity.paymentOnFile = false
-    }
-    if (consents && !consents.acknowledgePayAtPharmacy && consents.authorizeHold) {
-      consents.acknowledgePayAtPharmacy = true
-    }
-    const paymentError = requireIntakeIdentitySubmission(consents, identity)
+    const paymentError = requireIntakePaymentSubmission(consents, identity)
     if (paymentError) {
       return NextResponse.json({ error: paymentError }, { status: 400 })
+    }
+    const stripeCheck = await verifyPaymentHoldReady(identity?.stripePaymentIntentId || "")
+    if (!stripeCheck.ok) {
+      return NextResponse.json({ error: stripeCheck.error || "Payment not authorized" }, { status: 400 })
     }
 
     const submissionId = `CCR-RXTM-${Date.now().toString(36).toUpperCase()}`
@@ -136,7 +133,7 @@ export async function POST(request: Request) {
 
     const partnerResult = {
       partnerName: "Clinician network",
-      partnerStatus: "waiting_for_payment",
+      partnerStatus: "ready_for_clinician_network",
     }
 
     const rows = await sql(
@@ -175,7 +172,7 @@ export async function POST(request: Request) {
         checkout.notes || "",
         JSON.stringify(payload),
         STANDARD_INTAKE_STATUS.pending,
-        null,
+        identity?.stripePaymentIntentId || null,
         identity?.idFrontKey || null,
         identity?.idBackKey || null,
         partnerResult.partnerName,
@@ -188,16 +185,9 @@ export async function POST(request: Request) {
     }
 
     await sql(
-      `UPDATE prescription_telemedicine_intake SET payment_status = 'awaiting_pharmacy' WHERE id = $1`,
+      `UPDATE prescription_telemedicine_intake SET payment_status = 'authorized' WHERE id = $1`,
       [submissionId]
     ).catch(() => [])
-
-    await sendWeightLossZellePaymentEmail({
-      to: String(patientInfo.email),
-      patientName: `${String(patientInfo.firstName)} ${String(patientInfo.lastName)}`.trim(),
-      submissionId,
-      amount: Number(checkout.total) > 0 ? Number(checkout.total) : undefined,
-    })
 
     return NextResponse.json({
       success: true,

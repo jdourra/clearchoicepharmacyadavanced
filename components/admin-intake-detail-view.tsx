@@ -33,7 +33,6 @@ import {
 import { formatWeightLossSupplyFromKitCount } from "@/lib/weight-loss-catalog"
 import { WeightLossChargeHighlight } from "@/components/weight-loss-charge-highlight"
 import { formatPaymentStatus } from "@/lib/intake-payment-status"
-import { LEGAL_BUSINESS_NAME, ZELLE_PAYMENT_EMAIL } from "@/lib/site-config"
 import { olaDecisionNotice } from "@/lib/ola/webhook-decision"
 import { staffAuthFetch } from "@/lib/staff-session"
 import {
@@ -351,7 +350,7 @@ export function AdminIntakeDetailView({
       setReviewMessage(
         (result.alreadySent
           ? "This intake was already sent."
-          : String(result.detail || "Zelle payment confirmed. The intake was sent for clinician review.")) + receiptNote
+          : String(result.detail || "Payment confirmed. The intake was sent for clinician review.")) + receiptNote
       )
       router.refresh()
     } catch (err) {
@@ -818,7 +817,7 @@ export function AdminIntakeDetailView({
                     )}
                     {payAtPharmacy && !alreadySentToClinician && (
                       <p className="mt-1 text-sm text-muted-foreground">
-                        Waiting for Zelle or Venmo at {ZELLE_PAYMENT_EMAIL}. The payment shows as {LEGAL_BUSINESS_NAME}.
+                        Waiting for the card authorization. The patient pays by card on the intake.
                         Send the intake only after that deposit arrives.
                       </p>
                     )}
@@ -852,10 +851,10 @@ export function AdminIntakeDetailView({
                       <div className="mt-3 space-y-2">
                         <Button type="button" disabled={confirmingZelle} onClick={confirmZelleAndSend}>
                           {confirmingZelle ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                          Zelle or Venmo payment received
+                          Payment received — send for review
                         </Button>
                         <p className="text-xs text-muted-foreground">
-                          Confirms the Zelle or Venmo deposit and sends this intake for review. This does not charge a card.
+                          Marks this intake paid and sends it for review. This does not charge a card.
                         </p>
                       </div>
                     ) : null}
@@ -1004,7 +1003,7 @@ export function AdminIntakeDetailView({
                     <div className="rounded-lg border p-3 space-y-2">
                       {payAtPharmacy ? (
                         <p className="text-xs text-muted-foreground">
-                          No card payment on this intake. Use Zelle or Venmo payment received above after the deposit arrives. That sends the intake for review.
+                          No card payment on this intake. Use Payment received — send for review after the patient has paid. That sends the intake for review.
                         </p>
                       ) : canChargeLiveVisit ? (
                         <div className="flex items-start gap-2">
@@ -1350,7 +1349,7 @@ export function AdminIntakeDetailView({
                   )}
                   {payAtPharmacy && (
                     <p className="text-xs text-muted-foreground">
-                      This intake has no card payment. Use Zelle or Venmo payment received after the deposit arrives. That sends the intake for review.
+                      This intake has no card payment. Use Payment received — send for review after the patient has paid. That sends the intake for review.
                     </p>
                   )}
                   <p className="text-xs text-muted-foreground">
