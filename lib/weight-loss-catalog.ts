@@ -1,5 +1,5 @@
 import type { RejuvenationVial } from "@/lib/rejuvenation-vial-catalog"
-import { CASH_PAY_INSTRUCTION, PARTNER_COMPOUNDING_ROUTE, PHYSICIAN_DECIDES_DOSE } from "@/lib/site-config"
+import { CASH_PAY_INSTRUCTION, PHYSICIAN_DECIDES_DOSE } from "@/lib/site-config"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export type WeightLossBillingPlan = "monthly" | "quarterly"
@@ -91,7 +91,8 @@ export function weightLossHowYouPay(): string {
 export const WEIGHT_LOSS_DOCTOR_REVIEW =
   `A licensed doctor reviews your intake. ${LIVE_VIDEO_VISIT_NOTE} Approval depends on that review and is not guaranteed.`
 
-export const WEIGHT_LOSS_PARTNER_FULFILLMENT = `If treatment is approved, ${PARTNER_COMPOUNDING_ROUTE}`
+export const WEIGHT_LOSS_PARTNER_FULFILLMENT =
+  "If treatment is approved, a partner pharmacy compounds and ships the medication. Clear Choice Pharmacy does not compound."
 
 export function weightLossPaymentPatientNote(): string {
   return WEIGHT_LOSS_ONLINE_CARD_HOLD_ENABLED

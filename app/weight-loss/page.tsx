@@ -46,7 +46,7 @@ const PROGRAMS_URL = "/weight-loss#programs"
 export const metadata: Metadata = {
   title: { absolute: "Semaglutide & Tirzepatide Weight Loss | Clear Choice Pharmacy" },
   description:
-    `Provider-guided Semaglutide and Tirzepatide weight management. ${weightLossHowYouPay()} ${WEIGHT_LOSS_DOCTOR_REVIEW} ${WEIGHT_LOSS_PARTNER_FULFILLMENT}`,
+    "Provider-guided Semaglutide and Tirzepatide. You pay by card and are charged only if a doctor approves treatment. A partner pharmacy ships approved medication. Clear Choice does not compound.",
   alternates: {
     canonical: `${SITE_URL}/weight-loss`,
   },
@@ -102,10 +102,8 @@ export default function WeightLossPage() {
           </>
         }
         subheadline="Provider-guided Semaglutide and Tirzepatide kits from $134/mo."
-        description={
-          `${weightLossHowYouPay()} ${WEIGHT_LOSS_DOCTOR_REVIEW} ${WEIGHT_LOSS_PARTNER_FULFILLMENT} Individual results may vary.`
-        }
-        highlight={`${weightLossHowYouPay()} A live video visit is required in some states. Partner pharmacy ships.`}
+        description="You pay by card and are charged only if a doctor approves treatment. Some states require a live video visit. A partner pharmacy compounds and ships approved medication. Clear Choice does not compound. Results may vary."
+        highlight="Charged only if a doctor approves treatment."
         heroImage={{
           src: "/images/home-hero-clinical.png",
           alt: "Licensed clinician supporting medical weight management at Clear Choice Pharmacy",
@@ -126,8 +124,9 @@ export default function WeightLossPage() {
         />
         <div className="mt-6 prose prose-sm max-w-3xl text-muted-foreground">
           <p>
-            At Clear Choice Pharmacy, the pathway starts with an online intake. {weightLossHowYouPay()}{" "}
-            {WEIGHT_LOSS_DOCTOR_REVIEW} {WEIGHT_LOSS_PARTNER_FULFILLMENT} Learn more about{" "}
+            At Clear Choice Pharmacy, you start with an online intake. You pay by card and are charged only if a
+            doctor approves treatment. A partner pharmacy compounds and ships approved medication. Clear Choice does
+            not compound. Learn more about{" "}
             <Link href="/weight-loss/glp-1" className="text-primary hover:underline">
               GLP-1 weight management
             </Link>

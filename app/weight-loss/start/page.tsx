@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/site-footer"
 import { Shield, Lock, Clock, Phone, Mail } from "lucide-react"
 import {
   WEIGHT_LOSS_DOCTOR_REVIEW,
-  WEIGHT_LOSS_INTAKE_HOLD_NOTE,
   WEIGHT_LOSS_ONLINE_CARD_HOLD_ENABLED,
   WEIGHT_LOSS_PARTNER_FULFILLMENT,
   WEIGHT_LOSS_PROGRAMS,
@@ -13,7 +12,6 @@ import {
   getWeightLossDose,
   isWeightLossDoseId,
   weightLossHowYouPay,
-  weightLossPaymentPatientNote,
 } from "@/lib/weight-loss-catalog"
 import type { WeightLossDoseId } from "@/lib/weight-loss-catalog"
 import { SITE_URL } from "@/lib/site-config"
@@ -71,9 +69,8 @@ export default async function WeightLossStartPage({ searchParams }: PageProps) {
                   Complete Your GLP Order
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                  Finish your secure intake for Semaglutide or Tirzepatide. {WEIGHT_LOSS_DOCTOR_REVIEW}{" "}
-                  {WEIGHT_LOSS_PARTNER_FULFILLMENT}{" "}
-                  {requireOnlinePayment ? WEIGHT_LOSS_INTAKE_HOLD_NOTE : weightLossPaymentPatientNote()}
+                  Finish your secure intake for Semaglutide or Tirzepatide. You pay by card and are charged only if a
+                  doctor approves treatment. Some states require a live video visit.
                 </p>
               </div>
 
