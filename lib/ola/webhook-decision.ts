@@ -23,17 +23,17 @@ export function olaDecisionNotice(decision: string | null | undefined): { title:
     case "denied":
       return {
         title: "Clinician denied this visit",
-        body: "Release or refund the card payment. The clinician did not approve treatment.",
+        body: "The clinician did not approve treatment. The card hold is released.",
       }
     case "completed":
       return {
         title: "Clinician completed this visit",
-        body: "Do not refund. The visit was completed.",
+        body: "The visit was completed. The card hold is charged.",
       }
     case "prescription_submitted":
       return {
         title: "Prescription submitted",
-        body: "Do not refund. A prescription was submitted for this visit.",
+        body: "A prescription was submitted. The card hold is charged.",
       }
     case "no_show":
       return {
