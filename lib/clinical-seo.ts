@@ -91,9 +91,6 @@ export const SITE_KEYWORDS = [
   "compounded Semaglutide",
   "compounded Tirzepatide",
   "GLP-1 weight loss",
-  "Semaglutide weight loss Michigan",
-  "Tirzepatide weight loss Michigan",
-  "Clear Choice Pharmacy Westland",
 ]
 
 export type FaqItem = { question: string; answer: string }

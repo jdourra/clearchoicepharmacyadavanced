@@ -46,7 +46,7 @@ export default function WeightLossMedicationsPage() {
     <ClinicalLandingShell jsonLd={[breadcrumbs]}>
       <PremiumHero
         badge="Medication options"
-        headline="Weight Loss Medications in Michigan"
+        headline="Weight Loss Medications"
         subheadline="Semaglutide and tirzepatide. A live video visit is required in some states before a prescription."
         description="Semaglutide and tirzepatide ship after a doctor approves treatment."
         highlight="Not a drug catalog search · Clinical evaluation required"

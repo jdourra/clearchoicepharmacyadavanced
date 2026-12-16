@@ -3,7 +3,7 @@ import { weightLossHowYouPay } from "@/lib/weight-loss-catalog"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 const MI_DISCLAIMER =
-  "This article is for educational purposes only and is not medical advice. Compounded medications require a valid prescription after clinician review. Clear Choice Pharmacy currently serves Michigan patients only. Individual results vary. Discuss your health history with a licensed provider before starting any therapy."
+  "This article is for educational purposes only and is not medical advice. A valid prescription is required. Non-compounded prescriptions that Clear Choice Pharmacy dispenses itself are limited to Michigan patients. Individual results vary. Discuss your health history with a licensed provider before starting any therapy."
 
 const GLP_DISCLAIMER =
   `This article is for educational purposes only and is not medical advice. Compounded semaglutide and tirzepatide require a valid prescription after a licensed doctor reviews the intake. ${LIVE_VIDEO_VISIT_NOTE} RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships approved GLP-1 medication. Individual results vary.`
@@ -19,14 +19,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "semaglutide side effects",
       "semaglutide dosing",
       "ozempic wegovy explained",
-      "provider-guided weight management michigan",
+      "provider-guided weight management",
     ],
     category: "weight-loss",
     categoryLabel: "Weight Loss",
     publishedAt: "2026-07-14",
     updatedAt: "2026-08-17",
     readingMinutes: 8,
-    primaryKeyword: "how semaglutide works michigan",
+    primaryKeyword: "how semaglutide works",
     serviceHref: "/weight-loss/semaglutide",
     serviceCta: "View Semaglutide kit pricing",
     relatedSlugs: [
@@ -36,7 +36,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     ],
     intro: [
       "This guide explains Semaglutide in educational terms: how the therapy works, how brand-name products like Ozempic and Wegovy relate, common side effects, and what clinical review usually covers. Commercial kit pricing and checkout live on our Semaglutide program page.",
-      `At Clear Choice Pharmacy in Westland, Michigan, patients complete an intake. ${weightLossHowYouPay()} A licensed doctor reviews it before any medication is prepared.`,
+      `Patients complete an intake. ${weightLossHowYouPay()} A licensed doctor reviews it before any medication is prepared.`,
     ],
     sections: [
       {
@@ -63,7 +63,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         heading: "Who may be a candidate?",
         paragraphs: [
           "Eligibility depends on clinical review—not an online quiz alone. Providers commonly consider BMI, weight-related conditions, contraindications, and medication history. Patients with a personal or family history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia syndrome type 2, or those who are pregnant or planning pregnancy, are generally not candidates for GLP-1 therapy.",
-          "Patients in the United States can complete a secure intake. Ola Health reviews it before any medication is prepared.",
+          "Patients can complete a secure intake except in Alaska, Mississippi, and New Jersey. Ola Health reviews it before any medication is prepared.",
         ],
       },
       {
@@ -110,14 +110,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "tirzepatide side effects",
       "glp-1 gip therapy",
       "zepbound mounjaro explained",
-      "provider-guided weight management michigan",
+      "provider-guided weight management",
     ],
     category: "weight-loss",
     categoryLabel: "Weight Loss",
     publishedAt: "2026-07-14",
     updatedAt: "2026-08-17",
     readingMinutes: 8,
-    primaryKeyword: "how tirzepatide works michigan",
+    primaryKeyword: "how tirzepatide works",
     serviceHref: "/weight-loss/tirzepatide",
     serviceCta: "View Tirzepatide kit pricing",
     relatedSlugs: [
@@ -147,7 +147,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           "Once-weekly dual GLP-1/GIP injection",
           "Structured titration schedule",
           "Provider oversight for safety and response",
-          "Cash-pay kits with supplies included for Michigan patients",
+          "Cash-pay kits include the supplies for the weekly injections",
         ],
       },
       {
@@ -165,7 +165,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         ],
       },
       {
-        heading: "Cash-pay Tirzepatide near Metro Detroit",
+        heading: "Cash-pay tirzepatide kits",
         paragraphs: [
           "Compounded tirzepatide is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Review current pricing on the Tirzepatide program page, then complete an intake for clinical review.",
         ],
@@ -194,12 +194,12 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     slug: "semaglutide-vs-tirzepatide",
     title: "Semaglutide vs Tirzepatide: Educational Comparison for Patients",
     description:
-      "Side-by-side education on Semaglutide and Tirzepatide—mechanism, dosing, side effects, and how clinicians help Michigan patients choose between GLP-1 and dual GLP-1/GIP therapy.",
+      "Side-by-side education on Semaglutide and Tirzepatide—mechanism, dosing, side effects, and how a licensed clinician helps a patient choose between GLP-1 and dual GLP-1/GIP therapy.",
     keywords: [
       "semaglutide vs tirzepatide explained",
       "glp-1 vs dual agonist",
       "weight management injection comparison",
-      "provider-guided weight management michigan",
+      "provider-guided weight management",
     ],
     category: "weight-loss",
     categoryLabel: "Weight Loss",
@@ -245,7 +245,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: "How to decide with your provider",
         paragraphs: [
-          "Useful decision factors include prior GLP-1 experience, GI sensitivity, weight-related comorbidities, cost after insurance or cash-pay options, and your comfort with injection therapy. At Clear Choice Pharmacy, Michigan patients can review both programs on the medical weight loss hub, compare options on the medications page, and complete intake for clinician selection and approval.",
+          "Useful decision factors include prior GLP-1 experience, GI sensitivity, weight-related comorbidities, cost, and comfort with injection therapy. Patients can review both programs, compare options on the medications page, and complete an intake. A licensed clinician decides whether treatment is appropriate.",
         ],
       },
     ],
@@ -267,12 +267,12 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     slug: "compounded-semaglutide-vs-ozempic",
     title: "Compounded Semaglutide vs Brand-Name Ozempic and Wegovy",
     description:
-      "Educational differences between compounded Semaglutide and FDA-approved Ozempic or Wegovy—what patients should ask, and how Clear Choice Pharmacy serves Michigan patients.",
+      "Educational differences between compounded Semaglutide and FDA-approved Ozempic or Wegovy, and what patients should ask before starting.",
     keywords: [
       "compounded semaglutide vs brand",
       "ozempic wegovy differences",
       "compounding pharmacy glp-1",
-      "provider-guided weight management michigan",
+      "provider-guided weight management",
     ],
     category: "weight-loss",
     categoryLabel: "Weight Loss",
@@ -488,7 +488,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     slug: "testosterone-replacement-therapy-trt",
     title: "Testosterone Replacement Therapy (TRT): A Patient Guide",
     description:
-      "Learn what TRT is, common options like testosterone cypionate, cream, and enclomiphene, monitoring needs, and cash-pay TRT for Michigan patients.",
+      "Learn what TRT is, common options like testosterone cypionate, cream, and enclomiphene, and the monitoring a licensed doctor uses before treatment.",
     keywords: [
       "TRT",
       "testosterone replacement therapy",

@@ -37,7 +37,7 @@ export default function Glp1Page() {
     <ClinicalLandingShell jsonLd={[breadcrumbs]}>
       <PremiumHero
         badge="GLP-1 education"
-        headline="GLP-1 Weight Management in Michigan"
+        headline="GLP-1 Weight Management"
         subheadline="How glucagon-like peptide-1 therapies fit into provider-guided care."
         description="GLP-1 receptor agonists are prescription medications used under clinician supervision for weight management and related metabolic care."
         highlight="Educational overview · Not medical advice · Partner pharmacy fulfillment"

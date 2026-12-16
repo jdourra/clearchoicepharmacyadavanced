@@ -310,7 +310,9 @@ export default function HomePage() {
                 your provider.
               </p>
               <p className="leading-relaxed">
-                Serving Westland, Northville, Farmington Hills, Wixom, South Lyon, and Metro Detroit communities.{" "}
+                Weight loss, hormone therapy, and ED medication intakes are open in every U.S. state and the District
+                of Columbia except Alaska, Mississippi, and New Jersey. Clear Choice Pharmacy is licensed in Michigan.
+                Prescriptions this pharmacy dispenses itself remain for Michigan patients.{" "}
                 <Link href="/contact" className="text-primary hover:underline">
                   Contact us
                 </Link>
