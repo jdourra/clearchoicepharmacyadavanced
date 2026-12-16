@@ -178,8 +178,8 @@ export function IntakeIdentityPaymentSection({
             <CreditCard className="h-4 w-4" />
             <AlertTitle>Authorization hold — ${totalBilled}</AlertTitle>
             <AlertDescription>
-              Your card will be authorized for <strong>${totalBilled}</strong>. Funds are captured only after provider
-              clinical approval.
+              Apple Pay, Google Pay, or a card is authorized for <strong>${totalBilled}</strong>. The charge happens only
+              after a clinician approves treatment.
             </AlertDescription>
           </Alert>
 

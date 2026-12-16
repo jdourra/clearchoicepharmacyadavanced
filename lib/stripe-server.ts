@@ -29,7 +29,8 @@ export async function createPaymentHold(params: {
     amount: params.amountCents,
     currency: "usd",
     capture_method: "manual",
-    // Card only. A manual hold cannot include payment methods that must be captured immediately.
+    // Card hold, including Apple Pay and Google Pay. Those wallets authorize a card.
+    // Leave out methods that must be captured immediately.
     payment_method_types: ["card"],
     receipt_email: params.email,
     metadata: params.metadata ?? {},

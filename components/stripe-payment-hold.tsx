@@ -1,21 +1,19 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { CardElement, Elements, useElements, useStripe } from "@stripe/react-stripe-js"
+import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js"
 import { loadStripe, type Stripe } from "@stripe/stripe-js"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Loader2 } from "lucide-react"
 
 type StripePaymentHoldInnerProps = {
-  clientSecret: string
   paymentIntentId: string
   onAuthorized: (paymentIntentId: string) => void
   onError: (message: string) => void
 }
 
 function StripePaymentHoldInner({
-  clientSecret,
   paymentIntentId,
   onAuthorized,
   onError,
@@ -27,15 +25,18 @@ function StripePaymentHoldInner({
 
   const authorize = async () => {
     if (!stripe || !elements) return
-    const card = elements.getElement(CardElement)
-    if (!card) {
-      onError("Enter your card number, expiration date, and security code.")
-      return
-    }
     setBusy(true)
     try {
-      const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
-        payment_method: { card },
+      const { error: submitError } = await elements.submit()
+      if (submitError) {
+        onError(submitError.message || "Enter a card, or use Apple Pay or Google Pay.")
+        return
+      }
+
+      const { error, paymentIntent } = await stripe.confirmPayment({
+        elements,
+        confirmParams: { return_url: window.location.href },
+        redirect: "if_required",
       })
 
       if (error) {
@@ -59,17 +60,14 @@ function StripePaymentHoldInner({
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <p className="text-sm font-medium">Card number, expiration, and security code</p>
+        <p className="text-sm font-medium">Apple Pay, Google Pay, or card</p>
         <div className="rounded-md border bg-background px-3 py-3">
-          <CardElement
+          <PaymentElement
             options={{
-              style: {
-                base: {
-                  fontSize: "16px",
-                  color: "#111827",
-                  "::placeholder": { color: "#6b7280" },
-                },
-                invalid: { color: "#b91c1c" },
+              wallets: {
+                applePay: "auto",
+                googlePay: "auto",
+                link: "never",
               },
             }}
             onChange={(event) => {
@@ -208,9 +206,8 @@ export function StripePaymentHold({ amount, email, serviceType, onAuthorized, in
       data-field="stripePayment"
       className={invalid ? "rounded-lg ring-2 ring-destructive p-2 -m-2" : undefined}
     >
-      <Elements stripe={stripePromise}>
+      <Elements stripe={stripePromise} options={{ clientSecret }}>
         <StripePaymentHoldInner
-          clientSecret={clientSecret}
           paymentIntentId={paymentIntentId}
           onAuthorized={onAuthorized}
           onError={setError}
