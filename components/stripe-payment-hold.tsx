@@ -206,7 +206,7 @@ export function StripePaymentHold({ amount, email, serviceType, onAuthorized, in
       data-field="stripePayment"
       className={invalid ? "rounded-lg ring-2 ring-destructive p-2 -m-2" : undefined}
     >
-      <Elements stripe={stripePromise} options={{ clientSecret, locale: "en", currency: "usd" }}>
+      <Elements stripe={stripePromise} options={{ clientSecret, locale: "en" }}>
         <StripePaymentHoldInner
           paymentIntentId={paymentIntentId}
           onAuthorized={onAuthorized}
