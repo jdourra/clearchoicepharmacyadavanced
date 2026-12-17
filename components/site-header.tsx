@@ -79,7 +79,6 @@ export function SiteHeader() {
   const clinicalLinks = [
     { href: "/services", label: "All services" },
     { href: "/prescriptions", label: "Low cost prescription drugs" },
-    { href: "/compounding", label: "Partner pharmacies" },
     { href: "/mens-health", label: "Men's health (ED)" },
     { href: "/about", label: "About us" },
     { href: "/contact", label: "Contact" },
