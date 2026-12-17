@@ -65,7 +65,6 @@ export function SiteHeader() {
     { href: "/prescriptions", label: "Low cost prescriptions" },
     { href: "/medications", label: "See how much your medications cost" },
     { href: "/pricing", label: "How pricing works" },
-    { href: "/compounding", label: "Partner pharmacies" },
   ]
 
   const weightLossLinks = [

@@ -188,6 +188,7 @@ export async function createOrderCheckoutSession(params: {
     })),
     success_url: params.successUrl,
     cancel_url: params.cancelUrl,
+    adaptive_pricing: { enabled: false },
     metadata: {
       order_id: params.orderId,
       order_number: params.orderNumber,
@@ -230,6 +231,7 @@ export async function createBalanceCheckoutSession(params: {
     ],
     success_url: params.successUrl,
     cancel_url: params.cancelUrl,
+    adaptive_pricing: { enabled: false },
     metadata: {
       payment_type: "balance_request",
       balance_request_id: params.balanceRequestId,

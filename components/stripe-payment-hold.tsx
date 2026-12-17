@@ -100,11 +100,11 @@ type StripePaymentHoldProps = {
 
 async function resolveStripePromise(): Promise<ReturnType<typeof loadStripe>> {
   const buildTimeKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim()
-  if (buildTimeKey) return loadStripe(buildTimeKey)
+  if (buildTimeKey) return loadStripe(buildTimeKey, { locale: "en" })
 
   const res = await fetch("/api/payments/config")
   const data = await res.json().catch(() => ({}))
-  if (data.publishableKey) return loadStripe(data.publishableKey)
+  if (data.publishableKey) return loadStripe(data.publishableKey, { locale: "en" })
   return null
 }
 
@@ -206,7 +206,7 @@ export function StripePaymentHold({ amount, email, serviceType, onAuthorized, in
       data-field="stripePayment"
       className={invalid ? "rounded-lg ring-2 ring-destructive p-2 -m-2" : undefined}
     >
-      <Elements stripe={stripePromise} options={{ clientSecret }}>
+      <Elements stripe={stripePromise} options={{ clientSecret, locale: "en", currency: "usd" }}>
         <StripePaymentHoldInner
           paymentIntentId={paymentIntentId}
           onAuthorized={onAuthorized}

@@ -1,4 +1,5 @@
-import { SITE_URL } from "@/lib/site-config"
+import { PARTNER_COMPOUNDING_PHARMACY_LIST, SITE_URL } from "@/lib/site-config"
+import { PHARMACY_PHONE_DISPLAY } from "@/lib/phone"
 
 export { SITE_URL }
 
@@ -228,6 +229,10 @@ export const WEIGHT_LOSS_FAQS: FaqItem[] = [
     question: "How much does provider-guided weight management cost?",
     answer:
       "Compounded semaglutide kits are priced by weekly injection dose from $134–$289 depending on strength and billing plan. Tirzepatide kits range from $149–$319 by weekly dose. Every 30-day kit includes 4 weekly injections, doctor review, supplies, and shipping. If a live visit is required, a $25 add-on applies on monthly billing and is waived with the 90-day (3-kit) supply.",
+  },
+  {
+    question: "Which pharmacy fills an approved prescription?",
+    answer: `Ola Health reviews the intake. If a doctor approves treatment, RxAve routes the prescription to ${PARTNER_COMPOUNDING_PHARMACY_LIST}. That pharmacy compounds and ships the medication. Clear Choice Pharmacy does not compound. Please do not contact the dispensing pharmacy directly. Questions go to Clear Choice Pharmacy at ${PHARMACY_PHONE_DISPLAY}.`,
   },
   {
     question: "Who is eligible for provider-guided weight management?",
