@@ -204,7 +204,7 @@ ${formatPaymentSummary(data.identity, data.consents)}
 ───────────────────────────────────────────────────────────────────────────────
                         TELEMEDICINE CONSENTS
 ───────────────────────────────────────────────────────────────────────────────
-${data.consents?.injection ? formatInjectionConsentsSummary(data.consents.injection) : "Not provided"}
+${data.consents?.injection ? formatInjectionConsentsSummary(data.consents.injection, { variant: "weight-loss" }) : "Not provided"}
 
 ═══════════════════════════════════════════════════════════════════════════════
 `
