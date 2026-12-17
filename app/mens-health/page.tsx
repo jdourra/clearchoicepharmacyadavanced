@@ -51,8 +51,6 @@ export const metadata: Metadata = {
     "erectile dysfunction",
     "ED troches",
     "men's health",
-    "tadalafil Michigan",
-    "sildenafil Westland",
   ],
   alternates: {
     canonical: `${SITE_URL}/mens-health`,

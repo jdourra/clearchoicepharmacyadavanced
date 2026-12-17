@@ -426,6 +426,27 @@ export function WeightLossProductDetail({ program, content }: WeightLossProductD
         </AccordionItem>
       </Accordion>
 
+      <div className="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <Link href="/weight-loss" className="text-primary hover:underline">
+          Online medical weight loss program
+        </Link>
+        <Link href="/weight-loss/glp-1" className="text-primary hover:underline">
+          GLP-1 medications for weight loss
+        </Link>
+        <Link
+          href={program.id === "semaglutide" ? "/weight-loss/tirzepatide" : "/weight-loss/semaglutide"}
+          className="text-primary hover:underline"
+        >
+          {program.id === "semaglutide" ? "Tirzepatide pricing and treatment options" : "Semaglutide pricing and treatment options"}
+        </Link>
+        <Link href="/weight-loss/medications" className="text-primary hover:underline">
+          Weight loss medication options
+        </Link>
+        <Link href="/weight-loss/faq" className="text-primary hover:underline">
+          GLP-1 weight loss FAQ
+        </Link>
+      </div>
+
       <div className="mt-12 text-center rounded-2xl bg-primary/5 border border-primary/20 p-8 md:p-10">
         <h2 className="text-2xl font-bold mb-2">Ready to start?</h2>
         <p className="text-muted-foreground mb-6 max-w-xl mx-auto">

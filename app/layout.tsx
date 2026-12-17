@@ -36,13 +36,9 @@ export const metadata: Metadata = {
     address: true,
     telephone: true,
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: SITE_URL,
     siteName: "Clear Choice Pharmacy",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
@@ -84,16 +80,11 @@ export const metadata: Metadata = {
     shortcut: "/icon.svg",
   },
   category: "health",
-  classification: "Medical Weight Loss, Semaglutide, Tirzepatide, Compounding Pharmacy",
+  classification: "Online GLP-1 weight loss intake and Michigan pharmacy",
   other: {
-    "geo.region": "US-MI",
-    "geo.placename": "Westland",
-    "geo.position": "42.3486;-83.3508",
-    ICBM: "42.3486, -83.3508",
-    subject:
-      "Semaglutide and Tirzepatide weight loss | Clear Choice Pharmacy",
+    subject: "Online GLP-1 weight loss | Clear Choice Pharmacy",
     topic: "Medical Weight Loss",
-    coverage: "United States",
+    coverage: "Online intakes in the United States except Alaska, Mississippi, and New Jersey",
     ...(process.env.GOOGLE_SITE_VERIFICATION
       ? { "google-site-verification": process.env.GOOGLE_SITE_VERIFICATION }
       : {}),

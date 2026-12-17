@@ -23,7 +23,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { product: slug } = await params
   if (!isEdProductId(slug)) {
-    return { title: "Product Not Found | Clear Choice Pharmacy" }
+    return { title: "Product Not Found" }
   }
 
   const product = getEdTrocheProduct(slug)!

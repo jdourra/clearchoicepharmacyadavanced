@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import { LegalPageShell } from "@/components/legal-page-shell"
-import { FULFILLMENT_PHARMACY, TELEHEALTH_PROVIDER } from "@/lib/site-config"
+import { FULFILLMENT_PHARMACY, SITE_URL, TELEHEALTH_PROVIDER } from "@/lib/site-config"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export const metadata: Metadata = {
-  title: "Telehealth Consent | Clear Choice Pharmacy",
+  title: "Telehealth Consent",
   description: "Informed consent for telehealth visits reviewed by Ola Health.",
+  alternates: { canonical: `${SITE_URL}/telehealth-consent` },
 }
 
 export default function TelehealthConsentPage() {

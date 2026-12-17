@@ -6,12 +6,14 @@ import {
   LEGAL_BUSINESS_NAME,
   MICHIGAN_PHARMACY_LICENSE,
   PHARMACY_ADDRESS_LINE,
+  SITE_URL,
   TELEHEALTH_PROVIDER,
 } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Clear Choice Pharmacy",
+  title: "Privacy Policy",
   description: "How Clear Choice Pharmacy uses and shares information for telehealth and pharmacy services.",
+  alternates: { canonical: `${SITE_URL}/privacy` },
 }
 
 export default function PrivacyPage() {

@@ -23,7 +23,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { program: slug } = await params
   if (!isTrtProgramId(slug)) {
-    return { title: "Program Not Found | Clear Choice Pharmacy" }
+    return { title: "Program Not Found" }
   }
 
   const program = getTrtProgram(slug)!

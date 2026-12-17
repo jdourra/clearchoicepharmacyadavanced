@@ -3,11 +3,10 @@ import { PHARMACY_PHONE_DISPLAY } from "@/lib/phone"
 
 export { SITE_URL }
 
-export const HOME_TITLE =
-  "Semaglutide & Tirzepatide Weight Loss | Clear Choice Pharmacy"
+export const HOME_TITLE = "Online GLP-1 Weight Loss | Clear Choice Pharmacy"
 
 export const HOME_DESCRIPTION =
-  "Semaglutide and tirzepatide weight loss. Cash-pay compounded kits from $134/mo. Start an online intake. A licensed doctor reviews it before any prescription."
+  "Online GLP-1 weight loss with compounded semaglutide and tirzepatide from $134/mo. Not FDA-approved. A licensed doctor reviews the intake before any prescription."
 
 /** Primary service pages — used for JSON-LD navigation hints and consistent SEO labels. */
 export const SITE_NAV_LINKS = [
@@ -120,6 +119,17 @@ export function pharmacyProviderSchema() {
   }
 }
 
+/** Publisher of the online intake. Not a claim that this pharmacy dispenses nationwide. */
+export function intakeCoordinatorSchema() {
+  return {
+    "@type": "Organization" as const,
+    name: "Clear Choice Pharmacy",
+    url: SITE_URL,
+    description:
+      "Michigan-licensed pharmacy that coordinates the online intake and payment. It does not prescribe, compound, or dispense the compounded medication.",
+  }
+}
+
 export function nationwideServiceSchema(input: {
   name: string
   serviceType: string
@@ -133,7 +143,7 @@ export function nationwideServiceSchema(input: {
     description: input.description,
     url: `${SITE_URL}${input.path}`,
     areaServed: NATIONWIDE_AREA_SERVED,
-    provider: pharmacyProviderSchema(),
+    provider: intakeCoordinatorSchema(),
   }
 }
 
@@ -143,21 +153,21 @@ export const NATIONWIDE_SERVICES = [
     serviceType: "Medical weight loss",
     path: "/weight-loss",
     description:
-      "Patients can start an intake in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it.",
+      "Patients can start an intake in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it. Clear Choice Pharmacy does not compound or dispense the medication. A partner pharmacy licensed to dispense in the patient's state fills an approved prescription.",
   }),
   nationwideServiceSchema({
     name: "Hormone therapy",
     serviceType: "Hormone therapy",
     path: "/mens-health/trt/testosterone-cypionate",
     description:
-      "Patients can start a hormone-therapy intake in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it. A pharmacy licensed to dispense in that state fills an approved prescription.",
+      "Patients can start a hormone-therapy intake in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it. Clear Choice Pharmacy does not dispense this compounded medication. A pharmacy licensed to dispense in the patient's state fills an approved prescription.",
   }),
   nationwideServiceSchema({
     name: "ED medication",
     serviceType: "Erectile dysfunction treatment",
     path: "/mens-health",
     description:
-      "Patients can start an ED medication intake in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it. A pharmacy licensed to dispense in that state fills an approved prescription.",
+      "Patients can start an ED medication intake in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Ola Health reviews it. Clear Choice Pharmacy does not dispense this compounded medication. A pharmacy licensed to dispense in the patient's state fills an approved prescription.",
   }),
 ]
 
@@ -228,7 +238,7 @@ export const WEIGHT_LOSS_FAQS: FaqItem[] = [
   {
     question: "How much does provider-guided weight management cost?",
     answer:
-      "Compounded semaglutide kits are priced by weekly injection dose from $134–$289 depending on strength and billing plan. Tirzepatide kits range from $149–$319 by weekly dose. Every 30-day kit includes 4 weekly injections, doctor review, supplies, and shipping. If a live visit is required, a $25 add-on applies on monthly billing and is waived with the 90-day (3-kit) supply.",
+      "Compounded semaglutide kits are priced by weekly injection dose from $134–$249 depending on strength and billing plan. Tirzepatide kits range from $149–$319 by weekly dose. Every 30-day kit includes 4 weekly injections, doctor review, supplies, and shipping. If a live visit is required, a $25 add-on applies on monthly billing and is waived with the 90-day (3-kit) supply.",
   },
   {
     question: "Which pharmacy fills an approved prescription?",

@@ -17,14 +17,14 @@ import { formatUsd, getWeightLossPriceRange } from "@/lib/pricing-clarity"
 import { WEIGHT_LOSS_PROGRAMS } from "@/lib/weight-loss-catalog"
 
 export const metadata: Metadata = {
-  title: { absolute: "Weight Loss Medications | Clear Choice Pharmacy" },
+  title: { absolute: "Weight Loss Medication Options | Clear Choice Pharmacy" },
   description:
-    "Compare provider-guided semaglutide and tirzepatide kits. A doctor reviews the intake before any prescription.",
+    "Weight loss medication options: compounded semaglutide and compounded tirzepatide. Neither is FDA-approved or a brand-name product.",
   alternates: { canonical: `${SITE_URL}/weight-loss/medications` },
   openGraph: {
-    title: "Weight Loss Medications | Clear Choice Pharmacy",
+    title: "Weight Loss Medication Options | Clear Choice Pharmacy",
     description:
-      "Overview of semaglutide and tirzepatide kits.",
+      "Compare compounded semaglutide and compounded tirzepatide. Neither is FDA-approved or a brand-name product.",
     url: `${SITE_URL}/weight-loss/medications`,
     type: "website",
   },
@@ -46,7 +46,7 @@ export default function WeightLossMedicationsPage() {
     <ClinicalLandingShell jsonLd={[breadcrumbs]}>
       <PremiumHero
         badge="Medication options"
-        headline="Weight Loss Medications"
+        headline="Weight Loss Medication Options"
         subheadline="Semaglutide and tirzepatide. A live video visit is required in some states before a prescription."
         description="Semaglutide and tirzepatide ship after a doctor approves treatment."
         highlight="Not a drug catalog search · Clinical evaluation required"
@@ -126,7 +126,19 @@ export default function WeightLossMedicationsPage() {
           ]}
         />
         <p className="mt-8 text-sm text-muted-foreground">
-          Looking for everyday generic tablets instead? Use our{" "}
+          Read the{" "}
+          <Link href="/weight-loss/faq" className="text-primary hover:underline">
+            GLP-1 weight loss FAQ
+          </Link>
+          , the{" "}
+          <Link href="/weight-loss/glp-1" className="text-primary hover:underline">
+            GLP-1 medications overview
+          </Link>
+          , or the{" "}
+          <Link href="/learn/semaglutide-vs-tirzepatide" className="text-primary hover:underline">
+            semaglutide and tirzepatide comparison
+          </Link>
+          . Looking for everyday generic tablets instead? Use our{" "}
           <Link href="/medications" className="text-primary hover:underline">
             medication price lookup
           </Link>{" "}

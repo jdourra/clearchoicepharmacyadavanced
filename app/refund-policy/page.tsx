@@ -5,12 +5,14 @@ import {
   LEGAL_BUSINESS_NAME,
   MICHIGAN_PHARMACY_LICENSE,
   PHARMACY_DBA,
+  SITE_URL,
   TELEHEALTH_PROVIDER,
 } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: "Refund Policy | Clear Choice Pharmacy",
+  title: "Refund Policy",
   description: "Refund and cancellation policy for Clear Choice Pharmacy and partner-pharmacy medications.",
+  alternates: { canonical: `${SITE_URL}/refund-policy` },
 }
 
 export default function RefundPolicyPage() {

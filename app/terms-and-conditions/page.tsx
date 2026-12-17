@@ -3,13 +3,15 @@ import { LegalPageShell } from "@/components/legal-page-shell"
 import {
   LEGAL_BUSINESS_NAME,
   MICHIGAN_PHARMACY_LICENSE,
+  SITE_URL,
   TELEHEALTH_PROVIDER,
 } from "@/lib/site-config"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | Clear Choice Pharmacy",
+  title: "Terms and Conditions",
   description: "Terms and conditions for Clear Choice Pharmacy telehealth and pharmacy services.",
+  alternates: { canonical: `${SITE_URL}/terms-and-conditions` },
 }
 
 export default function TermsPage() {

@@ -39,7 +39,7 @@ const SHARED_KIT_INCLUDES = [
 
 export const WEIGHT_LOSS_PRODUCT_CONTENT: Record<WeightLossProductSlug, WeightLossProductContent> = {
   semaglutide: {
-    homeKitTitle: "Semaglutide Weight Management HomeKit",
+    homeKitTitle: "Semaglutide Online — Pricing and Treatment Options",
     tagline: "Provider-guided weight management · from $134/mo per 30-day kit",
     purpose:
       "Compounded semaglutide is a once-weekly injectable prepared by a compounding pharmacy licensed to dispense in the patient's state after Ola Health approves a patient-specific prescription. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not compound or dispense it and does not dispense brand-name Ozempic or Wegovy.",
@@ -81,7 +81,7 @@ export const WEIGHT_LOSS_PRODUCT_CONTENT: Record<WeightLossProductSlug, WeightLo
     ],
   },
   tirzepatide: {
-    homeKitTitle: "Tirzepatide Weight Management HomeKit",
+    homeKitTitle: "Tirzepatide Online — Pricing and Treatment Options",
     tagline: "Provider-guided weight management · from $149/mo per 30-day kit",
     purpose:
       "Compounded tirzepatide is a once-weekly injectable prepared by a compounding pharmacy licensed to dispense in the patient's state after Ola Health approves a patient-specific prescription. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not compound or dispense it and does not dispense brand-name Zepbound or Mounjaro.",
@@ -125,12 +125,10 @@ export const WEIGHT_LOSS_PRODUCT_CONTENT: Record<WeightLossProductSlug, WeightLo
 }
 
 export function getWeightLossProductPageTitle(program: WeightLossProgram): string {
-  const fromPrice =
-    program.doses[0]?.quarterlyKitPrice ?? program.doses[0]?.monthlyKitPrice ?? 0
   if (program.id === "semaglutide") {
-    return `Semaglutide from $${fromPrice}/mo | Weight Loss Kits | Clear Choice Pharmacy`
+    return "Semaglutide Online — Pricing and Treatment Options | Clear Choice Pharmacy"
   }
-  return `Tirzepatide from $${fromPrice}/mo | Weight Loss Kits | Clear Choice Pharmacy`
+  return "Tirzepatide Online — Pricing and Treatment Options | Clear Choice Pharmacy"
 }
 
 /** Floor “from” price for ads/SEO (90-day / multi-kit starter kit price). */

@@ -25,7 +25,7 @@ export const CASH_PAY_ED_TABLETS: Record<CashPayEdTabletSlug, CashPayEdTabletGui
     brandReference: "Viagra",
     searchQuery: "Sildenafil",
     path: "/prescriptions/sildenafil",
-    pageTitle: "Low Cost Sildenafil (Viagra Generic) Tablets | Cash-Pay | Clear Choice Pharmacy",
+    pageTitle: "Low Cost Sildenafil (Viagra Generic) Tablets | Cash-Pay",
     metaDescription:
       "Low cost Sildenafil tablets—the generic for Viagra—with transparent cash-pay pricing: Drug Cost + 15% + $5. Look up your strength for Michigan patients at Clear Choice Pharmacy, Westland.",
     h1: "Low Cost Sildenafil Tablets (Viagra Generic)",
@@ -68,7 +68,7 @@ export const CASH_PAY_ED_TABLETS: Record<CashPayEdTabletSlug, CashPayEdTabletGui
     brandReference: "Cialis",
     searchQuery: "Tadalafil",
     path: "/prescriptions/tadalafil",
-    pageTitle: "Low Cost Tadalafil (Cialis Generic) Tablets | Cash-Pay | Clear Choice Pharmacy",
+    pageTitle: "Low Cost Tadalafil (Cialis Generic) Tablets | Cash-Pay",
     metaDescription:
       "Low cost Tadalafil tablets—the generic for Cialis—with transparent cash-pay pricing: Drug Cost + 15% + $5. Look up your strength for Michigan patients at Clear Choice Pharmacy, Westland.",
     h1: "Low Cost Tadalafil Tablets (Cialis Generic)",

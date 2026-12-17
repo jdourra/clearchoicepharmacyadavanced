@@ -9,9 +9,10 @@ import { getEdTrocheProduct, type EdBillingPlan } from "@/lib/ed-troche-catalog"
 import { parseEdAddOns } from "@/lib/ed-add-ons"
 
 export const metadata: Metadata = {
-  title: "Start Your Intake | ED Troches | Clear Choice Pharmacy",
+  title: { absolute: "Start Your Intake | ED Troches | Clear Choice Pharmacy" },
   description:
     "Start a secure intake for ED medication. Ola Health reviews it. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${SITE_URL}/mens-health/start`,
   },
@@ -26,13 +27,13 @@ export const metadata: Metadata = {
 const trustFeatures = [
   {
     icon: Shield,
-    title: "HIPAA Compliant",
-    description: "Your information is protected by federal healthcare privacy laws",
+    title: "Private intake",
+    description: "Your information is used to review the intake and fill an approved prescription",
   },
   {
     icon: Lock,
-    title: "256-bit Encryption",
-    description: "Bank-level security for all personal and medical data",
+    title: "Encrypted connection",
+    description: "Intake pages are served over HTTPS",
   },
   {
     icon: Clock,

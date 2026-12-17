@@ -13,14 +13,14 @@ import { Button } from "@/components/ui/button"
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/clinical-seo"
 
 export const metadata: Metadata = {
-  title: { absolute: "GLP-1 Weight Management | Clear Choice Pharmacy" },
+  title: { absolute: "GLP-1 Medications for Weight Loss | Clear Choice Pharmacy" },
   description:
-    "Learn how GLP-1 medications support provider-guided weight management. A licensed doctor reviews the intake before any prescription.",
+    "GLP-1 medications for weight loss. This program uses compounded semaglutide and tirzepatide, which are not FDA-approved and are not brand-name products.",
   alternates: { canonical: `${SITE_URL}/weight-loss/glp-1` },
   openGraph: {
-    title: "GLP-1 Weight Management | Clear Choice Pharmacy",
+    title: "GLP-1 Medications for Weight Loss | Clear Choice Pharmacy",
     description:
-      "Educational overview of GLP-1 therapies for weight management. Intakes are open in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey.",
+      "GLP-1 medications for weight loss. Compounded semaglutide and tirzepatide are not FDA-approved and are not brand-name products.",
     url: `${SITE_URL}/weight-loss/glp-1`,
     type: "website",
   },
@@ -37,7 +37,7 @@ export default function Glp1Page() {
     <ClinicalLandingShell jsonLd={[breadcrumbs]}>
       <PremiumHero
         badge="GLP-1 education"
-        headline="GLP-1 Weight Management"
+        headline="GLP-1 Medications for Weight Loss"
         subheadline="How glucagon-like peptide-1 therapies fit into provider-guided care."
         description="GLP-1 receptor agonists are prescription medications used under clinician supervision for weight management and related metabolic care."
         highlight="Educational overview · Not medical advice · Partner pharmacy fulfillment"
@@ -104,11 +104,23 @@ export default function Glp1Page() {
           <p>
             For program steps, pricing, and eligibility, return to the{" "}
             <Link href="/weight-loss" className="text-primary hover:underline">
-              medical weight loss program page
+              online medical weight loss program
+            </Link>
+            , compare{" "}
+            <Link href="/weight-loss/semaglutide" className="text-primary hover:underline">
+              semaglutide pricing
             </Link>{" "}
-            or read the{" "}
+            and{" "}
+            <Link href="/weight-loss/tirzepatide" className="text-primary hover:underline">
+              tirzepatide pricing
+            </Link>
+            , or read the{" "}
             <Link href="/weight-loss/faq" className="text-primary hover:underline">
-              weight loss FAQ
+              GLP-1 weight loss FAQ
+            </Link>{" "}
+            and the{" "}
+            <Link href="/learn/compounded-semaglutide-vs-ozempic" className="text-primary hover:underline">
+              compounded semaglutide and brand-name comparison
             </Link>
             .
           </p>

@@ -17,10 +17,10 @@ import type { WeightLossDoseId } from "@/lib/weight-loss-catalog"
 import { SITE_URL } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: "Start Your Intake | GLP Weight Loss | Clear Choice Pharmacy",
+  title: { absolute: "Start Your Intake | GLP Weight Loss | Clear Choice Pharmacy" },
   description:
     `Complete a secure medical intake for Semaglutide or Tirzepatide. ${weightLossHowYouPay()} ${WEIGHT_LOSS_DOCTOR_REVIEW}`,
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${SITE_URL}/weight-loss/start`,
   },
@@ -150,13 +150,13 @@ export default async function WeightLossStartPage({ searchParams }: PageProps) {
 const trustFeatures = [
   {
     icon: Shield,
-    title: "HIPAA Compliant",
-    description: "Your information is protected by federal healthcare privacy laws",
+    title: "Private intake",
+    description: "Your information is used to review the intake and fill an approved prescription",
   },
   {
     icon: Lock,
-    title: "256-bit Encryption",
-    description: "Bank-level security for all personal and medical data",
+    title: "Encrypted connection",
+    description: "Intake pages are served over HTTPS",
   },
   {
     icon: Clock,

@@ -8,9 +8,10 @@ import { HORMONE_THERAPY_CONTROLLED_NOTE, SITE_URL } from "@/lib/site-config"
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export const metadata: Metadata = {
-  title: "Start Your Intake | Hormone Therapy | Clear Choice Pharmacy",
+  title: { absolute: "Start Your Intake | Hormone Therapy | Clear Choice Pharmacy" },
   description:
     "Start a secure intake for hormone therapy. Ola Health reviews it. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${SITE_URL}/mens-health/trt/start`,
   },
@@ -61,8 +62,8 @@ export default async function TrtStartPage({ searchParams }: PageProps) {
                   <h3 className="font-semibold text-foreground mb-4">Your Privacy is Protected</h3>
                   <div className="space-y-4">
                     {[
-                      { icon: Shield, title: "HIPAA Compliant", description: "Protected by federal healthcare privacy laws" },
-                      { icon: Lock, title: "256-bit Encryption", description: "Bank-level security for medical data" },
+                      { icon: Shield, title: "Private intake", description: "Your information is used to review the intake and fill an approved prescription" },
+                      { icon: Lock, title: "Encrypted connection", description: "Intake pages are served over HTTPS" },
                       { icon: Clock, title: "Review time", description: `Ola Health reviews your intake. ${LIVE_VIDEO_VISIT_NOTE}` },
                     ].map((feature) => (
                       <div key={feature.title} className="flex items-start gap-3">

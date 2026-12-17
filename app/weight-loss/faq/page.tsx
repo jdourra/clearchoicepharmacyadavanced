@@ -14,14 +14,14 @@ import { WEIGHT_LOSS_DOCTOR_REVIEW, WEIGHT_LOSS_PARTNER_FULFILLMENT } from "@/li
 import { LIVE_VIDEO_VISIT_NOTE } from "@/lib/us-states"
 
 export const metadata: Metadata = {
-  title: { absolute: "Medical Weight Loss FAQ | Clear Choice Pharmacy" },
+  title: { absolute: "GLP-1 Weight Loss Frequently Asked Questions | Clear Choice Pharmacy" },
   description:
-    "Answers about provider-guided semaglutide and tirzepatide: who reviews the intake, who fills the prescription, eligibility, pricing, and refunds.",
+    "GLP-1 weight loss questions on eligibility, pricing, compounded semaglutide and tirzepatide, and who reviews and dispenses a prescription.",
   alternates: { canonical: `${SITE_URL}/weight-loss/faq` },
   openGraph: {
-    title: "Medical Weight Loss FAQ | Clear Choice Pharmacy",
+    title: "GLP-1 Weight Loss Frequently Asked Questions | Clear Choice Pharmacy",
     description:
-      "Common questions about GLP-1 weight management, compounded Semaglutide and Tirzepatide, eligibility, and pricing.",
+      "Answers about compounded semaglutide and tirzepatide, eligibility, pricing, and who reviews and dispenses a prescription.",
     url: `${SITE_URL}/weight-loss/faq`,
     type: "website",
   },
@@ -67,7 +67,7 @@ export default function WeightLossFaqPage() {
     <ClinicalLandingShell jsonLd={[buildFaqJsonLd(ALL_FAQS), breadcrumbs]}>
       <PremiumHero
         badge="FAQ"
-        headline="Medical Weight Loss FAQ"
+        headline="GLP-1 Weight Loss Frequently Asked Questions"
         subheadline="Clear answers about GLP-1 care, eligibility, and pricing."
         description="These questions cover how provider-guided weight management works at Clear Choice Pharmacy. For kit details and pricing tables, visit the program page."
         highlight="Informational only · Individual results may vary"

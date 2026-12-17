@@ -24,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { program: slug } = await params
   if (!isWeightLossProductSlug(slug)) {
-    return { title: "Program Not Found | Clear Choice Pharmacy" }
+    return { title: "Program Not Found" }
   }
 
   const program = getWeightLossProgram(slug)!
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = getWeightLossProductPageTitle(program)
   const description =
     slug === "semaglutide"
-      ? `Compounded semaglutide from $${fromPrice}/mo on 90-day starter kits. Ola Health reviews the intake.`
-      : `Compounded tirzepatide from $${fromPrice}/mo on 90-day starter kits. Ola Health reviews the intake.`
+      ? `Semaglutide online pricing and treatment options from $${fromPrice}/mo. Compounded, not FDA-approved, and not Ozempic or Wegovy. A licensed doctor reviews the intake.`
+      : `Tirzepatide online pricing and treatment options from $${fromPrice}/mo. Compounded, not FDA-approved, and not Mounjaro or Zepbound. A licensed doctor reviews the intake.`
 
   return {
     title: { absolute: title },
@@ -72,10 +72,7 @@ export default async function WeightLossProductPage({ params }: PageProps) {
     name: content.homeKitTitle,
     description: content.purpose,
     image: `${SITE_URL}${program.image.src}`,
-    brand: {
-      "@type": "Brand",
-      name: "Clear Choice Pharmacy",
-    },
+    category: "Compounded prescription medication",
     offers: {
       "@type": "AggregateOffer",
       lowPrice: fromPrice,

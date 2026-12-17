@@ -34,8 +34,7 @@ export default function HomePage() {
               Clear Choice Pharmacy
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance max-w-2xl mb-3 sm:mb-4">
-              <span className="block text-sky-300">Semaglutide</span>
-              <span className="block text-sky-300">&amp; Tirzepatide</span>
+              <span className="block text-sky-300">Online GLP-1</span>
               <span className="block mt-1 text-white text-[0.72em] sm:text-[0.78em] font-bold leading-tight">
                 Weight Loss
               </span>
@@ -81,8 +80,8 @@ export default function HomePage() {
               <Card className="overflow-hidden p-0 border-primary/25 bg-primary/5 flex flex-col">
                 <div className="relative aspect-[4/3] w-full bg-muted/40">
                   <Image
-                    src="/images/semaglutide-vial.png"
-                    alt="Compounded Semaglutide injection vial"
+                    src="/images/semaglutide-vial.jpg"
+                    alt="Illustration of compounded semaglutide. Not FDA-approved and not a brand-name product."
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain object-center p-4"
@@ -105,8 +104,8 @@ export default function HomePage() {
               <Card className="overflow-hidden p-0 border-primary/25 bg-primary/5 flex flex-col">
                 <div className="relative aspect-[4/3] w-full bg-muted/40">
                   <Image
-                    src="/images/tirzepatide-vial.png"
-                    alt="Compounded Tirzepatide injection vial"
+                    src="/images/tirzepatide-vial.jpg"
+                    alt="Illustration of compounded tirzepatide. Not FDA-approved and not a brand-name product."
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain object-center p-4"
@@ -129,7 +128,7 @@ export default function HomePage() {
             </div>
             <CompoundedMedicationNotice />
             <p className="text-sm text-muted-foreground mt-3">
-              Clear Choice Pharmacy does not dispense brand-name Ozempic, Wegovy, Zepbound, or Mounjaro.{" "}
+              The vial photos are illustrations. Clear Choice Pharmacy does not dispense brand-name Ozempic, Wegovy, Zepbound, or Mounjaro.{" "}
               <Link href="/weight-loss/medications" className="text-primary hover:underline">
                 Compare weight loss medications
               </Link>

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params
   const article = getLearnArticle(slug)
   if (!article) {
-    return { title: "Article Not Found | Clear Choice Pharmacy" }
+    return { title: "Article Not Found" }
   }
 
   return {
