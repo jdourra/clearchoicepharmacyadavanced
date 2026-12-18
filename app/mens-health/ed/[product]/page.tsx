@@ -90,13 +90,11 @@ export default async function EdProductPage({ params }: PageProps) {
       priceCurrency: "USD",
       areaServed: NATIONWIDE_AREA_SERVED,
       offerCount: product.pricing.length,
-      availability: "https://schema.org/InStock",
       url: `${SITE_URL}/mens-health/ed/${slug}`,
       offers: product.pricing.map((tier) => ({
         "@type": "Offer",
         price: tier.pricePerMonth,
         priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
         name: `${tier.plan} billing`,
         url: `${SITE_URL}/mens-health/ed/${slug}`,
       })),

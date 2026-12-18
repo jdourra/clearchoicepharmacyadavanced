@@ -95,7 +95,6 @@ export function EdProductDetail({ product, content }: EdProductDetailProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="bg-emerald-100 text-emerald-800">In stock</Badge>
             <Badge variant="outline">Prescription required</Badge>
             <Badge variant="outline">Discreet shipping</Badge>
           </div>

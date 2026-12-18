@@ -80,7 +80,6 @@ export default async function WeightLossProductPage({ params }: PageProps) {
       priceCurrency: "USD",
       areaServed: NATIONWIDE_AREA_SERVED,
       offerCount: program.doses.length * 2,
-      availability: "https://schema.org/InStock",
       url: `${SITE_URL}/weight-loss/${slug}`,
       offers: program.doses.flatMap((dose) =>
         (["monthly", "quarterly"] as const).map((plan) => {
@@ -89,7 +88,6 @@ export default async function WeightLossProductPage({ params }: PageProps) {
             "@type": "Offer",
             price: quote.kitPrice,
             priceCurrency: "USD",
-            availability: "https://schema.org/InStock",
             name: `${dose.label} · ${plan === "monthly" ? "30-day kit" : "per kit (90-day supply)"}`,
             url: `${SITE_URL}/weight-loss/${slug}`,
           }

@@ -61,7 +61,7 @@ type WeightLossProductDetailProps = {
 
 export function WeightLossProductDetail({ program, content }: WeightLossProductDetailProps) {
   const defaultPlan =
-    program.billingPlans.find((p) => p.badge?.includes("Best Value"))?.plan ||
+    program.billingPlans.find((p) => p.plan === "quarterly")?.plan ||
     program.billingPlans[0]?.plan ||
     "monthly"
   const [billingPlan, setBillingPlan] = useState<WeightLossBillingPlan>(defaultPlan)
@@ -148,9 +148,6 @@ export function WeightLossProductDetail({ program, content }: WeightLossProductD
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="bg-emerald-100 text-emerald-800">
-              In stock
-            </Badge>
             <Badge variant="outline">Prescription required</Badge>
             <Badge variant="outline">{WEIGHT_LOSS_PRICE_PERIOD_BADGE}</Badge>
           </div>

@@ -248,7 +248,7 @@ export const WEIGHT_LOSS_PROGRAMS: WeightLossProgram[] = [
     supplyLabel: WEIGHT_LOSS_KIT_SUPPLY,
     billingPlans: [
       { plan: "monthly" },
-      { plan: "quarterly", badge: "Best Value · 90-day · Live visit waived" },
+      { plan: "quarterly", badge: "90-day · Live visit waived" },
     ],
     doses: SEMAGLUTIDE_DOSES,
     doseTiers: SEMAGLUTIDE_DOSES,
@@ -267,7 +267,7 @@ export const WEIGHT_LOSS_PROGRAMS: WeightLossProgram[] = [
     supplyLabel: WEIGHT_LOSS_KIT_SUPPLY,
     billingPlans: [
       { plan: "monthly" },
-      { plan: "quarterly", badge: "Best Value · 90-day · Live visit waived" },
+      { plan: "quarterly", badge: "90-day · Live visit waived" },
     ],
     doses: TIRZEPATIDE_DOSES,
     doseTiers: TIRZEPATIDE_DOSES,

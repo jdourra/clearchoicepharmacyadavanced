@@ -87,13 +87,11 @@ export default async function TrtProductPage({ params }: PageProps) {
       priceCurrency: "USD",
       areaServed: NATIONWIDE_AREA_SERVED,
       offerCount: program.pricing.length,
-      availability: "https://schema.org/InStock",
       url: `${SITE_URL}/mens-health/trt/${slug}`,
       offers: program.pricing.map((tier) => ({
         "@type": "Offer",
         price: tier.pricePerMonth,
         priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
         name: `${tier.plan} billing`,
         url: `${SITE_URL}/mens-health/trt/${slug}`,
       })),

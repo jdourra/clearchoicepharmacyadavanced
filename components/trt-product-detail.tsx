@@ -77,7 +77,6 @@ export function TrtProductDetail({ program, content }: TrtProductDetailProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="bg-emerald-100 text-emerald-800">In stock</Badge>
             <Badge variant="outline">Prescription required</Badge>
             <Badge variant="outline">Physician supervised</Badge>
           </div>

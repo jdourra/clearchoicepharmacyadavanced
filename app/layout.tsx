@@ -136,7 +136,7 @@ export default function RootLayout({
     areaServed: { "@type": "State", name: "Michigan" },
     priceRange: "$",
     currenciesAccepted: "USD",
-    paymentAccepted: "Cash, Credit Card, Debit Card",
+    paymentAccepted: "Credit Card, Debit Card",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
