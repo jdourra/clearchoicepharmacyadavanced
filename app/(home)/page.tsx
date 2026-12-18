@@ -34,9 +34,9 @@ export default function HomePage() {
               Clear Choice Pharmacy
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance max-w-2xl mb-3 sm:mb-4">
-              <span className="block text-sky-300">Online GLP-1</span>
-              <span className="block mt-1 text-white text-[0.72em] sm:text-[0.78em] font-bold leading-tight">
-                Weight Loss
+              <span className="block text-sky-300">Online <span className="whitespace-nowrap">GLP-1</span> Weight Loss</span>
+              <span className="block mt-1 text-white font-bold leading-tight">
+                Semaglutide &amp; Tirzepatide
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-200 text-balance max-w-xl mb-6 sm:mb-8 leading-relaxed">
