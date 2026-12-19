@@ -147,7 +147,7 @@ async function buildReceiptPdf(params: {
   draw(`Method: ${params.method}`)
   draw(`The payment shows as ${LEGAL_BUSINESS_NAME}.`)
   y -= 8
-  draw("If treatment is not approved, this payment is refunded.")
+  draw("If treatment is not approved before the card is charged, the authorization is released.")
   draw("This confirms payment. It is not a prescription.")
   draw("It does not mean treatment was approved.")
   return pdf.save()
@@ -203,7 +203,7 @@ ${amount == null ? "Amount: confirmed with the pharmacy" : `Amount: ${money(amou
 This amount is the price on the intake.
 Method: ${method}
 
-If treatment is not approved, this payment is refunded. This receipt confirms payment. It is not a prescription.
+If treatment is not approved before the card is charged, the authorization is released. This receipt confirms payment. It is not a prescription.
 
 Questions? Call ${PHARMACY_PHONE_DISPLAY} or reply to this email.
 

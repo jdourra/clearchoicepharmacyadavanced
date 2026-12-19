@@ -921,7 +921,7 @@ export function WeightLossIntakeForm({
         steps={[
           "You pay by card on this website before the intake is sent to the doctor",
           WEIGHT_LOSS_DOCTOR_REVIEW,
-          "You'll receive an email with the decision. If treatment is not approved, you are refunded",
+          "You'll receive an email with the decision. If treatment is not approved, the card hold is released",
           WEIGHT_LOSS_PARTNER_FULFILLMENT,
         ]}
       >
@@ -1360,7 +1360,7 @@ export function WeightLossIntakeForm({
                     Kit total: ${holdQuote.totalBilled}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    You pay this amount by card on this website. If a doctor does not approve treatment, you are refunded.
+                    You pay this amount by card on this website. If a doctor does not approve treatment, the card hold is released.
                     {holdQuote.liveVisitAddon > 0
                       ? ` A $${holdQuote.liveVisitAddon} live-visit add-on may be added on monthly billing if your clinician requires a live visit.`
                       : " The live-visit add-on is waived on a 90-day supply."}
@@ -1484,7 +1484,7 @@ export function WeightLossIntakeForm({
                 >
                   I agree to pay <strong>${holdQuote?.totalBilled ?? 0}</strong> by card on this website for my{" "}
                   {selectedTierMeta?.label ?? "selected"} kit(s). This amount is charged only if a doctor approves
-                  treatment. If treatment is not approved, I am refunded. *
+                  treatment. If treatment is not approved, the card hold is released. *
                 </Label>
               </div>
               <p className="text-xs text-muted-foreground">{weightLossPaymentPatientNote()}</p>

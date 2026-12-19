@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function RefundPolicyPage() {
   return (
     <LegalPageShell title="Refund Policy">
-      <p>Last updated: November 2026</p>
+      <p>Last updated: December 2026</p>
       <p>
         {LEGAL_BUSINESS_NAME}, doing business as {PHARMACY_DBA}, 8276 Merriman Rd, Westland, MI 48185. Michigan
         pharmacy license {MICHIGAN_PHARMACY_LICENSE}.
@@ -27,20 +27,25 @@ export default function RefundPolicyPage() {
       <p>
         You pay by card on this website. The card is authorized when you submit and charged only if treatment is
         approved. The intake is sent to {TELEHEALTH_PROVIDER} after the card is authorized. If treatment is not
-        approved, the medication payment is refunded. If treatment is approved, {FULFILLMENT_PHARMACY} routes the
+        approved, the authorization is released and the card is not charged. If treatment is approved, {FULFILLMENT_PHARMACY} routes the
         prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses and ships the medication. Clear Choice Pharmacy
         does not compound or dispense compounded medication. Once that pharmacy has started preparing the prescription,
         the medication charge is not refundable. A
         dispensed compounded prescription cannot be returned.
       </p>
+      <h2 className="text-xl font-semibold text-foreground pt-4">ED medication and hormone therapy</h2>
+      <p>
+        ED medication and hormone therapy use the same card hold as weight loss. {TELEHEALTH_PROVIDER} reviews the intake
+        after the card is authorized. If treatment is not approved, the authorization is released and the card is not
+        charged. If treatment is approved, {FULFILLMENT_PHARMACY} routes the prescription to a compounding pharmacy
+        licensed to dispense in the patient's state, which dispenses and ships the medication. Clear Choice Pharmacy does
+        not compound or dispense that medication. Once that pharmacy has started preparing an approved prescription, that
+        order is not refundable. A dispensed compounded prescription cannot be returned.
+      </p>
       <h2 className="text-xl font-semibold text-foreground pt-4">Medications Clear Choice Pharmacy dispenses</h2>
       <p>
-        Non-compounded prescriptions filled at our Westland pharmacy are for Michigan patients. ED medication and hormone
-        therapy use the same card payment as weight loss. {TELEHEALTH_PROVIDER} reviews the intake after the card is
-        authorized. If treatment is approved,{" "}
-        {FULFILLMENT_PHARMACY} routes the prescription to a compounding pharmacy licensed to dispense in the patient's state. If treatment is not approved,
-        the payment is refunded. Once that pharmacy has
-        started preparing an approved prescription, that order is not refundable. A dispensed compounded prescription cannot be returned.
+        Non-compounded prescriptions filled at our Westland pharmacy are for Michigan patients. Those orders are paid by
+        card when you place the order. See the shipping section below for delivery problems.
       </p>
       <h2 className="text-xl font-semibold text-foreground pt-4">Shipping problems</h2>
       <p>

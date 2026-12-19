@@ -3,7 +3,7 @@ import { getLearnArticles } from "@/lib/learn-articles"
 import { SITE_URL } from "@/lib/site-config"
 
 /** Content revision for public pages updated in the national SEO pass. Not a deploy clock. */
-const CONTENT_UPDATED = new Date("2026-12-17T12:00:00.000Z")
+const CONTENT_UPDATED = new Date("2026-12-19T12:00:00.000Z")
 
 function validDate(value: unknown): Date | undefined {
   if (!value) return undefined
@@ -35,6 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/mens-health/ed/sildenafil-fast", 0.8, "monthly"),
     entry("/mens-health/ed/tadalafil-daily", 0.8, "monthly"),
     entry("/mens-health/ed/combination-troche", 0.8, "monthly"),
+    entry("/mens-health/trt/testosterone-cypionate", 0.75, "monthly"),
+    entry("/mens-health/trt/testosterone-cream", 0.75, "monthly"),
+    entry("/mens-health/trt/enclomiphene", 0.75, "monthly"),
     entry("/weight-loss", 0.95, "weekly"),
     entry("/weight-loss/glp-1", 0.9, "monthly"),
     entry("/weight-loss/medications", 0.9, "monthly"),

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <LegalPageShell title="Terms and Conditions">
-      <p>Last updated: November 2026</p>
+      <p>Last updated: December 2026</p>
       <p>
         These Terms and Conditions govern your use of the Clear Choice Pharmacy website, intakes, and pharmacy orders.
         Clear Choice Pharmacy is the name used by {LEGAL_BUSINESS_NAME}. By submitting an
@@ -44,11 +44,11 @@ export default function TermsPage() {
       </p>
       <h2 className="text-xl font-semibold text-foreground pt-4">Payment</h2>
       <p>
-        Prices are shown before you submit. For weight loss, hormone therapy, ED medication, and prescriptions Clear
-        Choice Pharmacy dispenses, you pay by card on this website. The card is authorized when you submit and charged
-        only if a clinician approves treatment. If treatment is not approved, the authorization is released. See the
-        Refund Policy for when an approved prescription can no longer be refunded. Card numbers are not stored on this
-        website.
+        Prices are shown before you submit. For weight loss, hormone therapy, and ED medication, you pay by card on this
+        website. The card is authorized when you submit and charged only if a clinician approves treatment. If treatment
+        is not approved, the authorization is released. Prescriptions Clear Choice Pharmacy dispenses are paid by card
+        when you place the order. See the Refund Policy for when an approved prescription can no longer be refunded. Card
+        numbers are not stored on this website.
       </p>
       <h2 className="text-xl font-semibold text-foreground pt-4">Contact</h2>
       <p>

@@ -259,12 +259,12 @@ export function WeightLossProductDetail({ program, content }: WeightLossProductD
                     <p className="text-muted-foreground">
                       Kit ${holdQuote.totalBilled}. A ${holdQuote.liveVisitAddon} live-visit add-on may apply on monthly
                       billing if your clinician requires a live visit.{" "}
-                      {weightLossHowYouPay()} If a doctor does not approve treatment, you are refunded.
+                      {weightLossHowYouPay()} If a doctor does not approve treatment, the card hold is released.
                     </p>
                   ) : (
                     <p className="text-muted-foreground">
                       Kit ${holdQuote.totalBilled}. 90-day supply waives the live-visit add-on.{" "}
-                      {weightLossHowYouPay()} If a doctor does not approve treatment, you are refunded.
+                      {weightLossHowYouPay()} If a doctor does not approve treatment, the card hold is released.
                     </p>
                   )}
                   <p className="text-xs text-muted-foreground pt-1">{weightLossPaymentPatientNote()}</p>
