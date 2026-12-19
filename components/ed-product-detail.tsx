@@ -19,6 +19,7 @@ import type { EdProductContent } from "@/lib/ed-product-content"
 import { buildEdIntakeUrl } from "@/lib/intake-prefill"
 import {
   calculateEdOrderPricing,
+  ED_LIVE_VISIT_FEE_NOTE,
   formatEdBillingLabel,
   type EdBillingPlan,
   type EdTrocheProduct,
@@ -85,10 +86,24 @@ export function EdProductDetail({ product, content }: EdProductDetailProps) {
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{content.homeKitTitle}</h1>
             <p className="text-lg text-muted-foreground mt-2">{product.subtitle}</p>
             <p className="mt-4">
-              <span className="text-3xl font-bold text-primary">from ${startingPrice}</span>
-              <span className="text-muted-foreground ml-1">
-                /mo · {formatEdBillingLabel(bestPlan.plan).toLowerCase()}
-              </span>
+              {product.id === "tadalafil-daily" ? (
+                <>
+                  <span className="text-3xl font-bold text-primary">$149</span>
+                  <span className="text-muted-foreground ml-1">for 30 troches · $299 for 90</span>
+                </>
+              ) : product.id === "combination-troche" ? (
+                <>
+                  <span className="text-3xl font-bold text-primary">$139</span>
+                  <span className="text-muted-foreground ml-1">for 8 troches</span>
+                </>
+              ) : (
+                <>
+                  <span className="text-3xl font-bold text-primary">from ${startingPrice}</span>
+                  <span className="text-muted-foreground ml-1">
+                    /mo · {formatEdBillingLabel(bestPlan.plan).toLowerCase()}
+                  </span>
+                </>
+              )}
             </p>
             <p className="text-sm font-medium text-foreground mt-1">{product.supplyLabel}</p>
             <CompoundedMedicationNotice className="mt-4" />
@@ -132,14 +147,23 @@ export function EdProductDetail({ product, content }: EdProductDetailProps) {
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-xl font-bold text-primary">${tier.pricePerMonth}</p>
-                        <p className="text-xs text-muted-foreground">/mo</p>
-                        <p className="text-xs text-muted-foreground">
-                          {formatUsd(getEdPricePerDose(tier.pricePerMonth, product.id), 2)}/dose ·{" "}
-                          {getEdDosesPerSupply(product.id)} troches
-                        </p>
-                        {tier.plan !== "monthly" && (
-                          <p className="text-xs text-muted-foreground">${tier.totalBilled} total</p>
+                        {tier.plan === "quarterly" && tier.pricePerMonth * 3 !== tier.totalBilled ? (
+                          <>
+                            <p className="text-xl font-bold text-primary">${tier.totalBilled}</p>
+                            <p className="text-xs text-muted-foreground">for 90 troches</p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="text-xl font-bold text-primary">${tier.pricePerMonth}</p>
+                            <p className="text-xs text-muted-foreground">/mo</p>
+                            <p className="text-xs text-muted-foreground">
+                              {formatUsd(getEdPricePerDose(tier.pricePerMonth, product.id), 2)}/dose ·{" "}
+                              {getEdDosesPerSupply(product.id)} troches
+                            </p>
+                            {tier.plan !== "monthly" && (
+                              <p className="text-xs text-muted-foreground">${tier.totalBilled} total</p>
+                            )}
+                          </>
                         )}
                       </div>
                     </label>
@@ -192,6 +216,7 @@ export function EdProductDetail({ product, content }: EdProductDetailProps) {
                   <span className="text-primary">${orderPricing.totalBilled}</span>
                 </div>
                 <p className="text-xs text-muted-foreground pt-1">{product.supplyLabel} · shipping included</p>
+                <p className="text-xs text-muted-foreground">{ED_LIVE_VISIT_FEE_NOTE}</p>
               </div>
 
               <Button asChild size="lg" className="w-full text-base">

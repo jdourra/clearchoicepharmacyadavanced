@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { sql } from "@/lib/db"
-import { ED_PRODUCT_LABELS, calculateEdOrderPricing, type EdBillingPlan } from "@/lib/ed-troche-catalog"
+import { ED_PRODUCT_LABELS, calculateEdOrderPricing, edLiveVisitAddon, type EdBillingPlan } from "@/lib/ed-troche-catalog"
 import { formatEdAddOnsWithPricing, parseEdAddOns, type EdFormulationAddOn } from "@/lib/ed-add-ons"
 import { requireIntakePaymentSubmission, type IntakePaymentMetadata } from "@/lib/intake-payment"
 import { paymentStatusFromHold } from "@/lib/intake-payment-status"
@@ -102,6 +102,8 @@ function formatClinicalSummary(data: ClinicalIntakePayload): string {
     billingPlan,
     data.treatmentInfo.selectedAddOns || []
   )
+  const liveVisitAddon = edLiveVisitAddon(data.patientInfo.state)
+  const totalAuthorized = orderPricing.totalBilled + liveVisitAddon
 
   return `
 ═══════════════════════════════════════════════════════════════════════════════
@@ -163,7 +165,8 @@ Selected Product:       ${ED_PRODUCT_LABELS[data.treatmentInfo.selectedProduct] 
 Billing Plan:           ${billingPlan}
 Optional Add-Ons:       ${formatEdAddOnsWithPricing(data.treatmentInfo.selectedAddOns || [], billingPlan)}
 Effective Monthly:      $${orderPricing.pricePerMonth}/mo
-Total Authorized:       $${orderPricing.totalBilled}
+Live visit add-on:      ${liveVisitAddon > 0 ? `$${liveVisitAddon}` : "None"}
+Total Authorized:       $${totalAuthorized}
 ED Duration:            ${data.treatmentInfo.edDuration}
 ED Severity:            ${data.treatmentInfo.edSeverity}
 Preferred Frequency:    ${data.treatmentInfo.preferredFrequency}

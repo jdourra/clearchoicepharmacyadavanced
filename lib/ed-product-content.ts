@@ -55,7 +55,7 @@ export const ED_PRODUCT_CONTENT: Record<string, EdProductContent> = {
       "Unaffected by food",
     ],
     kitIncludes: [
-      "30 sublingual troches per 30-day supply (daily or as-directed use)",
+      "30 sublingual troches, or 90 on the 3-month plan",
       ...SHARED_ED_KIT_INCLUDES,
     ],
     physicianConsent:
@@ -76,7 +76,7 @@ export const ED_PRODUCT_CONTENT: Record<string, EdProductContent> = {
       "Pharmacy-compounded in one troche",
     ],
     kitIncludes: [
-      "10 sublingual troches per 30-day supply (as-directed use)",
+      "8 sublingual troches",
       ...SHARED_ED_KIT_INCLUDES,
     ],
     physicianConsent:
@@ -88,10 +88,10 @@ export const ED_PRODUCT_CONTENT: Record<string, EdProductContent> = {
 export function getEdProductPageTitle(product: EdTrocheProduct): string {
   const from = Math.min(...product.pricing.map((p) => p.pricePerMonth))
   if (product.id === "sildenafil-fast") {
-    return `Sildenafil Troches from $${from}/mo | ED Medication | Clear Choice Pharmacy`
+    return `Sildenafil Troches from $${from}/mo`
   }
   if (product.id === "tadalafil-daily") {
-    return `Tadalafil Troches from $${from}/mo | ED Medication | Clear Choice Pharmacy`
+    return "Tadalafil Troches — 30 for $149 or 90 for $299"
   }
-  return `Sildenafil + Tadalafil from $${from}/mo | ED Combination | Clear Choice Pharmacy`
+  return "Sildenafil + Tadalafil Troches — 8 for $139"
 }

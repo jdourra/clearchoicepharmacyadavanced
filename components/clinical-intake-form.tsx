@@ -35,7 +35,9 @@ import { PHYSICIAN_DECIDES_DOSE } from "@/lib/site-config"
 import {
   ED_FORMULATIONS,
   calculateEdOrderPricing,
+  edLiveVisitAddon,
   getEdTrocheProduct,
+  resolveEdBillingPlan,
   type EdBillingPlan,
 } from "@/lib/ed-troche-catalog"
 import { checkBloodPressureHardStop, checkEdContraindicationHardStop } from "@/lib/ed-clinical-intake"
@@ -357,6 +359,13 @@ export function ClinicalIntakeForm({
     if (!profile) return
     setFormData((prev) => applyResidentialProfile(prev, profile))
   }, [profile])
+
+  useEffect(() => {
+    if (!formData.selectedProduct) return
+    const resolved = resolveEdBillingPlan(formData.selectedProduct, formData.selectedBillingPlan)
+    if (resolved === formData.selectedBillingPlan) return
+    setFormData((prev) => ({ ...prev, selectedBillingPlan: resolved }))
+  }, [formData.selectedProduct, formData.selectedBillingPlan])
 
   const isInvalid = useCallback((field: string) => fieldErrors.has(field), [fieldErrors])
 
@@ -710,7 +719,9 @@ export function ClinicalIntakeForm({
                     Add-ons: {orderPricing.addOnLineItems.map((item) => item.label).join(", ")}
                   </p>
                 )}
-                <p className="text-xs text-muted-foreground">Total authorized: ${orderPricing.totalBilled}</p>
+                <p className="text-xs text-muted-foreground">
+                  Total authorized: ${orderPricing.totalBilled + edLiveVisitAddon(formData.state)}
+                </p>
                 <p className="text-xs text-muted-foreground">{selectedProduct?.subtitle}</p>
               </div>
               <div className="rounded-lg border p-4">
@@ -1513,7 +1524,8 @@ export function ClinicalIntakeForm({
     const billingLabel = formData.selectedBillingPlan === "monthly" ? "Monthly" : formData.selectedBillingPlan === "quarterly" ? "Quarterly" : "Annual"
     
     const currentPricing = selectedProduct?.pricing.find((p) => p.plan === formData.selectedBillingPlan)
-    const totalBilled = orderPricing.totalBilled
+    const liveVisitAddon = edLiveVisitAddon(formData.state)
+    const totalBilled = orderPricing.totalBilled + liveVisitAddon
     
     return (
       <div className="space-y-8">
@@ -1564,12 +1576,21 @@ export function ClinicalIntakeForm({
                   <span className="text-muted-foreground">Effective Monthly</span>
                   <span>${orderPricing.pricePerMonth}/mo</span>
                 </div>
+                {liveVisitAddon > 0 && (
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Live video visit</span>
+                    <span>+${liveVisitAddon}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Total Due Upon Approval</span>
                   <span className="font-semibold">${totalBilled}</span>
                 </div>
               </div>
-              <p className="text-xs text-muted-foreground">Includes medication and shipping</p>
+              <p className="text-xs text-muted-foreground">
+                Includes medication and shipping. Some states require a live video visit before a prescription can be
+                issued. In those states, the visit adds $20.
+              </p>
             </div>
           )}
         </div>

@@ -175,7 +175,7 @@ export const MENS_HEALTH_FAQS: FaqItem[] = [
   {
     question: "Do you offer Tadalafil and Sildenafil?",
     answer:
-      "Yes. Sildenafil, tadalafil, and a dual combination are available after Ola Health reviews your intake. Pricing starts from $39/mo for Sildenafil and $49/mo for Tadalafil on quarterly billing.",
+      "Yes. Sildenafil, tadalafil, and a dual combination are available after Ola Health reviews your intake. Sildenafil starts at $39/mo. Tadalafil is $149 for 30 troches and $299 for 90. The combination is $139 for 8 troches.",
   },
   {
     question: "Is Tadalafil the same as Cialis?",

@@ -4,7 +4,7 @@ import type { WeightLossProgram } from "@/lib/weight-loss-catalog"
 export const ED_DOSES_PER_SUPPLY: Record<string, number> = {
   "sildenafil-fast": 10,
   "tadalafil-daily": 30,
-  "combination-troche": 10,
+  "combination-troche": 8,
 }
 
 export function getEdDosesPerSupply(productId: string): number {

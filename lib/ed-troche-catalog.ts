@@ -5,6 +5,17 @@ import {
   ED_FORMULATION_ADD_ONS,
   getEdAddOnPricing,
 } from "@/lib/ed-add-ons"
+import { requiresSyncVisit } from "@/lib/us-states"
+
+/** Added to the ED card hold only when the patient's state requires a live video visit. */
+export const ED_LIVE_VISIT_ADDON = 20
+
+export const ED_LIVE_VISIT_FEE_NOTE =
+  "Some states require a live video visit before a prescription can be issued. In those states, the visit adds $20."
+
+export function edLiveVisitAddon(state: unknown): number {
+  return requiresSyncVisit(state) ? ED_LIVE_VISIT_ADDON : 0
+}
 
 export type EdBillingPlan = "monthly" | "quarterly" | "annual"
 
@@ -55,18 +66,17 @@ export const ED_FORMULATIONS: EdTrocheProduct[] = [
     subtitle: "Extended-Duration Troche",
     description:
       "Long-window sublingual troche for continuous readiness—up to 36 hours of support without timing pressure.",
-    dosage: "5mg or 10mg",
+    dosage: "20mg or 40mg",
     frequency: "As needed or daily",
-    supplyLabel: "30-day supply · 30 sublingual troches",
+    supplyLabel: "30 troches, or 90 troches on the 3-month plan",
     features: ["Up to 36-hour window", "Great for spontaneity", "Can take daily", "Unaffected by food"],
     image: {
       src: "/images/tadalafil-troches.png",
       alt: "Tadalafil troches blister pack dispensed by a partner pharmacy",
     },
     pricing: [
-      { plan: "monthly", pricePerMonth: 79, totalBilled: 79 },
-      { plan: "quarterly", pricePerMonth: 49, totalBilled: 147 },
-      { plan: "annual", pricePerMonth: 34, totalBilled: 408 },
+      { plan: "monthly", pricePerMonth: 149, totalBilled: 149 },
+      { plan: "quarterly", pricePerMonth: 100, totalBilled: 299 },
     ],
   },
   {
@@ -77,17 +87,13 @@ export const ED_FORMULATIONS: EdTrocheProduct[] = [
       "Dual-action troche combining fast Sildenafil onset with extended Tadalafil duration in one compounded lozenge.",
     dosage: "Custom compounded strengths",
     frequency: "As directed by physician",
-    supplyLabel: "30-day supply · 10 sublingual troches",
+    supplyLabel: "8 sublingual troches",
     features: ["Fast onset + long duration", "Dual PDE5 action", "Physician-customized", "Pharmacy compounded"],
     image: {
       src: "/images/combination-troches.png",
       alt: "Sildenafil and Tadalafil combination troches blister pack dispensed by a partner pharmacy",
     },
-    pricing: [
-      { plan: "monthly", pricePerMonth: 89, totalBilled: 89 },
-      { plan: "quarterly", pricePerMonth: 65, totalBilled: 195 },
-      { plan: "annual", pricePerMonth: 49, totalBilled: 588, badge: "Best Value" },
-    ],
+    pricing: [{ plan: "monthly", pricePerMonth: 139, totalBilled: 139 }],
   },
 ]
 
@@ -117,6 +123,13 @@ export function formatEdBillingLabel(plan: EdBillingPlan): string {
   return "Billed annually"
 }
 
+export function resolveEdBillingPlan(productId: string, plan: EdBillingPlan): EdBillingPlan {
+  const product = getEdTrocheProduct(productId)
+  if (!product) return plan
+  if (product.pricing.some((tier) => tier.plan === plan)) return plan
+  return product.pricing.find((tier) => tier.plan === "quarterly")?.plan ?? product.pricing[0]?.plan ?? plan
+}
+
 export function getEdPricing(productId: string, billingPlan: EdBillingPlan) {
   return getEdTrocheProduct(productId)?.pricing.find((p) => p.plan === billingPlan)
 }
@@ -125,8 +138,16 @@ export function calculateEdMonthlyPrice(productId: string, billingPlan: EdBillin
   return getEdPricing(productId, billingPlan)?.pricePerMonth ?? 0
 }
 
+/** Plans removed from sale. Kept so older intakes still total at the price they were sold. */
+const RETIRED_ED_TOTALS: Record<string, Partial<Record<EdBillingPlan, number>>> = {
+  "tadalafil-daily": { annual: 408 },
+  "combination-troche": { quarterly: 195, annual: 588 },
+}
+
 export function calculateEdTotalBilled(productId: string, billingPlan: EdBillingPlan): number {
-  return getEdPricing(productId, billingPlan)?.totalBilled ?? 0
+  const current = getEdPricing(productId, billingPlan)?.totalBilled
+  if (current != null) return current
+  return RETIRED_ED_TOTALS[productId]?.[billingPlan] ?? 0
 }
 
 export type EdOrderPricing = {
@@ -149,10 +170,11 @@ export function calculateEdOrderPricing(
   billingPlan: EdBillingPlan,
   addOns: EdFormulationAddOn[] = []
 ): EdOrderPricing {
-  const baseMonthly = calculateEdMonthlyPrice(productId, billingPlan)
-  const baseTotalBilled = calculateEdTotalBilled(productId, billingPlan)
-  const addOnMonthly = calculateEdAddOnsMonthlyPrice(addOns, billingPlan)
-  const addOnTotalBilled = calculateEdAddOnsTotalBilled(addOns, billingPlan)
+  const plan = resolveEdBillingPlan(productId, billingPlan)
+  const baseMonthly = calculateEdMonthlyPrice(productId, plan)
+  const baseTotalBilled = calculateEdTotalBilled(productId, plan)
+  const addOnMonthly = calculateEdAddOnsMonthlyPrice(addOns, plan)
+  const addOnTotalBilled = calculateEdAddOnsTotalBilled(addOns, plan)
 
   return {
     baseMonthly,
@@ -162,7 +184,7 @@ export function calculateEdOrderPricing(
     pricePerMonth: baseMonthly + addOnMonthly,
     totalBilled: baseTotalBilled + addOnTotalBilled,
     addOnLineItems: addOns.map((id) => {
-      const pricing = getEdAddOnPricing(id, billingPlan)
+      const pricing = getEdAddOnPricing(id, plan)
       const label = ED_FORMULATION_ADD_ONS.find((a) => a.id === id)?.label ?? id
       return { id, label, ...pricing }
     }),

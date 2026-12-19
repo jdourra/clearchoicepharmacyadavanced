@@ -31,10 +31,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = getEdProductPageTitle(product)
   const description =
     slug === "tadalafil-daily"
-      ? `Tadalafil ED medication from $${startingPrice}/mo. Ola Health reviews the intake before RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.`
+      ? "Tadalafil ED troches are $149 for 30 and $299 for 90. Ola Health reviews the intake before RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it."
       : slug === "sildenafil-fast"
         ? `Sildenafil ED medication from $${startingPrice}/mo. Ola Health reviews the intake before RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.`
-        : `Sildenafil and tadalafil combination from $${startingPrice}/mo. Ola Health reviews the intake before RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.`
+        : "Sildenafil and tadalafil combination troches are $139 for 8. Ola Health reviews the intake before RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it."
 
   return {
     title,
@@ -70,8 +70,11 @@ export default async function EdProductPage({ params }: PageProps) {
   }
 
   const content = ED_PRODUCT_CONTENT[slug]
-  const lowPrice = Math.min(...product.pricing.map((p) => p.pricePerMonth))
-  const highPrice = Math.max(...product.pricing.map((p) => p.pricePerMonth))
+  const offerAmount = (tier: (typeof product.pricing)[number]) =>
+    slug === "sildenafil-fast" ? tier.pricePerMonth : tier.totalBilled
+  const offerPrices = product.pricing.map(offerAmount)
+  const lowPrice = Math.min(...offerPrices)
+  const highPrice = Math.max(...offerPrices)
 
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -93,7 +96,7 @@ export default async function EdProductPage({ params }: PageProps) {
       url: `${SITE_URL}/mens-health/ed/${slug}`,
       offers: product.pricing.map((tier) => ({
         "@type": "Offer",
-        price: tier.pricePerMonth,
+        price: offerAmount(tier),
         priceCurrency: "USD",
         name: `${tier.plan} billing`,
         url: `${SITE_URL}/mens-health/ed/${slug}`,

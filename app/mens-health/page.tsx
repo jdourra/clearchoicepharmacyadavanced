@@ -39,9 +39,9 @@ import { AllInInclusions, PricingCompareNote } from "@/components/pricing-clarit
 const ED_LANDING_URL = "/mens-health#ed-troches"
 
 export const metadata: Metadata = {
-  title: "Sildenafil from $39/mo and Tadalafil from $49/mo | Men's Health",
+  title: "Sildenafil from $39/mo and Tadalafil from $149 | Men's Health",
   description:
-    "Sildenafil ED troches from $39/mo and Tadalafil from $49/mo on quarterly billing. Ola Health reviews the intake. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.",
+    "Sildenafil ED troches from $39/mo. Tadalafil is $149 for 30 troches and $299 for 90. The combination is $139 for 8 troches. Ola Health reviews the intake. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.",
   keywords: [
     "tadalafil",
     "sildenafil",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/mens-health`,
   },
   openGraph: {
-    title: "Sildenafil from $39/mo and Tadalafil from $49/mo | Clear Choice Pharmacy",
+    title: "Sildenafil from $39/mo and Tadalafil from $149 | Clear Choice Pharmacy",
     description:
       "ED medications from $39/mo. Ola Health reviews the intake. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.",
     url: `${SITE_URL}/mens-health`,
@@ -68,7 +68,7 @@ export default function MensHealthPage() {
   const pageJsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
-    name: "Sildenafil from $39/mo and Tadalafil from $49/mo | Clear Choice Pharmacy",
+    name: "Sildenafil from $39/mo and Tadalafil from $149 | Clear Choice Pharmacy",
     url: `${SITE_URL}/mens-health`,
     description:
       "Sildenafil and tadalafil after Ola Health reviews the intake. RxAve routes an approved prescription to a compounding pharmacy licensed to dispense in the patient's state, which dispenses it.",
@@ -84,7 +84,7 @@ export default function MensHealthPage() {
       <PremiumHero
         badge="Men's Health · ED"
         headline="Tadalafil & Sildenafil"
-        subheadline="Sildenafil from $39/mo and Tadalafil from $49/mo on quarterly billing—transparent cash-pay pricing."
+        subheadline="Sildenafil from $39/mo. Tadalafil is $149 for 30 troches and $299 for 90. The combination is $139 for 8 troches."
         description="Sildenafil and tadalafil after Ola Health reviews your intake."
         highlight="Start your intake · Provider review · Pharmacy-compounded · Discreet delivery"
         primaryCta={{
@@ -130,20 +130,34 @@ export default function MensHealthPage() {
                 <p className="text-sm text-primary font-medium mt-1">{formulation.subtitle}</p>
                 <p className="text-sm text-muted-foreground mt-3 flex-1">{formulation.description}</p>
                 <div className="mt-5 pt-4 border-t space-y-2">
-                  <p className="text-3xl font-bold text-primary">
-                    {formatUsd(best.pricePerMonth)}
-                    <span className="text-base font-normal text-muted-foreground">/mo all-in</span>
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    About {formatUsd(best.pricePerDose, 2)}/dose on {formatEdBillingLabel(best.plan).toLowerCase()} ·{" "}
-                    {doses} troches / 30 days
-                  </p>
+                  {formulation.id === "tadalafil-daily" ? (
+                    <>
+                      <p className="text-3xl font-bold text-primary">$149</p>
+                      <p className="text-sm text-muted-foreground">30 troches. 90 troches are $299.</p>
+                    </>
+                  ) : formulation.id === "combination-troche" ? (
+                    <>
+                      <p className="text-3xl font-bold text-primary">$139</p>
+                      <p className="text-sm text-muted-foreground">8 troches</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-3xl font-bold text-primary">
+                        {formatUsd(best.pricePerMonth)}
+                        <span className="text-base font-normal text-muted-foreground">/mo all-in</span>
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        About {formatUsd(best.pricePerDose, 2)}/dose on {formatEdBillingLabel(best.plan).toLowerCase()} ·{" "}
+                        {doses} troches / 30 days
+                      </p>
+                      {monthlyPlan ? (
+                        <p className="text-xs text-muted-foreground">
+                          Monthly plan {formatUsd(monthlyPlan.pricePerMonth)}/mo ({formatUsd(monthlyDosePrice, 2)}/dose)
+                        </p>
+                      ) : null}
+                    </>
+                  )}
                   <CompoundedMedicationNotice />
-                  {monthlyPlan ? (
-                    <p className="text-xs text-muted-foreground">
-                      Monthly plan {formatUsd(monthlyPlan.pricePerMonth)}/mo ({formatUsd(monthlyDosePrice, 2)}/dose)
-                    </p>
-                  ) : null}
                   <div className="mt-4">
                     <ServiceBuyButton href={buildEdProductUrl(formulation.id)} fullWidth label="Start your intake" />
                   </div>
@@ -157,11 +171,12 @@ export default function MensHealthPage() {
         <PricingCompareNote
           className="mt-8"
           title="How our ED troches compare"
-          body="National telehealth brands often price generic tablets from ~$2/dose or compounded combo mints around $6–$12/dose. Our sublingual troches are a compounded, food-resistant format with physician review included—from about $39/mo Sildenafil and $49/mo Tadalafil on quarterly billing (~$3.90/dose and ~$1.63/dose). Monthly plans are also available. Prefer plain generic tablets? Use our low cost prescription drugs search for cash-pay tablet pricing."
+          body="National telehealth brands often price generic tablets from ~$2/dose or compounded combo mints around $6–$12/dose. Our sublingual troches are a compounded, food-resistant format with physician review included. Sildenafil starts at $39/mo. Tadalafil is $149 for 30 troches and $299 for 90. The combination is $139 for 8 troches. Prefer plain generic tablets? Use our low cost prescription drugs search for cash-pay tablet pricing."
         />
 
         <p className="text-xs text-muted-foreground mt-4">
-          Prescription required. Payment authorized as a hold and captured only upon provider approval.
+          Prescription required. Payment authorized as a hold and captured only upon provider approval. Some states
+          require a live video visit before a prescription can be issued. In those states, the visit adds $20.
         </p>
       </ContentSection>
 

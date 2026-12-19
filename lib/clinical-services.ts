@@ -47,7 +47,7 @@ export const CLINICAL_SERVICES: ClinicalService[] = [
     href: "/mens-health",
     title: "Tadalafil & Sildenafil",
     description:
-      "Sildenafil from $39/mo and Tadalafil from $49/mo on quarterly billing, after physician review.",
+      "Sildenafil from $39/mo. Tadalafil is $149 for 30 troches and $299 for 90, after physician review.",
     pathType: "consultation",
     pathLabel: "Provider review required",
     cta: "Start your intake",
