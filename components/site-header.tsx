@@ -76,6 +76,13 @@ export function SiteHeader() {
     { href: "/weight-loss/faq", label: "Weight loss FAQ" },
   ]
 
+  const mensHealthLinks = [
+    { href: "/mens-health", label: "ED medications" },
+    { href: "/mens-health/trt/enclomiphene", label: "Enclomiphene" },
+    { href: "/mens-health/trt/testosterone-cypionate", label: "Testosterone injection" },
+    { href: "/mens-health/trt/testosterone-cream", label: "Testosterone cream" },
+  ]
+
   const clinicalLinks = [
     { href: "/services", label: "All services" },
     { href: "/prescriptions", label: "Low cost prescription drugs" },
@@ -150,6 +157,20 @@ export function SiteHeader() {
                     Prescription prices
                   </div>
                   {medicationLinks.map((link) => (
+                    <SheetClose asChild key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="rounded-md px-3 py-3 text-sm font-medium hover:bg-muted transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    </SheetClose>
+                  ))}
+
+                  <div className="px-3 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Men's Health
+                  </div>
+                  {mensHealthLinks.map((link) => (
                     <SheetClose asChild key={link.href}>
                       <Link
                         href={link.href}
@@ -243,6 +264,7 @@ export function SiteHeader() {
         <nav className="hidden md:flex items-center gap-5">
           <NavHoverMenu label="Medical Weight Loss" links={weightLossLinks} menuClassName="w-60" />
           <NavHoverMenu label="Medications" links={medicationLinks} menuClassName="w-56" />
+          <NavHoverMenu label="Men's Health" links={mensHealthLinks} menuClassName="w-56" />
           <NavHoverMenu label="Services" links={clinicalLinks} menuClassName="w-56" />
           {mounted && user && (
             <Link href="/account" className="text-sm font-medium hover:text-primary transition-colors">

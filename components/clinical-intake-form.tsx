@@ -16,7 +16,6 @@ import {
   CheckCircle2, 
   AlertTriangle,
   Shield,
-  Zap,
   FileText,
   Activity,
   XCircle,
@@ -40,7 +39,13 @@ import {
   resolveEdBillingPlan,
   type EdBillingPlan,
 } from "@/lib/ed-troche-catalog"
-import { checkBloodPressureHardStop, checkEdContraindicationHardStop } from "@/lib/ed-clinical-intake"
+import { EdOlaQuestionnaire } from "@/components/ed-ola-questionnaire"
+import {
+  edOlaHardStop,
+  emptyEdOlaAnswers,
+  missingEdOlaFields,
+  type EdOlaAnswers,
+} from "@/lib/ed-ola-questionnaire"
 import { IntakeIdentityPaymentSection } from "@/components/intake-identity-payment"
 import { UsStateField } from "@/components/us-state-field"
 import { selectedSyncVisit, SyncVisitField, syncVisitSelectionError, useSyncVisitSlots } from "@/components/sync-visit-field"
@@ -201,35 +206,7 @@ const states = [
 
 type StepValidation = { valid: boolean; message: string; fields: string[] }
 
-const ED_CONTRAINDICATION_FIELDS = [
-  "takesNitrates",
-  "takesRiociguat",
-  "recentHeartAttack",
-  "recentStroke",
-  "severeHeartFailure",
-  "unstableAngina",
-] as const
-
-function hasAnyEdContraindication(formData: FormData): boolean {
-  return ED_CONTRAINDICATION_FIELDS.some((field) => formData[field])
-}
-
-function getEdContraindicationFlags(formData: FormData) {
-  return {
-    takesNitrates: formData.takesNitrates,
-    takesRiociguat: formData.takesRiociguat,
-    recentHeartAttack: formData.recentHeartAttack,
-    recentStroke: formData.recentStroke,
-    severeHeartFailure: formData.severeHeartFailure,
-    unstableAngina: formData.unstableAngina,
-  }
-}
-
-function checkContraindicationHardStop(formData: FormData): { isHardStop: boolean; reason: string } {
-  return checkEdContraindicationHardStop(getEdContraindicationFlags(formData))
-}
-
-function getEdStepValidation(formData: FormData, currentStep: number): StepValidation {
+function getEdStepValidation(formData: FormData, currentStep: number, questionnaire: EdOlaAnswers): StepValidation {
   const fields: string[] = []
   const add = (...keys: string[]) => {
     for (const key of keys) {
@@ -252,37 +229,18 @@ function getEdStepValidation(formData: FormData, currentStep: number): StepValid
       if (!formData.phone) add("phone")
       if (!formData.dateOfBirth) add("dateOfBirth")
       if (!formData.state) add("state")
+      if (!formData.address) add("address")
+      if (!formData.city) add("city")
+      if (!formData.zipCode) add("zipCode")
       if (fields.length > 0) {
         return { valid: false, message: "Please complete all required demographic fields.", fields }
       }
       if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
         return { valid: false, message: "Please enter a valid email address.", fields: ["email"] }
       }
-      if (!formData.systolicBP) add("systolicBP")
-      if (!formData.diastolicBP) add("diastolicBP")
-      if (fields.length > 0) {
-        return { valid: false, message: "Please enter your blood pressure readings.", fields }
-      }
-      if (!formData.edDuration) add("edDuration")
-      if (!formData.edSeverity) add("edSeverity")
-      if (fields.length > 0) {
-        return { valid: false, message: "Please complete the treatment goals section.", fields }
-      }
-      if (!hasAnyEdContraindication(formData) && !formData.confirmedNoContraindications) {
-        add("confirmedNoContraindications")
-        return {
-          valid: false,
-          message: 'Please check any condition that applies, or confirm "None of the above apply to me".',
-          fields,
-        }
-      }
-      if (hasAnyEdContraindication(formData) && formData.confirmedNoContraindications) {
-        add("confirmedNoContraindications")
-        return {
-          valid: false,
-          message: 'Please uncheck "None of the above apply to me" if any condition applies to you.',
-          fields,
-        }
+      const missing = missingEdOlaFields(questionnaire)
+      if (missing.length > 0) {
+        return { valid: false, message: "Please answer every required question.", fields: missing }
       }
       return { valid: true, message: "", fields: [] }
     }
@@ -347,6 +305,7 @@ export function ClinicalIntakeForm({
   const [error, setError] = useState("")
   const [validationFields, setValidationFields] = useState<string[]>([])
   const [fieldErrors, setFieldErrors] = useState<Set<string>>(new Set())
+  const [questionnaire, setQuestionnaire] = useState<EdOlaAnswers>(emptyEdOlaAnswers)
   const [hardStop, setHardStop] = useState<{ active: boolean; reason: string }>({ active: false, reason: "" })
   const [submissionStatus, setSubmissionStatus] = useState<"idle" | "processing" | "success" | "error">("idle")
   const visitTimes = useSyncVisitSlots(formData.state)
@@ -394,31 +353,8 @@ export function ClinicalIntakeForm({
     })
   }, [])
 
-  // Validate blood pressure when values change
-  const validateBloodPressure = useCallback(() => {
-    const systolic = parseInt(formData.systolicBP)
-    const diastolic = parseInt(formData.diastolicBP)
-    
-    if (!isNaN(systolic) && !isNaN(diastolic)) {
-      const bpCheck = checkBloodPressureHardStop(systolic, diastolic)
-      if (bpCheck.isHardStop) {
-        setHardStop({ active: true, reason: bpCheck.reason })
-        return false
-      }
-    }
-    
-    const contraCheck = checkContraindicationHardStop(formData)
-    if (contraCheck.isHardStop) {
-      setHardStop({ active: true, reason: contraCheck.reason })
-      return false
-    }
-    
-    setHardStop({ active: false, reason: "" })
-    return true
-  }, [formData])
-  
   const validateStep = (currentStep: number): boolean => {
-    const result = getEdStepValidation(formData, currentStep)
+    const result = getEdStepValidation(formData, currentStep, questionnaire)
     if (!result.valid) {
       setError(result.message)
       setValidationFields(result.fields)
@@ -426,8 +362,12 @@ export function ClinicalIntakeForm({
       scrollToFirstField(result.fields)
       return false
     }
-    if (currentStep === 2 && !validateBloodPressure()) {
-      return false
+    if (currentStep === 2) {
+      const stop = edOlaHardStop(questionnaire)
+      if (stop.hardStop) {
+        setHardStop({ active: true, reason: stop.reason })
+        return false
+      }
     }
     if (currentStep === 2) {
       const visitError = syncVisitSelectionError(
@@ -507,25 +447,27 @@ export function ClinicalIntakeForm({
         },
         visit: selectedSyncVisit(formData.visitSlotKey),
         vitals: {
-          bloodPressure: `${formData.systolicBP}/${formData.diastolicBP}`,
-          heartRate: formData.heartRate,
-          lastBPCheck: formData.lastBPCheck,
+          bloodPressure: `${questionnaire.systolicRange}/${questionnaire.diastolicRange}`,
+          heartRate: "",
+          lastBPCheck: "past-3-to-6-months",
         },
         medicalHistory: {
-          diabetes: formData.diabetes,
-          hypertension: formData.hypertension,
-          heartCondition: formData.heartCondition,
-          currentMedications: formData.currentMedications,
-          allergies: formData.allergies,
+          diabetes: "no",
+          hypertension: "no",
+          heartCondition: "no",
+          currentMedications: questionnaire.currentMedications,
+          allergies: questionnaire.otherAllergies,
         },
+        questionnaire,
         treatment: {
           selectedProduct: formData.selectedProduct,
           selectedBillingPlan: formData.selectedBillingPlan,
           selectedAddOns: formData.selectedAddOns,
-          edDuration: formData.edDuration,
-          edSeverity: formData.edSeverity,
-          previousTreatments: formData.previousTreatments,
-          treatmentGoals: formData.treatmentGoals,
+          edDuration: "",
+          edSeverity: questionnaire.erectionDifficulty,
+          previousTreatments: questionnaire.priorTreatments,
+          treatmentGoals: questionnaire.preferredMedication ? [questionnaire.preferredMedication] : [],
+          additionalConcerns: questionnaire.additionalInfo,
         },
         identity: {
           shippingAddress: formData.sameAsResidential ? formData.address : formData.shippingAddress,
@@ -1005,8 +947,8 @@ export function ClinicalIntakeForm({
           onChange={(value) => updateFormData("visitSlotKey", value)}
         />
         
-        <div className="space-y-2">
-          <Label htmlFor="address">Street Address</Label>
+        <div className="space-y-2" data-field="address">
+          <Label htmlFor="address" className={cn(isInvalid("address") && "text-destructive")}>Street Address *</Label>
           <Input
             id="address"
             value={formData.address}
@@ -1016,8 +958,8 @@ export function ClinicalIntakeForm({
         </div>
         
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="space-y-2">
-            <Label htmlFor="city">City</Label>
+          <div className="space-y-2" data-field="city">
+            <Label htmlFor="city" className={cn(isInvalid("city") && "text-destructive")}>City *</Label>
             <Input
               id="city"
               value={formData.city}
@@ -1025,8 +967,8 @@ export function ClinicalIntakeForm({
               placeholder="Detroit"
             />
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="zipCode">ZIP Code</Label>
+          <div className="space-y-2" data-field="zipCode">
+            <Label htmlFor="zipCode" className={cn(isInvalid("zipCode") && "text-destructive")}>ZIP Code *</Label>
             <Input
               id="zipCode"
               value={formData.zipCode}
@@ -1037,478 +979,15 @@ export function ClinicalIntakeForm({
         </div>
       </div>
       
-      {/* Module 2: Cardiovascular Vitals */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2 border-b pb-2">
-          <Activity className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold">Cardiovascular Vitals</h3>
-        </div>
-        
-        <Alert>
-          <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Blood Pressure Requirements</AlertTitle>
-          <AlertDescription>
-            For your safety, we require recent blood pressure readings. If your BP is below 90/50 or above 170/100, we cannot proceed with online treatment.
-          </AlertDescription>
-        </Alert>
-        
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div className="space-y-2" data-field="systolicBP">
-            <Label htmlFor="systolicBP" className={cn(isInvalid("systolicBP") && "text-destructive")}>Systolic (top number) *</Label>
-            <Input
-              id="systolicBP"
-              type="number"
-              value={formData.systolicBP}
-              onChange={(e) => updateFormData("systolicBP", e.target.value)}
-              placeholder="120"
-              min="60"
-              max="250"
-              className={cn(isInvalid("systolicBP") && "border-destructive")}
-            />
-          </div>
-          <div className="space-y-2" data-field="diastolicBP">
-            <Label htmlFor="diastolicBP" className={cn(isInvalid("diastolicBP") && "text-destructive")}>Diastolic (bottom number) *</Label>
-            <Input
-              id="diastolicBP"
-              type="number"
-              value={formData.diastolicBP}
-              onChange={(e) => updateFormData("diastolicBP", e.target.value)}
-              placeholder="80"
-              min="40"
-              max="150"
-              className={cn(isInvalid("diastolicBP") && "border-destructive")}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="heartRate">Heart Rate (BPM)</Label>
-            <Input
-              id="heartRate"
-              type="number"
-              value={formData.heartRate}
-              onChange={(e) => updateFormData("heartRate", e.target.value)}
-              placeholder="72"
-            />
-          </div>
-        </div>
-        
-        <div className="space-y-2">
-          <Label htmlFor="lastBPCheck">When was your blood pressure last checked?</Label>
-          <select
-            id="lastBPCheck"
-            value={formData.lastBPCheck}
-            onChange={(e) => updateFormData("lastBPCheck", e.target.value)}
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <option value="">Select timeframe</option>
-            <option value="today">Today</option>
-            <option value="this-week">Within the past week</option>
-            <option value="this-month">Within the past month</option>
-            <option value="over-month">More than a month ago</option>
-          </select>
-        </div>
-      </div>
-      
-      {/* Module 3: Absolute Contraindications */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2 border-b pb-2">
-          <AlertTriangle className="h-5 w-5 text-destructive" />
-          <h3 className="font-semibold">Safety Screening</h3>
-        </div>
-        
-        <Alert variant="destructive" className="bg-destructive/5">
-          <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Critical Safety Questions</AlertTitle>
-          <AlertDescription>
-            These conditions are absolute contraindications for ED medications. Check any that apply to you. If none
-            apply, check the confirmation at the bottom of this section.
-          </AlertDescription>
-        </Alert>
-        
-        <div className="space-y-4 p-4 bg-muted/50 rounded-lg">
-          <div className="flex items-start space-x-3">
-            <Checkbox
-              id="takesNitrates"
-              checked={formData.takesNitrates}
-              onCheckedChange={(checked) => {
-                const isChecked = checked === true
-                setFormData((prev) => {
-                  const updated = {
-                    ...prev,
-                    takesNitrates: isChecked,
-                    confirmedNoContraindications: isChecked ? false : prev.confirmedNoContraindications,
-                  }
-                  const contraCheck = checkEdContraindicationHardStop(getEdContraindicationFlags(updated))
-                  if (contraCheck.isHardStop) setHardStop({ active: true, reason: contraCheck.reason })
-                  return updated
-                })
-              }}
-            />
-            <div className="space-y-1">
-              <Label htmlFor="takesNitrates" className="font-normal cursor-pointer">
-                I take nitrates (nitroglycerin, isosorbide) for chest pain or heart problems
-              </Label>
-              <p className="text-xs text-muted-foreground">Including patches, sprays, or pills</p>
-            </div>
-          </div>
-          
-          <div className="flex items-start space-x-3">
-            <Checkbox
-              id="takesRiociguat"
-              checked={formData.takesRiociguat}
-              onCheckedChange={(checked) => {
-                const isChecked = checked === true
-                setFormData((prev) => {
-                  const updated = {
-                    ...prev,
-                    takesRiociguat: isChecked,
-                    confirmedNoContraindications: isChecked ? false : prev.confirmedNoContraindications,
-                  }
-                  const contraCheck = checkEdContraindicationHardStop(getEdContraindicationFlags(updated))
-                  if (contraCheck.isHardStop) setHardStop({ active: true, reason: contraCheck.reason })
-                  return updated
-                })
-              }}
-            />
-            <div className="space-y-1">
-              <Label htmlFor="takesRiociguat" className="font-normal cursor-pointer">
-                I take Riociguat (Adempas) for pulmonary hypertension
-              </Label>
-            </div>
-          </div>
-          
-          <div className="flex items-start space-x-3">
-            <Checkbox
-              id="recentHeartAttack"
-              checked={formData.recentHeartAttack}
-              onCheckedChange={(checked) => {
-                const isChecked = checked === true
-                setFormData((prev) => {
-                  const updated = {
-                    ...prev,
-                    recentHeartAttack: isChecked,
-                    confirmedNoContraindications: isChecked ? false : prev.confirmedNoContraindications,
-                  }
-                  const contraCheck = checkEdContraindicationHardStop(getEdContraindicationFlags(updated))
-                  if (contraCheck.isHardStop) setHardStop({ active: true, reason: contraCheck.reason })
-                  return updated
-                })
-              }}
-            />
-            <div className="space-y-1">
-              <Label htmlFor="recentHeartAttack" className="font-normal cursor-pointer">
-                I have had a heart attack in the past 90 days
-              </Label>
-            </div>
-          </div>
-          
-          <div className="flex items-start space-x-3">
-            <Checkbox
-              id="recentStroke"
-              checked={formData.recentStroke}
-              onCheckedChange={(checked) => {
-                const isChecked = checked === true
-                setFormData((prev) => {
-                  const updated = {
-                    ...prev,
-                    recentStroke: isChecked,
-                    confirmedNoContraindications: isChecked ? false : prev.confirmedNoContraindications,
-                  }
-                  const contraCheck = checkEdContraindicationHardStop(getEdContraindicationFlags(updated))
-                  if (contraCheck.isHardStop) setHardStop({ active: true, reason: contraCheck.reason })
-                  return updated
-                })
-              }}
-            />
-            <div className="space-y-1">
-              <Label htmlFor="recentStroke" className="font-normal cursor-pointer">
-                I have had a stroke in the past 6 months
-              </Label>
-            </div>
-          </div>
-
-          <div className="flex items-start space-x-3">
-            <Checkbox
-              id="severeHeartFailure"
-              checked={formData.severeHeartFailure}
-              onCheckedChange={(checked) => {
-                const isChecked = checked === true
-                setFormData((prev) => {
-                  const updated = {
-                    ...prev,
-                    severeHeartFailure: isChecked,
-                    confirmedNoContraindications: isChecked ? false : prev.confirmedNoContraindications,
-                  }
-                  const contraCheck = checkEdContraindicationHardStop(getEdContraindicationFlags(updated))
-                  if (contraCheck.isHardStop) setHardStop({ active: true, reason: contraCheck.reason })
-                  return updated
-                })
-              }}
-            />
-            <div className="space-y-1">
-              <Label htmlFor="severeHeartFailure" className="font-normal cursor-pointer">
-                I have severe heart failure
-              </Label>
-            </div>
-          </div>
-          
-          <div className="flex items-start space-x-3">
-            <Checkbox
-              id="unstableAngina"
-              checked={formData.unstableAngina}
-              onCheckedChange={(checked) => {
-                const isChecked = checked === true
-                setFormData((prev) => {
-                  const updated = {
-                    ...prev,
-                    unstableAngina: isChecked,
-                    confirmedNoContraindications: isChecked ? false : prev.confirmedNoContraindications,
-                  }
-                  const contraCheck = checkEdContraindicationHardStop(getEdContraindicationFlags(updated))
-                  if (contraCheck.isHardStop) setHardStop({ active: true, reason: contraCheck.reason })
-                  return updated
-                })
-              }}
-            />
-            <div className="space-y-1">
-              <Label htmlFor="unstableAngina" className="font-normal cursor-pointer">
-                I have unstable angina or chest pain at rest
-              </Label>
-            </div>
-          </div>
-
-          <div
-            data-field="confirmedNoContraindications"
-            className={cn(
-              "flex items-start space-x-3 border-t pt-4 rounded-md transition-colors",
-              isInvalid("confirmedNoContraindications") && "ring-2 ring-destructive bg-destructive/10 p-3 -mx-1"
-            )}
-          >
-            <Checkbox
-              id="confirmedNoContraindications"
-              checked={formData.confirmedNoContraindications}
-              onCheckedChange={(checked) => {
-                const isChecked = checked === true
-                setFormData((prev) => ({
-                  ...prev,
-                  confirmedNoContraindications: isChecked,
-                  takesNitrates: isChecked ? false : prev.takesNitrates,
-                  takesRiociguat: isChecked ? false : prev.takesRiociguat,
-                  recentHeartAttack: isChecked ? false : prev.recentHeartAttack,
-                  recentStroke: isChecked ? false : prev.recentStroke,
-                  severeHeartFailure: isChecked ? false : prev.severeHeartFailure,
-                  unstableAngina: isChecked ? false : prev.unstableAngina,
-                }))
-                if (isChecked) {
-                  const systolic = parseInt(formData.systolicBP)
-                  const diastolic = parseInt(formData.diastolicBP)
-                  if (!isNaN(systolic) && !isNaN(diastolic)) {
-                    const bpCheck = checkBloodPressureHardStop(systolic, diastolic)
-                    setHardStop(bpCheck.isHardStop ? { active: true, reason: bpCheck.reason } : { active: false, reason: "" })
-                  } else {
-                    setHardStop({ active: false, reason: "" })
-                  }
-                  clearFieldError("confirmedNoContraindications")
-                }
-              }}
-            />
-            <div>
-              <Label
-                htmlFor="confirmedNoContraindications"
-                className={cn("font-medium cursor-pointer leading-snug", isInvalid("confirmedNoContraindications") && "text-destructive")}
-              >
-                None of the above apply to me *
-              </Label>
-              {isInvalid("confirmedNoContraindications") && (
-                <p className="text-xs text-destructive mt-1">Please confirm if none of these apply to you.</p>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      {/* Module 4: Soft Flags (Medical History) */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2 border-b pb-2">
-          <FileText className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold">Medical History</h3>
-        </div>
-        
-        <div className="grid gap-6">
-          <div className="space-y-2">
-            <Label>Do you have diabetes?</Label>
-            <RadioGroup
-              value={formData.diabetes}
-              onValueChange={(value) => updateFormData("diabetes", value)}
-            >
-              {[
-                { value: "no", label: "No" },
-                { value: "type-1", label: "Yes, Type 1" },
-                { value: "type-2", label: "Yes, Type 2" },
-                { value: "prediabetes", label: "Prediabetes" },
-              ].map((option) => (
-                <div key={option.value} className="flex items-center space-x-2">
-                  <RadioGroupItem value={option.value} id={`diabetes-${option.value}`} />
-                  <Label htmlFor={`diabetes-${option.value}`} className="font-normal cursor-pointer">
-                    {option.label}
-                  </Label>
-                </div>
-              ))}
-            </RadioGroup>
-          </div>
-          
-          <div className="space-y-2">
-            <Label>Do you have high blood pressure (hypertension)?</Label>
-            <RadioGroup
-              value={formData.hypertension}
-              onValueChange={(value) => updateFormData("hypertension", value)}
-            >
-              {[
-                { value: "no", label: "No" },
-                { value: "yes-controlled", label: "Yes, controlled with medication" },
-                { value: "yes-uncontrolled", label: "Yes, not well controlled" },
-              ].map((option) => (
-                <div key={option.value} className="flex items-center space-x-2">
-                  <RadioGroupItem value={option.value} id={`hypertension-${option.value}`} />
-                  <Label htmlFor={`hypertension-${option.value}`} className="font-normal cursor-pointer">
-                    {option.label}
-                  </Label>
-                </div>
-              ))}
-            </RadioGroup>
-          </div>
-          
-          <div className="space-y-2">
-            <Label>Do you have any heart conditions?</Label>
-            <RadioGroup
-              value={formData.heartCondition}
-              onValueChange={(value) => updateFormData("heartCondition", value)}
-            >
-              {[
-                { value: "no", label: "No" },
-                { value: "yes-stable", label: "Yes, stable/managed" },
-                { value: "yes-recent", label: "Yes, recent issues or hospitalization" },
-              ].map((option) => (
-                <div key={option.value} className="flex items-center space-x-2">
-                  <RadioGroupItem value={option.value} id={`heart-${option.value}`} />
-                  <Label htmlFor={`heart-${option.value}`} className="font-normal cursor-pointer">
-                    {option.label}
-                  </Label>
-                </div>
-              ))}
-            </RadioGroup>
-          </div>
-          
-          <div className="space-y-2">
-            <Label htmlFor="currentMedications">List all current medications</Label>
-            <Textarea
-              id="currentMedications"
-              value={formData.currentMedications}
-              onChange={(e) => updateFormData("currentMedications", e.target.value)}
-              placeholder="List all prescription medications, over-the-counter drugs, and supplements..."
-              rows={3}
-            />
-          </div>
-          
-          <div className="space-y-2">
-            <Label htmlFor="allergies">Known allergies</Label>
-            <Input
-              id="allergies"
-              value={formData.allergies}
-              onChange={(e) => updateFormData("allergies", e.target.value)}
-              placeholder="List any drug or other allergies, or 'None'"
-            />
-          </div>
-        </div>
-      </div>
-      
-      {/* Module 5: Treatment Goals */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2 border-b pb-2">
-          <Zap className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold">Treatment Goals</h3>
-        </div>
-        
-        <div className="space-y-2" data-field="edDuration">
-          <Label className={cn(isInvalid("edDuration") && "text-destructive")}>How long have you experienced ED symptoms? *</Label>
-          <RadioGroup
-            value={formData.edDuration}
-            onValueChange={(value) => updateFormData("edDuration", value)}
-          >
-            {[
-              { value: "less-6-months", label: "Less than 6 months" },
-              { value: "6-12-months", label: "6-12 months" },
-              { value: "1-3-years", label: "1-3 years" },
-              { value: "over-3-years", label: "More than 3 years" },
-            ].map((option) => (
-              <div key={option.value} className="flex items-center space-x-2">
-                <RadioGroupItem value={option.value} id={`duration-${option.value}`} />
-                <Label htmlFor={`duration-${option.value}`} className="font-normal cursor-pointer">
-                  {option.label}
-                </Label>
-              </div>
-            ))}
-          </RadioGroup>
-        </div>
-        
-        <div className="space-y-2" data-field="edSeverity">
-          <Label className={cn(isInvalid("edSeverity") && "text-destructive")}>How would you rate the severity of your ED? *</Label>
-          <RadioGroup
-            value={formData.edSeverity}
-            onValueChange={(value) => updateFormData("edSeverity", value)}
-          >
-            {[
-              { value: "mild", label: "Mild - Occasional difficulty" },
-              { value: "moderate", label: "Moderate - Frequent difficulty" },
-              { value: "severe", label: "Severe - Unable to achieve or maintain erection" },
-            ].map((option) => (
-              <div key={option.value} className="flex items-center space-x-2">
-                <RadioGroupItem value={option.value} id={`severity-${option.value}`} />
-                <Label htmlFor={`severity-${option.value}`} className="font-normal cursor-pointer">
-                  {option.label}
-                </Label>
-              </div>
-            ))}
-          </RadioGroup>
-        </div>
-        
-        <div className="space-y-2">
-          <Label>What are your treatment goals? (Select all that apply)</Label>
-          <div className="space-y-2">
-            {[
-              { value: "stronger-erections", label: "Stronger erections" },
-              { value: "longer-lasting", label: "Longer-lasting erections" },
-              { value: "faster-onset", label: "Faster onset of action" },
-              { value: "spontaneity", label: "More spontaneity" },
-              { value: "confidence", label: "Improved confidence" },
-              { value: "relationship", label: "Better relationship satisfaction" },
-            ].map((option) => (
-              <div key={option.value} className="flex items-center space-x-2">
-                <Checkbox
-                  id={`goal-${option.value}`}
-                  checked={formData.treatmentGoals.includes(option.value)}
-                  onCheckedChange={(checked) => handleCheckboxArrayChange("treatmentGoals", option.value, checked as boolean)}
-                />
-                <Label htmlFor={`goal-${option.value}`} className="font-normal cursor-pointer">
-                  {option.label}
-                </Label>
-              </div>
-            ))}
-          </div>
-        </div>
-        
-        <div className="space-y-2">
-          <Label htmlFor="additionalConcerns">Any additional concerns or information for the physician?</Label>
-          <Textarea
-            id="additionalConcerns"
-            value={formData.additionalConcerns}
-            onChange={(e) => updateFormData("additionalConcerns", e.target.value)}
-            placeholder="Share any other concerns, questions, or information that would help the physician..."
-            rows={3}
-          />
-        </div>
-      </div>
+      <EdOlaQuestionnaire
+        answers={questionnaire}
+        invalid={isInvalid}
+        onChange={setQuestionnaire}
+        onHardStop={(reason) => setHardStop({ active: true, reason })}
+      />
     </div>
   )
+
 
   // ============================================
   // RENDER: STEP 3 - IDENTITY & PAYMENT

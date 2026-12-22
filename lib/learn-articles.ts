@@ -43,7 +43,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         heading: "What is Semaglutide?",
         paragraphs: [
           "Semaglutide is a once-weekly GLP-1 receptor agonist used in medical weight management. It mimics an incretin hormone involved in appetite regulation and glucose control. For many patients, that means feeling fuller sooner, reduced food noise, and support for sustained calorie control when combined with lifestyle changes.",
-          "This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
+          "This program uses compounded semaglutide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
         ],
       },
       {
@@ -85,7 +85,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Is Semaglutide the same as Ozempic?",
         answer:
-          "No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic.",
+          "No. This program uses compounded semaglutide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic.",
       },
       {
         question: "Do I need a prescription for Semaglutide?",
@@ -134,7 +134,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         heading: "What is Tirzepatide?",
         paragraphs: [
           "Tirzepatide activates both GLP-1 and GIP receptors—two incretin pathways involved in appetite regulation and metabolic signaling. That dual action is why many patients and clinicians consider it when more advanced metabolic support may be appropriate.",
-          "This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Clear Choice Pharmacy does not dispense brand-name Zepbound or Mounjaro.",
+          "This program uses compounded tirzepatide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Clear Choice Pharmacy does not dispense brand-name Zepbound or Mounjaro.",
         ],
       },
       {
@@ -167,7 +167,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: "Cash-pay tirzepatide kits",
         paragraphs: [
-          "Compounded tirzepatide is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Review current pricing on the Tirzepatide program page, then complete an intake for clinical review.",
+          "All compounded medications are not FDA-approved. Compounded tirzepatide is not a commercially manufactured product. A licensed physician decides whether it is appropriate. Review current pricing on the Tirzepatide program page, then complete an intake for clinical review.",
         ],
       },
     ],
@@ -175,7 +175,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Is Tirzepatide the same as Zepbound?",
         answer:
-          "No. This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Zepbound.",
+          "No. This program uses compounded tirzepatide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Zepbound.",
       },
       {
         question: "How is Tirzepatide different from Semaglutide?",
@@ -227,7 +227,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: "Brand names patients often compare",
         paragraphs: [
-          "This program uses compounded semaglutide and compounded tirzepatide. Neither compounded medication is FDA-approved, and neither is a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic, Wegovy, Zepbound, or Mounjaro.",
+          "This program uses compounded semaglutide and compounded tirzepatide. All compounded medications are not FDA-approved. Neither is a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic, Wegovy, Zepbound, or Mounjaro.",
         ],
       },
       {
@@ -288,7 +288,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "semaglutide-vs-tirzepatide",
     ],
     intro: [
-      "This page explains that compounded semaglutide is not an FDA-approved, commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy. Kit details are on the Semaglutide program page.",
+      "This page explains that all compounded medications are not FDA-approved. Compounded semaglutide is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy. Kit details are on the Semaglutide program page.",
     ],
     sections: [
       {
@@ -300,7 +300,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: "What compounded Semaglutide is",
         paragraphs: [
-          "Compounded semaglutide is prepared by a compounding pharmacy after a licensed clinician determines it is appropriate. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
+          "Compounded semaglutide is prepared by a compounding pharmacy after a licensed clinician determines it is appropriate. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
         ],
       },
       {
@@ -331,7 +331,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Is compounded semaglutide offered because it costs less than Ozempic or Wegovy?",
         answer:
-          "No. A lower price, an insurance coverage denial, or a delay getting a brand-name product is not a reason this compounded medication is offered. Compounded semaglutide is not FDA-approved and is not a commercially manufactured product. A licensed physician decides whether it is appropriate for you. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
+          "No. A lower price, an insurance coverage denial, or a delay getting a brand-name product is not a reason this compounded medication is offered. All compounded medications are not FDA-approved. Compounded semaglutide is not a commercially manufactured product. A licensed physician decides whether it is appropriate for you. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
       },
     ],
     disclaimer: GLP_DISCLAIMER,

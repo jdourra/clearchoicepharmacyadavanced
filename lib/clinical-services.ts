@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import { Heart, Pill, Scale } from "lucide-react"
+import { Heart, Pill, Scale, Syringe } from "lucide-react"
 
 export type ServicePathType = "cash-pay" | "consultation" | "insurance"
 
@@ -55,6 +55,48 @@ export const CLINICAL_SERVICES: ClinicalService[] = [
     image: {
       src: "/images/mens-health-card.png",
       alt: "Athlete running outdoors as part of an active men's health lifestyle",
+    },
+  },
+  {
+    href: "/mens-health/trt/enclomiphene",
+    title: "Enclomiphene",
+    description:
+      "Oral enclomiphene from $99/mo after physician review. Ola Health reviews the intake. A partner pharmacy licensed to dispense in the patient's state fills an approved prescription. Clear Choice Pharmacy does not dispense this medication.",
+    pathType: "consultation",
+    pathLabel: "Provider review required",
+    cta: "View enclomiphene",
+    icon: Pill,
+    image: {
+      src: "/images/enclomiphene-tablets.png",
+      alt: "Enclomiphene citrate tablets for oral testosterone support",
+    },
+  },
+  {
+    href: "/mens-health/trt/testosterone-cypionate",
+    title: "Testosterone Cypionate",
+    description:
+      "Injectable testosterone from $109/mo after physician review. Testosterone is a Schedule III medication. Clear Choice Pharmacy does not dispense this medication.",
+    pathType: "consultation",
+    pathLabel: "Provider review required",
+    cta: "View testosterone cypionate",
+    icon: Syringe,
+    image: {
+      src: "/images/testosterone-cypionate-vial.png",
+      alt: "Testosterone Cypionate injection vial for TRT",
+    },
+  },
+  {
+    href: "/mens-health/trt/testosterone-cream",
+    title: "Testosterone Cream",
+    description:
+      "Topical testosterone from $129/mo after physician review. Testosterone is a Schedule III medication. Clear Choice Pharmacy does not dispense this medication.",
+    pathType: "consultation",
+    pathLabel: "Provider review required",
+    cta: "View testosterone cream",
+    icon: Syringe,
+    image: {
+      src: "/images/testosterone-gel.png",
+      alt: "Testosterone gel tube and pump dispenser for topical TRT",
     },
   },
 ]

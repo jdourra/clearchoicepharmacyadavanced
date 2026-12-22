@@ -95,6 +95,7 @@ const FIELD_LABELS: Record<string, string> = {
   ed_duration: "ED duration",
   ed_severity: "ED severity",
   previous_treatments: "Previous treatments",
+  ed_questionnaire_summary: "ED questionnaire",
   treatment_goals: "Treatment goals",
   symptoms: "Symptoms",
   prior_trt_experience: "Prior TRT experience",
@@ -184,6 +185,7 @@ const CLINICAL_ORDER: Partial<Record<AdminIntakeServiceType, string[]>> = {
     "treatment_goals",
     "current_medications",
     "allergies",
+    "ed_questionnaire_summary",
   ],
   trt: [
     "symptoms",

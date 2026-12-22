@@ -12,6 +12,7 @@ import { getUserIdFromRequest } from "@/lib/server-session"
 import type { RequestedMedicationLine } from "@/lib/prescription-telemedicine-clinical-intake"
 import { formatVisitReason, type VisitConditionId } from "@/lib/rx-visit-conditions"
 import { requireMichiganState } from "@/lib/michigan-eligibility"
+import { edOlaHardStop, missingEdOlaFields, type EdOlaAnswers } from "@/lib/ed-ola-questionnaire"
 
 function resolveVisitReason(
   intakeType: string,
@@ -91,6 +92,17 @@ export async function POST(request: Request) {
     }
 
     const userId = await getUserIdFromRequest(request)
+
+    if (intakeType === "ed_tablet") {
+      const questionnaire = (payload as Record<string, unknown>).questionnaire as EdOlaAnswers | undefined
+      if (!questionnaire || missingEdOlaFields(questionnaire).length > 0) {
+        return NextResponse.json({ error: "Please answer every required question." }, { status: 400 })
+      }
+      const stop = edOlaHardStop(questionnaire)
+      if (stop.hardStop) {
+        return NextResponse.json({ error: stop.reason, hardStop: true }, { status: 422 })
+      }
+    }
 
     if (orderId) {
       return submitLegacyOrderLinkedIntake(orderId, intakeType, payload as Record<string, unknown>, userId)

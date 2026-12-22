@@ -13,7 +13,8 @@ import { ArrowLeft, ArrowRight, Loader2, AlertTriangle, XCircle } from "lucide-r
 import { cn } from "@/lib/utils"
 import { formatPhoneInput } from "@/lib/phone"
 import type { CartItem } from "@/lib/cart"
-import { checkBloodPressureHardStop, checkEdContraindicationHardStop } from "@/lib/ed-clinical-intake"
+import { EdOlaQuestionnaire } from "@/components/ed-ola-questionnaire"
+import { edOlaHardStop, emptyEdOlaAnswers, missingEdOlaFields, type EdOlaAnswers } from "@/lib/ed-ola-questionnaire"
 import { formatCartMedicationLine, TELEMEDICINE_VISIT_FEE } from "@/lib/prescription-telemedicine"
 import { IntakeIdentityPaymentSection } from "@/components/intake-identity-payment"
 import { IntakeValidationAlert } from "@/components/intake-validation-alert"
@@ -115,30 +116,6 @@ const initialFormData: FormData = {
   ...emptyIntakePaymentValues,
 }
 
-const ED_CONTRAINDICATION_FIELDS = [
-  "takesNitrates",
-  "takesRiociguat",
-  "recentHeartAttack",
-  "recentStroke",
-  "severeHeartFailure",
-  "unstableAngina",
-] as const
-
-function hasAnyEdContraindication(formData: FormData): boolean {
-  return ED_CONTRAINDICATION_FIELDS.some((field) => formData[field])
-}
-
-function getEdContraindicationFlags(formData: FormData) {
-  return {
-    takesNitrates: formData.takesNitrates,
-    takesRiociguat: formData.takesRiociguat,
-    recentHeartAttack: formData.recentHeartAttack,
-    recentStroke: formData.recentStroke,
-    severeHeartFailure: formData.severeHeartFailure,
-    unstableAngina: formData.unstableAngina,
-  }
-}
-
 export function EdTabletTelemedicineIntakeForm({
   orderId,
   orderItems,
@@ -148,6 +125,7 @@ export function EdTabletTelemedicineIntakeForm({
   const totalBilled =
     checkoutContext?.total ??
     orderItems.reduce((sum, item) => sum + (item.price || 0), 0) + TELEMEDICINE_VISIT_FEE
+  const [questionnaire, setQuestionnaire] = useState<EdOlaAnswers>(emptyEdOlaAnswers)
   const [step, setStep] = useState(1)
   const [formData, setFormData] = useState<FormData>(initialFormData)
   const [invalidFields, setInvalidFields] = useState<Set<string>>(new Set())
@@ -197,47 +175,17 @@ export function EdTabletTelemedicineIntakeForm({
     if (!formData.email) fields.push("email")
     if (!formData.phone) fields.push("phone")
     if (!formData.dateOfBirth) fields.push("dateOfBirth")
-    if (!formData.systolicBP) fields.push("systolicBP")
-    if (!formData.diastolicBP) fields.push("diastolicBP")
-    if (!formData.edDuration) fields.push("edDuration")
-    if (!formData.edSeverity) fields.push("edSeverity")
-    if (!formData.currentMedications.trim()) fields.push("currentMedications")
-    if (!formData.allergies.trim()) fields.push("allergies")
-    if (!hasAnyEdContraindication(formData) && !formData.confirmedNoContraindications) {
-      fields.push("confirmedNoContraindications")
-      setInvalidFields(new Set(fields))
-      scrollToFirstField(fields)
-      return 'Please check any condition that applies, or confirm "None of the above apply to me".'
-    }
-    if (hasAnyEdContraindication(formData) && formData.confirmedNoContraindications) {
-      fields.push("confirmedNoContraindications")
-      setInvalidFields(new Set(fields))
-      scrollToFirstField(fields)
-      return 'Please uncheck "None of the above apply to me" if any condition applies to you.'
-    }
+    fields.push(...missingEdOlaFields(questionnaire))
     if (fields.length > 0) {
       setInvalidFields(new Set(fields))
       scrollToFirstField(fields)
-      return "Please complete all required fields."
+      return "Please answer every required question."
     }
 
-    const bpStop = checkBloodPressureHardStop(Number(formData.systolicBP), Number(formData.diastolicBP))
-    if (bpStop.isHardStop) {
-      setHardStop({ active: true, reason: bpStop.reason })
-      return bpStop.reason
-    }
-
-    const contraStop = checkEdContraindicationHardStop({
-      takesNitrates: formData.takesNitrates,
-      takesRiociguat: formData.takesRiociguat,
-      recentHeartAttack: formData.recentHeartAttack,
-      recentStroke: formData.recentStroke,
-      severeHeartFailure: formData.severeHeartFailure,
-      unstableAngina: formData.unstableAngina,
-    })
-    if (contraStop.isHardStop) {
-      setHardStop({ active: true, reason: contraStop.reason })
-      return contraStop.reason
+    const stop = edOlaHardStop(questionnaire)
+    if (stop.hardStop) {
+      setHardStop({ active: true, reason: stop.reason })
+      return stop.reason
     }
 
     return ""
@@ -316,12 +264,13 @@ export function EdTabletTelemedicineIntakeForm({
           allergies: formData.allergies,
         },
         treatmentInfo: {
-          edDuration: formData.edDuration,
-          edSeverity: formData.edSeverity,
-          previousOralEdUse: formData.previousOralEdUse,
-          preferredFrequency: formData.preferredFrequency,
-          additionalConcerns: formData.additionalConcerns,
+          edDuration: "",
+          edSeverity: questionnaire.erectionDifficulty,
+          previousOralEdUse: questionnaire.priorTreatments.join(", "),
+          preferredFrequency: questionnaire.preferredMedication,
+          additionalConcerns: questionnaire.additionalInfo,
         },
+        questionnaire,
         identity: {
           idFrontKey: formData.idFrontKey,
           idBackKey: formData.idBackKey,
@@ -464,155 +413,15 @@ export function EdTabletTelemedicineIntakeForm({
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-2" data-field="systolicBP">
-                <Label className={cn(isInvalid("systolicBP") && "text-destructive")}>Systolic BP *</Label>
-                <Input type="number" value={formData.systolicBP} onChange={(e) => updateFormData("systolicBP", e.target.value)} />
-              </div>
-              <div className="space-y-2" data-field="diastolicBP">
-                <Label className={cn(isInvalid("diastolicBP") && "text-destructive")}>Diastolic BP *</Label>
-                <Input type="number" value={formData.diastolicBP} onChange={(e) => updateFormData("diastolicBP", e.target.value)} />
-              </div>
-            </div>
-
-            <div className="space-y-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-              <p className="font-medium text-destructive">Critical safety questions</p>
-              <p className="text-sm text-muted-foreground">
-                These conditions are absolute contraindications for ED medications. Check any that apply. If none
-                apply, check the confirmation below.
-              </p>
-              {[
-                ["takesNitrates", "I take nitrates for chest pain"],
-                ["takesRiociguat", "I take Riociguat (Adempas)"],
-                ["recentHeartAttack", "Heart attack in the past 90 days"],
-                ["recentStroke", "Stroke in the past 6 months"],
-                ["severeHeartFailure", "Severe heart failure"],
-                ["unstableAngina", "Unstable angina or chest pain at rest"],
-              ].map(([key, label]) => (
-                <div key={key} className="flex items-start gap-2">
-                  <Checkbox
-                    id={key}
-                    checked={formData[key as keyof FormData] as boolean}
-                    onCheckedChange={(checked) => {
-                      const isChecked = checked === true
-                      setFormData((prev) => {
-                        const updated = {
-                          ...prev,
-                          [key]: isChecked,
-                          confirmedNoContraindications: isChecked ? false : prev.confirmedNoContraindications,
-                        } as FormData
-                        const contraStop = checkEdContraindicationHardStop(getEdContraindicationFlags(updated))
-                        if (contraStop.isHardStop) setHardStop({ active: true, reason: contraStop.reason })
-                        return updated
-                      })
-                    }}
-                  />
-                  <Label htmlFor={key} className="font-normal cursor-pointer leading-snug">
-                    {label}
-                  </Label>
-                </div>
-              ))}
-              <div
-                data-field="confirmedNoContraindications"
-                className={cn(
-                  "flex items-start gap-2 border-t border-destructive/20 pt-4",
-                  isInvalid("confirmedNoContraindications") && "ring-2 ring-destructive bg-destructive/10 p-3 -mx-1 rounded-md"
-                )}
-              >
-                <Checkbox
-                  id="confirmedNoContraindications"
-                  checked={formData.confirmedNoContraindications}
-                  onCheckedChange={(checked) => {
-                    const isChecked = checked === true
-                    setFormData((prev) => ({
-                      ...prev,
-                      confirmedNoContraindications: isChecked,
-                      takesNitrates: isChecked ? false : prev.takesNitrates,
-                      takesRiociguat: isChecked ? false : prev.takesRiociguat,
-                      recentHeartAttack: isChecked ? false : prev.recentHeartAttack,
-                      recentStroke: isChecked ? false : prev.recentStroke,
-                      severeHeartFailure: isChecked ? false : prev.severeHeartFailure,
-                      unstableAngina: isChecked ? false : prev.unstableAngina,
-                    }))
-                    if (isChecked) {
-                      const bpStop = checkBloodPressureHardStop(
-                        Number(formData.systolicBP),
-                        Number(formData.diastolicBP)
-                      )
-                      setHardStop(bpStop.isHardStop ? { active: true, reason: bpStop.reason } : { active: false, reason: "" })
-                      setInvalidFields((prev) => {
-                        const next = new Set(prev)
-                        next.delete("confirmedNoContraindications")
-                        return next
-                      })
-                    }
-                  }}
-                />
-                <div>
-                  <Label
-                    htmlFor="confirmedNoContraindications"
-                    className={cn("font-medium cursor-pointer leading-snug", isInvalid("confirmedNoContraindications") && "text-destructive")}
-                  >
-                    None of the above apply to me *
-                  </Label>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2" data-field="currentMedications">
-              <Label className={cn(isInvalid("currentMedications") && "text-destructive")}>Current medications *</Label>
-              <Textarea value={formData.currentMedications} onChange={(e) => updateFormData("currentMedications", e.target.value)} rows={3} />
-            </div>
-            <div className="space-y-2" data-field="allergies">
-              <Label className={cn(isInvalid("allergies") && "text-destructive")}>Allergies *</Label>
-              <Input value={formData.allergies} onChange={(e) => updateFormData("allergies", e.target.value)} placeholder="None or list allergies" />
-            </div>
-
-            <div className="space-y-2" data-field="edDuration">
-              <Label className={cn(isInvalid("edDuration") && "text-destructive")}>How long have you had ED symptoms? *</Label>
-              <RadioGroup value={formData.edDuration} onValueChange={(v) => updateFormData("edDuration", v)}>
-                {[
-                  ["less-6-months", "Less than 6 months"],
-                  ["6-12-months", "6-12 months"],
-                  ["1-3-years", "1-3 years"],
-                  ["over-3-years", "More than 3 years"],
-                ].map(([value, label]) => (
-                  <div key={value} className="flex items-center gap-2">
-                    <RadioGroupItem value={value} id={`dur-${value}`} />
-                    <Label htmlFor={`dur-${value}`} className="font-normal cursor-pointer">
-                      {label}
-                    </Label>
-                  </div>
-                ))}
-              </RadioGroup>
-            </div>
-
-            <div className="space-y-2" data-field="edSeverity">
-              <Label className={cn(isInvalid("edSeverity") && "text-destructive")}>Symptom severity *</Label>
-              <RadioGroup value={formData.edSeverity} onValueChange={(v) => updateFormData("edSeverity", v)}>
-                {[
-                  ["mild", "Mild"],
-                  ["moderate", "Moderate"],
-                  ["severe", "Severe"],
-                ].map(([value, label]) => (
-                  <div key={value} className="flex items-center gap-2">
-                    <RadioGroupItem value={value} id={`sev-${value}`} />
-                    <Label htmlFor={`sev-${value}`} className="font-normal cursor-pointer">
-                      {label}
-                    </Label>
-                  </div>
-                ))}
-              </RadioGroup>
-            </div>
-
-            <div className="space-y-2">
-              <Label>Have you used oral ED tablets before?</Label>
-              <Input value={formData.previousOralEdUse} onChange={(e) => updateFormData("previousOralEdUse", e.target.value)} placeholder="e.g. Viagra, Cialis, or none" />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="additionalConcerns">Anything else for the physician?</Label>
-              <Textarea id="additionalConcerns" value={formData.additionalConcerns} onChange={(e) => updateFormData("additionalConcerns", e.target.value)} rows={3} />
-            </div>
+            <EdOlaQuestionnaire
+              answers={questionnaire}
+              invalid={(field) => invalidFields.has(field)}
+              onChange={(next) => {
+                setQuestionnaire(next)
+                setInvalidFields(new Set())
+              }}
+              onHardStop={(reason) => setHardStop({ active: true, reason })}
+            />
           </div>
         )}
 

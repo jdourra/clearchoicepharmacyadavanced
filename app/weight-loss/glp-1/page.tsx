@@ -15,12 +15,12 @@ import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/clinical-seo"
 export const metadata: Metadata = {
   title: { absolute: "GLP-1 Medications for Weight Loss | Clear Choice Pharmacy" },
   description:
-    "GLP-1 medications for weight loss. This program uses compounded semaglutide and tirzepatide, which are not FDA-approved and are not brand-name products.",
+    "GLP-1 medications for weight loss. This program uses compounded semaglutide and tirzepatide. All compounded medications are not FDA-approved. These are not brand-name products.",
   alternates: { canonical: `${SITE_URL}/weight-loss/glp-1` },
   openGraph: {
     title: "GLP-1 Medications for Weight Loss | Clear Choice Pharmacy",
     description:
-      "GLP-1 medications for weight loss. Compounded semaglutide and tirzepatide are not FDA-approved and are not brand-name products.",
+      "GLP-1 medications for weight loss. All compounded medications are not FDA-approved. Compounded semaglutide and tirzepatide are not brand-name products.",
     url: `${SITE_URL}/weight-loss/glp-1`,
     type: "website",
   },
@@ -58,8 +58,8 @@ export default function Glp1Page() {
             and these medications are not appropriate for everyone.
           </p>
           <p>
-            These programs use compounded semaglutide and compounded tirzepatide. The compounded medication is not
-            FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense
+            These programs use compounded semaglutide and compounded tirzepatide. All compounded medications are not
+            FDA-approved. This compounded medication is not a commercially manufactured product. Clear Choice Pharmacy does not dispense
             brand-name Ozempic, Wegovy, Mounjaro, or Zepbound.
           </p>
         </div>

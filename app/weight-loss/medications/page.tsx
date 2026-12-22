@@ -19,12 +19,12 @@ import { WEIGHT_LOSS_PROGRAMS } from "@/lib/weight-loss-catalog"
 export const metadata: Metadata = {
   title: { absolute: "Weight Loss Medication Options | Clear Choice Pharmacy" },
   description:
-    "Weight loss medication options: compounded semaglutide and compounded tirzepatide. Neither is FDA-approved or a brand-name product.",
+    "Weight loss medication options: compounded semaglutide and compounded tirzepatide. All compounded medications are not FDA-approved. These are not brand-name products.",
   alternates: { canonical: `${SITE_URL}/weight-loss/medications` },
   openGraph: {
     title: "Weight Loss Medication Options | Clear Choice Pharmacy",
     description:
-      "Compare compounded semaglutide and compounded tirzepatide. Neither is FDA-approved or a brand-name product.",
+      "Compare compounded semaglutide and compounded tirzepatide. All compounded medications are not FDA-approved. These are not brand-name products.",
     url: `${SITE_URL}/weight-loss/medications`,
     type: "website",
   },
@@ -116,7 +116,7 @@ export default function WeightLossMedicationsPage() {
             {
               icon: "shield",
               title: "Brand clarity",
-              description: "Compounded preparations are not FDA-approved brand-name Ozempic, Wegovy, Zepbound, or Mounjaro.",
+              description: "All compounded medications are not FDA-approved. These preparations are not brand-name Ozempic, Wegovy, Zepbound, or Mounjaro.",
             },
             {
               icon: "activity",

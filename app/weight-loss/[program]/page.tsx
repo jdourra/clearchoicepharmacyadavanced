@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = getWeightLossProductPageTitle(program)
   const description =
     slug === "semaglutide"
-      ? `Semaglutide online pricing and treatment options from $${fromPrice}/mo. Compounded, not FDA-approved, and not Ozempic or Wegovy. A licensed doctor reviews the intake.`
-      : `Tirzepatide online pricing and treatment options from $${fromPrice}/mo. Compounded, not FDA-approved, and not Mounjaro or Zepbound. A licensed doctor reviews the intake.`
+      ? `Semaglutide online pricing and treatment options from $${fromPrice}/mo. Compounded. All compounded medications are not FDA-approved. Not Ozempic or Wegovy. A licensed doctor reviews the intake.`
+      : `Tirzepatide online pricing and treatment options from $${fromPrice}/mo. Compounded. All compounded medications are not FDA-approved. Not Mounjaro or Zepbound. A licensed doctor reviews the intake.`
 
   return {
     title: { absolute: title },

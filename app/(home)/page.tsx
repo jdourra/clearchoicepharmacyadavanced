@@ -80,8 +80,8 @@ export default function HomePage() {
               <Card className="overflow-hidden p-0 border-primary/25 bg-primary/5 flex flex-col">
                 <div className="relative aspect-[4/3] w-full bg-muted/40">
                   <Image
-                    src="/images/semaglutide-vial.jpg"
-                    alt="Illustration of compounded semaglutide. Not FDA-approved and not a brand-name product."
+                    src="/images/semaglutide-vial-label.jpg"
+                    alt="Illustration of a vial labeled Compounded Semaglutide."
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain object-center p-4"
@@ -104,8 +104,8 @@ export default function HomePage() {
               <Card className="overflow-hidden p-0 border-primary/25 bg-primary/5 flex flex-col">
                 <div className="relative aspect-[4/3] w-full bg-muted/40">
                   <Image
-                    src="/images/tirzepatide-vial.jpg"
-                    alt="Illustration of compounded tirzepatide. Not FDA-approved and not a brand-name product."
+                    src="/images/tirzepatide-vial-label.jpg"
+                    alt="Illustration of a vial labeled Compounded Tirzepatide."
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain object-center p-4"
@@ -262,7 +262,7 @@ export default function HomePage() {
               <div>
                 <h3 className="font-semibold text-lg mb-2">Is compounded Semaglutide the same as Ozempic?</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially
+                  No. This program uses compounded semaglutide. All compounded medications are not FDA-approved. It is not a commercially
                   manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.{" "}
                   <Link href="/weight-loss/semaglutide" className="text-primary hover:underline">
                     Learn about Semaglutide kits

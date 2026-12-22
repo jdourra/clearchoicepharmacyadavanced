@@ -44,14 +44,14 @@ const PROGRAMS_URL = "/weight-loss#programs"
 export const metadata: Metadata = {
   title: { absolute: "Online Medical Weight Loss Program | Clear Choice Pharmacy" },
   description:
-    "Online medical weight loss program using compounded semaglutide and tirzepatide. Not FDA-approved. A licensed doctor reviews the intake before any prescription.",
+    "Online medical weight loss program using compounded semaglutide and tirzepatide. All compounded medications are not FDA-approved. A licensed doctor reviews the intake before any prescription.",
   alternates: {
     canonical: `${SITE_URL}/weight-loss`,
   },
   openGraph: {
     title: "Online Medical Weight Loss Program | Clear Choice Pharmacy",
     description:
-      "Online medical weight loss program using compounded semaglutide and tirzepatide. Not FDA-approved. A licensed doctor reviews the intake before any prescription.",
+      "Online medical weight loss program using compounded semaglutide and tirzepatide. All compounded medications are not FDA-approved. A licensed doctor reviews the intake before any prescription.",
     url: `${SITE_URL}/weight-loss`,
     type: "website",
   },
@@ -71,7 +71,7 @@ export default function WeightLossPage() {
     name: "Online Medical Weight Loss Program | Clear Choice Pharmacy",
     url: `${SITE_URL}/weight-loss`,
     description:
-      "Online medical weight loss program using compounded semaglutide and tirzepatide. Not FDA-approved. A licensed doctor reviews the intake before any prescription.",
+      "Online medical weight loss program using compounded semaglutide and tirzepatide. All compounded medications are not FDA-approved. A licensed doctor reviews the intake before any prescription.",
     about: [
       { "@type": "MedicalTherapy", name: "Medical Weight Management" },
       { "@type": "MedicalTherapy", name: "GLP-1 Weight Management" },
@@ -91,7 +91,7 @@ export default function WeightLossPage() {
       <PremiumHero
         badge="Medical Weight Loss"
         headline="Online Medical Weight Loss Program"
-        subheadline="Compounded semaglutide and tirzepatide kits from $134/mo. Not FDA-approved."
+        subheadline="Compounded semaglutide and tirzepatide kits from $134/mo. All compounded medications are not FDA-approved."
         description="You pay by card and are charged only if a doctor approves treatment. Some states require a live video visit. Results may vary."
         highlight="Provider-guided kits"
         heroImage={{
@@ -380,7 +380,7 @@ export default function WeightLossPage() {
 
       <PremiumDisclaimer>
         GLP-1 therapies require a valid prescription and clinical evaluation. Compounded medications are prepared
-        pursuant to a patient-specific prescription and are not FDA-approved brand products. Individual results may
+        pursuant to a patient-specific prescription. All compounded medications are not FDA-approved. Individual results may
         vary. This page is for informational purposes and does not replace medical advice from your provider.
       </PremiumDisclaimer>
 

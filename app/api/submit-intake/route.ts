@@ -10,6 +10,12 @@ import { PRIMARY_PHYSICIAN } from "@/lib/clinical-provider"
 import { requireUsState } from "@/lib/us-states"
 import { confirmSyncVisit, parseSyncVisit } from "@/lib/sync-visit"
 import { linkIntakePatientAndPayment } from "@/lib/ensure-patient-from-intake"
+import {
+  edOlaHardStop,
+  formatEdOlaSummary,
+  missingEdOlaFields,
+  type EdOlaAnswers,
+} from "@/lib/ed-ola-questionnaire"
 
 /**
  * Patient Intake API Route
@@ -86,7 +92,7 @@ type ClinicalIntakePayload = {
   }
 }
 
-function formatClinicalSummary(data: ClinicalIntakePayload): string {
+function formatClinicalSummary(data: ClinicalIntakePayload, rawQuestionnaireSummary = ""): string {
   const riskFlags: string[] = []
 
   if (data.medicalHistory.diabetes === "yes") riskFlags.push("Diabetes")
@@ -175,6 +181,11 @@ Treatment Goals:        ${data.treatmentInfo.treatmentGoals.join(", ") || "Not s
 
 Additional Concerns:
 ${data.treatmentInfo.additionalConcerns || "None"}
+
+───────────────────────────────────────────────────────────────────────────────
+                     ED QUESTIONNAIRE (OLA PROTOCOL)
+───────────────────────────────────────────────────────────────────────────────
+${typeof rawQuestionnaireSummary === "string" ? rawQuestionnaireSummary : "Not provided"}
 
 ───────────────────────────────────────────────────────────────────────────────
                           IDENTITY VERIFICATION
@@ -305,6 +316,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: stripeCheck.error || "Payment not authorized" }, { status: 400 })
     }
 
+    const questionnaire = rawData.questionnaire as EdOlaAnswers | undefined
+    if (!questionnaire || missingEdOlaFields(questionnaire).length > 0) {
+      return NextResponse.json({ error: "Please answer every required question." }, { status: 400 })
+    }
+    const questionnaireStop = edOlaHardStop(questionnaire)
+    if (questionnaireStop.hardStop) {
+      return NextResponse.json({ error: questionnaireStop.reason, hardStop: true }, { status: 422 })
+    }
+    const questionnaireSummary = formatEdOlaSummary(questionnaire)
+
     const hasHardStop =
       data.contraindications.takesNitrates ||
       data.contraindications.takesRiociguat ||
@@ -372,8 +393,8 @@ export async function POST(request: NextRequest) {
           data.patientInfo.address,
           data.patientInfo.city,
           data.patientInfo.zipCode,
-          data.vitals.systolicBP,
-          data.vitals.diastolicBP,
+          questionnaire.systolicRange || data.vitals.systolicBP,
+          questionnaire.diastolicRange || data.vitals.diastolicBP,
           data.vitals.heartRate,
           data.vitals.lastBPCheck,
           data.medicalHistory.diabetes,
@@ -382,8 +403,8 @@ export async function POST(request: NextRequest) {
           data.medicalHistory.liverDisease,
           data.medicalHistory.kidneyDisease,
           data.medicalHistory.visionProblems,
-          data.medicalHistory.currentMedications,
-          data.medicalHistory.allergies,
+          questionnaire.currentMedications,
+          questionnaire.otherAllergies,
           data.treatmentInfo.selectedProduct,
           rawData.treatment?.selectedBillingPlan || "",
           data.treatmentInfo.edDuration,
@@ -401,6 +422,12 @@ export async function POST(request: NextRequest) {
           "Clinician network",
           "waiting_for_payment",
         ]
+      )
+      await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ed_questionnaire JSONB`, [])
+      await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ed_questionnaire_summary TEXT`, [])
+      await sql(
+        `UPDATE patient_intake SET ed_questionnaire = $2::jsonb, ed_questionnaire_summary = $3 WHERE id = $1`,
+        [submissionId, JSON.stringify(questionnaire), questionnaireSummary]
       )
       if (visit) {
         await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS visit_schedule JSONB`, [])

@@ -39,7 +39,7 @@ const homeFaqJsonLd = buildFaqJsonLd([
   {
     question: "Is compounded Semaglutide the same as Ozempic?",
     answer:
-      "No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
+      "No. This program uses compounded semaglutide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
   },
   {
     question: "Who evaluates and who fills the medication?",

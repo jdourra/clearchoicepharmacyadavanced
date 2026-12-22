@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/clinical-seo"
 export const metadata: Metadata = {
   title: "Pharmacy Services | Medical Weight Loss, Prescriptions & More",
   description:
-    "Medical weight loss and GLP-1 care, low-cost prescriptions, and men's health. Partner pharmacies compound the medications. Clear Choice Pharmacy, Westland, MI, does not.",
+    "Medical weight loss and GLP-1 care, low-cost prescriptions, men's health, enclomiphene, and testosterone therapy. Partner pharmacies compound the medications. Clear Choice Pharmacy, Westland, MI, does not.",
   alternates: {
     canonical: `${SITE_URL}/services`,
   },
@@ -45,7 +45,19 @@ export default function ServicesPage() {
                 medical weight loss and GLP-1 care
               </Link>
               . Ola Health reviews those intakes, and RxAve routes an approved prescription to Vios Compounding Pharmacy, MediVera Compounding Pharmacy, or The Pharmacy Hub. Clear Choice Pharmacy does not compound any medication. Non-compounded prescriptions that Clear Choice Pharmacy dispenses itself are for
-              Michigan patients.
+              Michigan patients. Hormone therapy options include{" "}
+              <Link href="/mens-health/trt/enclomiphene" className="text-primary hover:underline">
+                enclomiphene
+              </Link>
+              ,{" "}
+              <Link href="/mens-health/trt/testosterone-cypionate" className="text-primary hover:underline">
+                testosterone cypionate
+              </Link>
+              , and{" "}
+              <Link href="/mens-health/trt/testosterone-cream" className="text-primary hover:underline">
+                testosterone cream
+              </Link>
+              .
             </p>
             <p className="text-sm text-muted-foreground">
               Prefer a quick start?{" "}

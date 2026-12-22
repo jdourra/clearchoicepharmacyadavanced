@@ -62,8 +62,8 @@ export default function CompoundingPage() {
             <h2 className="text-xl font-bold mb-3">What compounding means</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               A compounding pharmacy prepares medications tailored to an individual prescription—such as a specific
-              strength, combination, or dosage form—when commercially available products may not meet that need. Compounded
-              medications are not the same as FDA-approved brand-name finished products, even when they use related
+              strength, combination, or dosage form—when commercially available products may not meet that need. All compounded
+              medications are not FDA-approved. They are not the same as brand-name finished products, even when they use related
               active ingredients.
             </p>
           </div>

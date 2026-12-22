@@ -6,7 +6,7 @@ export { SITE_URL }
 export const HOME_TITLE = "Online GLP-1 Weight Loss | Clear Choice Pharmacy"
 
 export const HOME_DESCRIPTION =
-  "Online GLP-1 weight loss with compounded semaglutide and tirzepatide from $134/mo. Not FDA-approved. A licensed doctor reviews the intake before any prescription."
+  "Online GLP-1 weight loss with compounded semaglutide and tirzepatide from $134/mo. All compounded medications are not FDA-approved. A licensed doctor reviews the intake before any prescription."
 
 /** Primary service pages — used for JSON-LD navigation hints and consistent SEO labels. */
 export const SITE_NAV_LINKS = [
@@ -180,12 +180,12 @@ export const MENS_HEALTH_FAQS: FaqItem[] = [
   {
     question: "Is Tadalafil the same as Cialis?",
     answer:
-      "No. This program uses compounded tadalafil troches. The compounded medication is not FDA-approved and is not a commercially manufactured product. This program does not dispense brand-name Cialis.",
+      "No. This program uses compounded tadalafil troches. All compounded medications are not FDA-approved. This compounded medication is not a commercially manufactured product. This program does not dispense brand-name Cialis.",
   },
   {
     question: "Is Sildenafil the same as Viagra?",
     answer:
-      "No. This program uses compounded sildenafil troches. The compounded medication is not FDA-approved and is not a commercially manufactured product. This program does not dispense brand-name Viagra.",
+      "No. This program uses compounded sildenafil troches. All compounded medications are not FDA-approved. This compounded medication is not a commercially manufactured product. This program does not dispense brand-name Viagra.",
   },
   {
     question: "Why choose sublingual troches over regular ED pills?",
@@ -218,12 +218,12 @@ export const WEIGHT_LOSS_FAQS: FaqItem[] = [
   {
     question: "Is compounded Semaglutide the same as Ozempic or Wegovy?",
     answer:
-      "No. This program uses compounded semaglutide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
+      "No. This program uses compounded semaglutide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
   },
   {
     question: "Is compounded Tirzepatide the same as Zepbound or Mounjaro?",
     answer:
-      "No. This program uses compounded tirzepatide. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Zepbound or Mounjaro.",
+      "No. This program uses compounded tirzepatide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Zepbound or Mounjaro.",
   },
   {
     question: "What is the difference between Semaglutide and Tirzepatide?",

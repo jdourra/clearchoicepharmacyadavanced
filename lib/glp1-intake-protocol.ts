@@ -82,7 +82,7 @@ export const GLP1_MEDICATION_ACKNOWLEDGMENT = [
 ]
 
 export const COMPOUNDING_ACKNOWLEDGMENT = [
-  "Compounded medications are not FDA-approved. They have not undergone FDA review for safety, efficacy, or manufacturing quality.",
+  "All compounded medications are not FDA-approved. They have not undergone FDA review for safety, efficacy, or manufacturing quality.",
   "Compounded semaglutide and tirzepatide may differ from Wegovy, Ozempic, Rybelsus, Mounjaro, and Zepbound in formulation, concentration, purity, or inactive ingredients.",
   "A compounded formulation may contain additional ingredients such as B3/niacin, L-carnitine, or glycine. The effect of those ingredients on safety and effectiveness has not been studied. Vitamin B12 and vitamin B6 are not mixed into these GLP-1 formulations.",
   "The American Diabetes Association has recommended against compounded GLP-1 and dual GIP/GLP-1 products because of concerns about safety, quality, and effectiveness.",

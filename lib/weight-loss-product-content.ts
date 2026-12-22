@@ -42,7 +42,7 @@ export const WEIGHT_LOSS_PRODUCT_CONTENT: Record<WeightLossProductSlug, WeightLo
     homeKitTitle: "Semaglutide Online — Pricing and Treatment Options",
     tagline: "Provider-guided weight management · from $134/mo per 30-day kit",
     purpose:
-      "Compounded semaglutide is a once-weekly injectable prepared by a compounding pharmacy licensed to dispense in the patient's state after Ola Health approves a patient-specific prescription. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not compound or dispense it and does not dispense brand-name Ozempic or Wegovy.",
+      "Compounded semaglutide is a once-weekly injectable prepared by a compounding pharmacy licensed to dispense in the patient's state after Ola Health approves a patient-specific prescription. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not compound or dispense it and does not dispense brand-name Ozempic or Wegovy.",
     procedure:
       "Subcutaneous (Sub-Q) injection, self-administered in the fatty tissue of the abdomen or thigh. Step-by-step instructions are included with your kit.",
     dosageFrequency:
@@ -84,7 +84,7 @@ export const WEIGHT_LOSS_PRODUCT_CONTENT: Record<WeightLossProductSlug, WeightLo
     homeKitTitle: "Tirzepatide Online — Pricing and Treatment Options",
     tagline: "Provider-guided weight management · from $149/mo per 30-day kit",
     purpose:
-      "Compounded tirzepatide is a once-weekly injectable prepared by a compounding pharmacy licensed to dispense in the patient's state after Ola Health approves a patient-specific prescription. It is not FDA-approved and is not a commercially manufactured product. Clear Choice Pharmacy does not compound or dispense it and does not dispense brand-name Zepbound or Mounjaro.",
+      "Compounded tirzepatide is a once-weekly injectable prepared by a compounding pharmacy licensed to dispense in the patient's state after Ola Health approves a patient-specific prescription. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not compound or dispense it and does not dispense brand-name Zepbound or Mounjaro.",
     procedure:
       "Subcutaneous (Sub-Q) injection, self-administered in the fatty tissue of the abdomen or thigh. Step-by-step instructions are included with your kit.",
     dosageFrequency:
