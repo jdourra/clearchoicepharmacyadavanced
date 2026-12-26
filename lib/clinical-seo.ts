@@ -78,10 +78,16 @@ export const AREA_SERVED = [
   { "@type": "City" as const, name: "Commerce Township", containedInPlace: { "@type": "State" as const, name: "Michigan" } },
 ]
 
-/** Weight loss, hormone therapy, and ED intakes. The Westland pharmacy listing stays on AREA_SERVED. */
+/**
+ * Weight loss, hormone therapy, and ED intake area. This is not a claim that
+ * Clear Choice Pharmacy dispenses nationwide, and it is not guaranteed
+ * partner-pharmacy shipping coverage. The Westland pharmacy listing stays on AREA_SERVED.
+ */
 export const NATIONWIDE_AREA_SERVED = {
-  "@type": "Country" as const,
-  name: "United States",
+  "@type": "AdministrativeArea" as const,
+  name: "United States except Alaska, Mississippi, and New Jersey",
+  description:
+    "Telehealth intakes are open in every U.S. state and the District of Columbia except Alaska, Mississippi, and New Jersey. Intake availability does not guarantee that a partner pharmacy can dispense or ship to every location.",
 }
 
 /** Short keyword list — rely on titles, H1s, and content rather than keyword stuffing. */

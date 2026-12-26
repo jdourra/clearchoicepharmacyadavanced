@@ -34,22 +34,22 @@ const homeFaqJsonLd = buildFaqJsonLd([
   {
     question: "Where can patients start a Semaglutide or Tirzepatide intake?",
     answer:
-      "Intakes are open except in Alaska, Mississippi, and New Jersey.",
+      "Intakes are open except in Alaska, Mississippi, and New Jersey. Individual results may vary. Explore the medical weight loss program.",
   },
   {
     question: "Is compounded Semaglutide the same as Ozempic?",
     answer:
-      "No. This program uses compounded semaglutide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy.",
+      "No. This program uses compounded semaglutide. All compounded medications are not FDA-approved. It is not a commercially manufactured product. Clear Choice Pharmacy does not dispense brand-name Ozempic or Wegovy. Learn about Semaglutide kits.",
   },
   {
     question: "Who evaluates and who fills the medication?",
     answer:
-      "Ola Health reviews your intake. A partner pharmacy fills an approved prescription.",
+      "Ola Health reviews your intake. A partner pharmacy fills an approved prescription. Other non-compounded prescriptions we fill are dispensed from Westland to Michigan patients. About Clear Choice Pharmacy.",
   },
   {
     question: "How do Semaglutide and Tirzepatide kits work?",
     answer:
-      "Each kit is a cash-pay supply of weekly injections.",
+      "Each kit is a cash-pay supply of weekly injections. Review dosing and starter options on each program page. Compare medication options.",
   },
 ])
 

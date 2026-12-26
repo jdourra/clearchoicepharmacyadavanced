@@ -7,7 +7,6 @@ import {
   HOME_DESCRIPTION,
   HOME_TITLE,
   SITE_KEYWORDS,
-  NATIONWIDE_AREA_SERVED,
   NATIONWIDE_SERVICES,
   SITE_URL,
   buildSiteNavigationJsonLd,
@@ -215,7 +214,7 @@ export default function RootLayout({
       "@type": "ContactPoint",
       telephone: "+12489876182",
       contactType: "customer service",
-      areaServed: NATIONWIDE_AREA_SERVED,
+      areaServed: { "@type": "Country", name: "United States" },
       availableLanguage: "English",
     },
     knowsAbout: [

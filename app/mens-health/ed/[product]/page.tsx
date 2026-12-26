@@ -10,7 +10,7 @@ import {
   getEdTrocheProduct,
   isEdProductId,
 } from "@/lib/ed-troche-catalog"
-import { NATIONWIDE_AREA_SERVED, SITE_URL } from "@/lib/clinical-seo"
+import { SITE_URL } from "@/lib/clinical-seo"
 
 type PageProps = {
   params: Promise<{ product: string }>
@@ -91,7 +91,6 @@ export default async function EdProductPage({ params }: PageProps) {
       lowPrice,
       highPrice,
       priceCurrency: "USD",
-      areaServed: NATIONWIDE_AREA_SERVED,
       offerCount: product.pricing.length,
       url: `${SITE_URL}/mens-health/ed/${slug}`,
       offers: product.pricing.map((tier) => ({

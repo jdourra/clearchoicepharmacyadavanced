@@ -10,7 +10,7 @@ import {
   getTrtStartingMonthlyPrice,
   isTrtProgramId,
 } from "@/lib/trt-catalog"
-import { NATIONWIDE_AREA_SERVED, SITE_URL } from "@/lib/clinical-seo"
+import { SITE_URL } from "@/lib/clinical-seo"
 
 type PageProps = {
   params: Promise<{ program: string }>
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `${SITE_URL}/mens-health/trt/${slug}`,
     },
     openGraph: {
-      title,
+      title: `${title} | Clear Choice Pharmacy`,
       description,
       url: `${SITE_URL}/mens-health/trt/${slug}`,
       type: "website",
@@ -85,7 +85,6 @@ export default async function TrtProductPage({ params }: PageProps) {
       lowPrice,
       highPrice,
       priceCurrency: "USD",
-      areaServed: NATIONWIDE_AREA_SERVED,
       offerCount: program.pricing.length,
       url: `${SITE_URL}/mens-health/trt/${slug}`,
       offers: program.pricing.map((tier) => ({

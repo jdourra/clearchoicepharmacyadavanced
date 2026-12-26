@@ -104,10 +104,10 @@ function programBenefits(type: "injectable"): string[] {
 export function getTrtProductPageTitle(program: TrtProgram): string {
   const from = Math.min(...program.pricing.map((p) => p.pricePerMonth))
   if (program.id === "testosterone-cypionate") {
-    return `Testosterone Cypionate from $${from}/mo | TRT Michigan | Clear Choice Pharmacy`
+    return `Testosterone Cypionate from $${from}/mo | TRT Michigan`
   }
   if (program.id === "testosterone-cream") {
-    return `Testosterone Cream from $${from}/mo | TRT Michigan | Clear Choice Pharmacy`
+    return `Testosterone Cream from $${from}/mo | TRT Michigan`
   }
-  return `Enclomiphene from $${from}/mo | TRT Michigan | Clear Choice Pharmacy`
+  return `Enclomiphene from $${from}/mo | TRT Michigan`
 }
