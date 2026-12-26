@@ -242,8 +242,8 @@ export const WEIGHT_LOSS_PROGRAMS: WeightLossProgram[] = [
       "Physician-guided compounded semaglutide with a structured titration schedule tailored to your weight management goals.",
     features: ["Weekly dosing protocol", "Structured titration", "Ongoing provider oversight", "Pharmacy fulfillment"],
     image: {
-      src: "/images/semaglutide-vial-label.jpg",
-      alt: "Illustration of a vial labeled Compounded Semaglutide.",
+      src: "/images/semaglutide-vial.png",
+      alt: "Compounded Semaglutide injection vial",
     },
     supplyLabel: WEIGHT_LOSS_KIT_SUPPLY,
     billingPlans: [
@@ -261,8 +261,8 @@ export const WEIGHT_LOSS_PROGRAMS: WeightLossProgram[] = [
       "Compounded tirzepatide for patients whose clinician determines a dual GLP-1 and GIP medication is appropriate.",
     features: ["Weekly dosing protocol", "Dual-action support", "Provider-guided titration", "Pharmacy fulfillment"],
     image: {
-      src: "/images/tirzepatide-vial-label.jpg",
-      alt: "Illustration of a vial labeled Compounded Tirzepatide.",
+      src: "/images/tirzepatide-vial.png",
+      alt: "Compounded Tirzepatide injection vial",
     },
     supplyLabel: WEIGHT_LOSS_KIT_SUPPLY,
     billingPlans: [
