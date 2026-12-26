@@ -40,7 +40,7 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-200 text-balance max-w-xl mb-6 sm:mb-8 leading-relaxed">
-              Cash-pay compounded kits from $134/mo. Start an online intake. A licensed doctor reviews it before any prescription.
+              Affordable, provider-guided weight loss with compounded semaglutide or tirzepatide. Starting at $134/month with telehealth and shipping included. No insurance required
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto max-w-md sm:max-w-none">
               <Button
@@ -80,8 +80,8 @@ export default function HomePage() {
               <Card className="overflow-hidden p-0 border-primary/25 bg-primary/5 flex flex-col">
                 <div className="relative aspect-[4/3] w-full bg-muted/40">
                   <Image
-                    src="/images/semaglutide-vial-label.jpg"
-                    alt="Illustration of a vial labeled Compounded Semaglutide."
+                    src="/images/semaglutide-vial.png"
+                    alt="Compounded Semaglutide injection vial"
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain object-center p-4"
@@ -104,8 +104,8 @@ export default function HomePage() {
               <Card className="overflow-hidden p-0 border-primary/25 bg-primary/5 flex flex-col">
                 <div className="relative aspect-[4/3] w-full bg-muted/40">
                   <Image
-                    src="/images/tirzepatide-vial-label.jpg"
-                    alt="Illustration of a vial labeled Compounded Tirzepatide."
+                    src="/images/tirzepatide-vial.png"
+                    alt="Compounded Tirzepatide injection vial"
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain object-center p-4"
