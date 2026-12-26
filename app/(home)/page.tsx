@@ -301,21 +301,26 @@ export default function HomePage() {
             <div className="prose prose-sm max-w-none text-muted-foreground">
               <h2 className="text-2xl font-bold text-foreground mb-4">About Clear Choice Pharmacy</h2>
               <p className="leading-relaxed mb-4">
-                Clear Choice Pharmacy in Westland, Michigan, is focused on{" "}
-                <Link href="/weight-loss" className="text-primary hover:underline">
-                  provider-guided Semaglutide and Tirzepatide weight management
-                </Link>
-                . Individual results may vary. This content is informational and does not replace medical advice from
-                your provider.
+                Clear Choice Pharmacy in Westland, Michigan, focuses on affordable, provider-guided GLP-1 medical
+                weight loss, including compounded semaglutide and tirzepatide. Our cash-pay programs offer transparent
+                pricing, online physician review, injection supplies, and partner-pharmacy shipping, with no separate
+                membership fee.
+              </p>
+              <p className="leading-relaxed mb-4">
+                We also offer access to men's health, erectile dysfunction (ED), and hormone therapy programs through
+                licensed healthcare providers.
+              </p>
+              <p className="leading-relaxed mb-4">
+                Online intakes are available in 47 states and Washington, D.C., excluding Alaska, Mississippi, and New
+                Jersey. Treatment is subject to medical evaluation, prescription approval, and verified pharmacy
+                availability.
+              </p>
+              <p className="leading-relaxed mb-4">
+                Clear Choice Pharmacy is licensed in Michigan and is LegitScript certified. Prescriptions dispensed
+                directly by Clear Choice Pharmacy are limited to Michigan patients.
               </p>
               <p className="leading-relaxed">
-                Weight loss, hormone therapy, and ED medication intakes are open in every U.S. state and the District
-                of Columbia except Alaska, Mississippi, and New Jersey. Clear Choice Pharmacy is licensed in Michigan.
-                Prescriptions this pharmacy dispenses itself remain for Michigan patients.{" "}
-                <Link href="/contact" className="text-primary hover:underline">
-                  Contact us
-                </Link>
-                .
+                Compounded medications are not FDA-approved. Individual results may vary.
               </p>
             </div>
           </div>
