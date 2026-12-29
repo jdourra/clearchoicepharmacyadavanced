@@ -14,6 +14,7 @@ import { staffAuthFetch } from "@/lib/staff-session"
 import { formatPhoneDisplay } from "@/lib/phone"
 import { canAdminCancelIntake } from "@/lib/admin-cancel-eligibility"
 import { AdminCancelIntakeButton } from "@/components/admin-cancel-actions"
+import { weightLossIntakeNeedsOlaSendAlert } from "@/lib/ola/handoff-status"
 
 type IntakeRow = {
   serviceType: string
@@ -31,6 +32,8 @@ type IntakeRow = {
   patientId: string | null
   createdAt: string
   delayCourtesyPercent?: 5 | 10 | null
+  partnerStatus?: string | null
+  partnerCaseId?: string | null
 }
 
 type StatusFilter = "pending" | "awaiting_payment" | "awaiting_shipment" | "approved" | "all"
@@ -218,6 +221,10 @@ export default function AdminIntakesPage() {
                   >
                     {formatPaymentStatus(intake.paymentStatus)}
                   </Badge>
+                  {intake.serviceType === "weight_loss" &&
+                  weightLossIntakeNeedsOlaSendAlert(intake.status, intake.partnerStatus, intake.partnerCaseId) ? (
+                    <Badge variant="destructive">Not sent to Ola</Badge>
+                  ) : null}
                   {intake.patientId ? (
                     <Button asChild size="sm" variant="outline">
                       <Link href={`/admin/customers/${intake.patientId}`}>Customer</Link>

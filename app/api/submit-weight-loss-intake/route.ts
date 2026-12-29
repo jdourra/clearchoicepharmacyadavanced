@@ -14,6 +14,8 @@ import { STANDARD_INTAKE_STATUS } from "@/lib/telehealth/intake-status"
 import { PRIMARY_PHYSICIAN } from "@/lib/clinical-provider"
 import { confirmSyncVisit } from "@/lib/sync-visit"
 import { handoffWeightLossToOla } from "@/lib/ola/weight-loss-handoff"
+import { weightLossIntakeReachedOla } from "@/lib/ola/handoff-status"
+import { notifyWeightLossOlaNotSent } from "@/lib/ola/notify-not-sent"
 import {
   bmiBand,
   parseGlp1Protocol,
@@ -679,6 +681,8 @@ export async function POST(request: NextRequest) {
       getWeightLossDose(data.treatmentInfo.selectedProgram, data.treatmentInfo.selectedDoseTier) ||
       getWeightLossDose(data.treatmentInfo.selectedProgram, "starter")
     let handoffDetail = "Saved for staff review."
+    let handoffStatus = "ready_for_clinician_network"
+    let handoffCaseId: string | null = null
     try {
       const handoff = await handoffWeightLossToOla({
         submissionId,
@@ -714,30 +718,59 @@ export async function POST(request: NextRequest) {
         medicationPhotoKeys: data.protocol.medicationPhotoKeys,
       })
       handoffDetail = handoff.detail
-      await sql(
-        `ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS partner_case_id TEXT`,
-        []
-      ).catch(() => [])
-      await sql(
-        `ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS ola_patient_guid TEXT`,
-        []
-      ).catch(() => [])
-      await sql(
-        `UPDATE weight_loss_intake
-         SET partner_name = $2, partner_status = $3, partner_case_id = $4, ola_patient_guid = COALESCE($5, ola_patient_guid)
-         WHERE id = $1`,
-        [submissionId, handoff.partnerName, handoff.partnerStatus, handoff.partnerCaseId, handoff.patientGuid]
-      )
+      handoffStatus = handoff.partnerStatus
+      handoffCaseId = handoff.partnerCaseId
+      try {
+        await sql(
+          `ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS partner_case_id TEXT`,
+          []
+        ).catch(() => [])
+        await sql(
+          `ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS ola_patient_guid TEXT`,
+          []
+        ).catch(() => [])
+        await sql(
+          `ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS ola_sent_at TIMESTAMPTZ`,
+          []
+        ).catch(() => [])
+        const sentToOla = weightLossIntakeReachedOla(handoff.partnerStatus, handoff.partnerCaseId)
+        await sql(
+          `UPDATE weight_loss_intake
+           SET partner_name = $2, partner_status = $3, partner_case_id = $4, ola_patient_guid = COALESCE($5, ola_patient_guid),
+               ola_sent_at = CASE WHEN $6 THEN NOW() ELSE ola_sent_at END
+           WHERE id = $1`,
+          [submissionId, handoff.partnerName, handoff.partnerStatus, handoff.partnerCaseId, handoff.patientGuid, sentToOla]
+        )
+      } catch (persistError) {
+        console.error("Failed to store clinician network handoff result:", persistError)
+      }
     } catch (handoffError) {
       console.error("Weight loss clinician handoff failed:", handoffError)
       handoffDetail = "Clinician network handoff failed after the intake was saved."
+      handoffStatus = "clinician_network_error"
     }
 
+    const sentToOla = weightLossIntakeReachedOla(handoffStatus, handoffCaseId)
+    const patientName = `${data.patientInfo.firstName} ${data.patientInfo.lastName}`.trim()
     await notifyClinicianQueue({
       submissionId,
-      subject: `[WEIGHT_LOSS ${submissionId}] Ready for the clinician network — ${data.patientInfo.firstName} ${data.patientInfo.lastName}`,
+      subject: sentToOla
+        ? `[WEIGHT_LOSS ${submissionId}] Ready for the clinician network — ${patientName}`
+        : `[WEIGHT_LOSS ${submissionId}] NOT SENT to Ola — ${patientName}`,
       body: `${clinicalSummary}\nClinician network: ${handoffDetail}\n`,
     })
+    if (!sentToOla) {
+      await notifyWeightLossOlaNotSent({
+        submissionId,
+        firstName: data.patientInfo.firstName,
+        lastName: data.patientInfo.lastName,
+        paymentStatus: paymentReceived ? "authorized" : "awaiting_pharmacy",
+        partnerStatus: handoffStatus,
+        reason: handoffDetail,
+      }).catch((error) => {
+        console.error("Ola not-sent alert failed:", error)
+      })
+    }
 
     return NextResponse.json(
       {

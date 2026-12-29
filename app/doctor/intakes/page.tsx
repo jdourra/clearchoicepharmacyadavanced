@@ -12,6 +12,7 @@ import { formatPaymentStatus } from "@/lib/intake-payment-status"
 import { PRIMARY_PHYSICIAN } from "@/lib/clinical-provider"
 import { staffAuthFetch } from "@/lib/staff-session"
 import { formatPhoneDisplay } from "@/lib/phone"
+import { weightLossIntakeNeedsOlaSendAlert } from "@/lib/ola/handoff-status"
 
 type IntakeRow = {
   serviceType: string
@@ -27,6 +28,8 @@ type IntakeRow = {
   stripePaymentIntentId: string | null
   paymentStatus: string | null
   createdAt: string
+  partnerStatus?: string | null
+  partnerCaseId?: string | null
 }
 
 type StatusFilter = "pending" | "approved" | "all"
@@ -149,6 +152,10 @@ export default function DoctorIntakesPage() {
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
                   <Badge variant="outline">{formatPortalStatus(intake.status)}</Badge>
                   <Badge variant="secondary">{formatPaymentStatus(intake.paymentStatus)}</Badge>
+                  {intake.serviceType === "weight_loss" &&
+                  weightLossIntakeNeedsOlaSendAlert(intake.status, intake.partnerStatus, intake.partnerCaseId) ? (
+                    <Badge variant="destructive">Not sent to Ola</Badge>
+                  ) : null}
                   <Button asChild size="sm">
                     <Link href={`/doctor/intakes/${intake.serviceType}/${intake.id}`}>Review</Link>
                   </Button>

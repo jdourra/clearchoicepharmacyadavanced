@@ -34,6 +34,7 @@ import { formatWeightLossSupplyFromKitCount } from "@/lib/weight-loss-catalog"
 import { WeightLossChargeHighlight } from "@/components/weight-loss-charge-highlight"
 import { formatPaymentStatus } from "@/lib/intake-payment-status"
 import { olaDecisionNotice } from "@/lib/ola/webhook-decision"
+import { weightLossIntakeNeedsOlaSendAlert, weightLossIntakeReachedOla } from "@/lib/ola/handoff-status"
 import { staffAuthFetch } from "@/lib/staff-session"
 import {
   buildWeightLossApprovalNote,
@@ -302,7 +303,12 @@ export function AdminIntakeDetailView({
     transferService &&
     (!hasStripeHold || paymentStatus === "awaiting_pharmacy" || paymentStatus === "failed")
   const clinicianDecision = isWeightLoss ? olaDecisionNotice(String(detail.ola_decision ?? "")) : null
-  const alreadySentToClinician = isWeightLoss && Boolean(String(detail.partner_case_id ?? "").trim())
+  const alreadySentToClinician =
+    isWeightLoss &&
+    weightLossIntakeReachedOla(
+      detail.partner_status != null ? String(detail.partner_status) : null,
+      detail.partner_case_id != null ? String(detail.partner_case_id) : null
+    )
   const canConfirmZelle =
     transferService &&
     !hasStripeHold &&
@@ -821,6 +827,22 @@ export function AdminIntakeDetailView({
                         Send the intake only after that deposit arrives.
                       </p>
                     )}
+                    {isWeightLoss &&
+                    weightLossIntakeNeedsOlaSendAlert(
+                      String(detail.status ?? ""),
+                      detail.partner_status != null ? String(detail.partner_status) : null,
+                      detail.partner_case_id != null ? String(detail.partner_case_id) : null
+                    ) ? (
+                      <div className="mt-3 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm space-y-1">
+                        <p className="font-medium text-destructive">Not sent to Ola</p>
+                        <p>
+                          This intake is saved, but Ola has not received the consult.
+                          {detail.partner_status
+                            ? ` Status: ${String(detail.partner_status)}.`
+                            : ""}
+                        </p>
+                      </div>
+                    ) : null}
                     {clinicianDecision ? (
                       <div className="mt-3 rounded-md border border-primary/30 bg-primary/5 p-3 text-sm space-y-1">
                         <p className="font-medium">{clinicianDecision.title}</p>

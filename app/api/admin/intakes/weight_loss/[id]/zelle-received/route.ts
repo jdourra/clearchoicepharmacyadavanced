@@ -2,7 +2,9 @@ import { NextResponse } from "next/server"
 import { staffAuth } from "@/lib/auth"
 import { sql } from "@/lib/db"
 import { parseGlp1Protocol, protocolQuestionPairs } from "@/lib/glp1-intake-protocol"
+import { weightLossIntakeReachedOla } from "@/lib/ola/handoff-status"
 import { handoffWeightLossToOla } from "@/lib/ola/weight-loss-handoff"
+import { notifyWeightLossOlaNotSent } from "@/lib/ola/notify-not-sent"
 import { emailPaymentReceipt } from "@/lib/payment-receipt"
 import { isAdminRole, isClinicianRole } from "@/lib/staff-roles"
 import { STANDARD_INTAKE_STATUS } from "@/lib/telehealth/intake-status"
@@ -24,13 +26,13 @@ function asRecord(value: unknown): Record<string, unknown> | null {
 }
 
 export async function POST(request: Request, { params }: RouteParams) {
+  const { id } = await params
   try {
     const staff = await staffAuth.getCurrentStaff(request)
     if (!staff || (!isAdminRole(staff.role) && !isClinicianRole(staff.role))) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
-    const { id } = await params
     await sql(`ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS protocol_answers JSONB`, []).catch(() => [])
     await sql(`ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS gender TEXT`, []).catch(() => [])
     await sql(`ALTER TABLE weight_loss_intake ADD COLUMN IF NOT EXISTS visit_schedule JSONB`, []).catch(() => [])
@@ -62,6 +64,16 @@ export async function POST(request: Request, { params }: RouteParams) {
 
     const gender = intake.gender
     if (gender !== "male" && gender !== "female" && gender !== "other") {
+      await notifyWeightLossOlaNotSent({
+        submissionId: id,
+        firstName: String(intake.first_name || ""),
+        lastName: String(intake.last_name || ""),
+        paymentStatus: String(intake.payment_status || ""),
+        partnerStatus: String(intake.partner_status || ""),
+        reason: "Sex assigned at birth was not saved on this intake, so it cannot be sent.",
+      }).catch((error) => {
+        console.error("Ola not-sent alert failed:", error)
+      })
       return NextResponse.json(
         { error: "Sex assigned at birth was not saved on this intake, so it cannot be sent." },
         { status: 400 }
@@ -134,6 +146,16 @@ export async function POST(request: Request, { params }: RouteParams) {
           [id, handoff.patientGuid, handoff.partnerStatus]
         ).catch(() => [])
       }
+      await notifyWeightLossOlaNotSent({
+        submissionId: id,
+        firstName: String(intake.first_name || ""),
+        lastName: String(intake.last_name || ""),
+        paymentStatus: String(intake.payment_status || ""),
+        partnerStatus: handoff.partnerStatus,
+        reason: handoff.detail,
+      }).catch((error) => {
+        console.error("Ola not-sent alert failed:", error)
+      })
       return NextResponse.json({ error: handoff.detail }, { status: 502 })
     }
 
@@ -168,6 +190,30 @@ export async function POST(request: Request, { params }: RouteParams) {
     })
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Could not send this intake"
+    const rows = await sql(
+      `SELECT first_name, last_name, payment_status, partner_status, partner_case_id
+       FROM weight_loss_intake WHERE id = $1 LIMIT 1`,
+      [id]
+    ).catch(() => [])
+    const intake = rows[0] as Record<string, unknown> | undefined
+    if (
+      intake &&
+      !weightLossIntakeReachedOla(
+        intake.partner_status != null ? String(intake.partner_status) : null,
+        intake.partner_case_id != null ? String(intake.partner_case_id) : null
+      )
+    ) {
+      await notifyWeightLossOlaNotSent({
+        submissionId: id,
+        firstName: String(intake.first_name || ""),
+        lastName: String(intake.last_name || ""),
+        paymentStatus: intake.payment_status != null ? String(intake.payment_status) : null,
+        partnerStatus: intake.partner_status != null ? String(intake.partner_status) : null,
+        reason: message,
+      }).catch((alertError) => {
+        console.error("Ola not-sent alert failed:", alertError)
+      })
+    }
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }

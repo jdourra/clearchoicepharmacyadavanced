@@ -21,6 +21,8 @@ export type IntakeListItem = {
   patientId: string | null
   createdAt: string
   delayCourtesyPercent: 5 | 10 | null
+  partnerStatus: string | null
+  partnerCaseId: string | null
 }
 
 export const PENDING_INTAKE_STATUSES = [
@@ -95,6 +97,8 @@ function rowToItem(
         : Number(row.delay_courtesy_percent) === 10
           ? 10
           : null,
+    partnerStatus: row.partner_status != null ? String(row.partner_status) : null,
+    partnerCaseId: row.partner_case_id != null ? String(row.partner_case_id) : null,
   }
 }
 
@@ -162,6 +166,7 @@ export async function listClinicalIntakes(options?: {
     ).catch(() => []),
     sql(
       `SELECT id, first_name, last_name, email, phone, state, status, selected_program, stripe_payment_intent_id, payment_status, patient_id, created_at,
+              partner_status, partner_case_id,
               CASE
                 WHEN COALESCE(additional_concerns, '') LIKE '%courtesy_5pct_delay_if_approved%' THEN 5
                 WHEN COALESCE(additional_concerns, '') LIKE '%courtesy_10pct_if_approved%' THEN 10
@@ -169,7 +174,18 @@ export async function listClinicalIntakes(options?: {
               END AS delay_courtesy_percent
        FROM weight_loss_intake ${statusSql} ORDER BY created_at DESC LIMIT ${limit}`,
       statusParams
-    ).catch(() => []),
+    ).catch(() =>
+      sql(
+        `SELECT id, first_name, last_name, email, phone, state, status, selected_program, stripe_payment_intent_id, payment_status, patient_id, created_at,
+                CASE
+                  WHEN COALESCE(additional_concerns, '') LIKE '%courtesy_5pct_delay_if_approved%' THEN 5
+                  WHEN COALESCE(additional_concerns, '') LIKE '%courtesy_10pct_if_approved%' THEN 10
+                  ELSE NULL
+                END AS delay_courtesy_percent
+         FROM weight_loss_intake ${statusSql} ORDER BY created_at DESC LIMIT ${limit}`,
+        statusParams
+      ).catch(() => [])
+    ),
     sql(
       `SELECT id, first_name, last_name, email, phone, shipping_state AS state, status, selected_vial_title, stripe_payment_intent_id, payment_status, patient_id, created_at,
               CASE
