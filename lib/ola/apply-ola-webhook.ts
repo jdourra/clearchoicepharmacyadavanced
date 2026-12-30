@@ -114,5 +114,27 @@ export async function applyOlaWebhook(event: OlaWebhookBody): Promise<boolean> {
     if (!intakeId || !stripeId) continue
     await settleCardForClinicianDecision(mapped.decision, intakeId, stripeId, paymentStatus)
   }
-  return rows.length > 0
+  if (rows.length > 0) return true
+
+  await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ola_decision TEXT`, []).catch(() => [])
+  await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ola_decision_detail TEXT`, []).catch(() => [])
+  await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ola_decision_at TIMESTAMPTZ`, []).catch(() => [])
+
+  const edRows = await sql(
+    `UPDATE patient_intake
+     SET partner_status = $2,
+         ola_decision = $3,
+         ola_decision_detail = COALESCE($4, ola_decision_detail),
+         ola_decision_at = NOW(),
+         status = CASE
+           WHEN $5::text IS NULL THEN status
+           WHEN $5 = 'provider_denied' THEN $5
+           WHEN status IN ('shipped', 'preparing', 'completed') THEN status
+           ELSE $5
+         END
+     WHERE partner_case_id = $1
+     RETURNING id`,
+    [event.caseId, event.eventType, mapped.decision, event.detail, mapped.status]
+  ).catch(() => [])
+  return edRows.length > 0
 }

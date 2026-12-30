@@ -80,3 +80,43 @@ export function weightLossOlaService(
 
   return null
 }
+
+/** Sildenafil stays queued until Ola sends its own service key. */
+export function edIntakeUsesOla(product: string): boolean {
+  return product === "tadalafil-daily" || product === "combination-troche"
+}
+
+export function edOlaService(
+  product: string,
+  billingPlan: string,
+  comboStrength?: string | null
+): OlaServiceSelection | null {
+  if (product === "tadalafil-daily") {
+    if (billingPlan === "monthly") {
+      const serviceKey =
+        trimmed("OLA_SERVICE_KEY_TADALAFIL_30") || "truecare-tadalafil-troche-20-mg-30-count"
+      return { serviceKey, scheduleType: "subscription" }
+    }
+    if (billingPlan === "quarterly") {
+      const serviceKey =
+        trimmed("OLA_SERVICE_KEY_TADALAFIL_90") || "truecare-tadalafil-troche-20-mg-90-count"
+      return { serviceKey, scheduleType: "one-time" }
+    }
+    return null
+  }
+
+  if (product === "combination-troche") {
+    if (comboStrength === "60mg12mg") {
+      const serviceKey =
+        trimmed("OLA_SERVICE_KEY_COMBO_60_12") || "truecare-sildenafiltadalafil-troche-60mg12mg"
+      return { serviceKey, scheduleType: "subscription" }
+    }
+    if (comboStrength === "110mg22mg") {
+      const serviceKey =
+        trimmed("OLA_SERVICE_KEY_COMBO_110_22") || "truecare-sildenafiltadalafil-troche-110mg22mg"
+      return { serviceKey, scheduleType: "subscription" }
+    }
+  }
+
+  return null
+}

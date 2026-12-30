@@ -48,6 +48,7 @@ const ADMIN_KEYS = new Set([
   "selected_program",
   "selected_product",
   "selected_billing_plan",
+  "selected_strength",
   "billing_kit_count",
   "billing_supply_label",
 ])
@@ -96,6 +97,7 @@ const FIELD_LABELS: Record<string, string> = {
   ed_severity: "ED severity",
   previous_treatments: "Previous treatments",
   ed_questionnaire_summary: "ED questionnaire",
+  selected_strength: "Selected strength",
   treatment_goals: "Treatment goals",
   symptoms: "Symptoms",
   prior_trt_experience: "Prior TRT experience",

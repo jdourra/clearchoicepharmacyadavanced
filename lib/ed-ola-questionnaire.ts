@@ -322,3 +322,13 @@ export function formatEdOlaSummary(answers: EdOlaAnswers): string {
     `Additional information: ${answers.additionalInfo || "None"}`,
   ].join("\n")
 }
+
+export function edOlaQuestionPairs(answers: EdOlaAnswers): { question: string; answer: string }[] {
+  return formatEdOlaSummary(answers)
+    .split("\n")
+    .map((line) => {
+      const splitAt = line.indexOf(": ")
+      if (splitAt < 0) return { question: line, answer: "Not answered" }
+      return { question: line.slice(0, splitAt), answer: line.slice(splitAt + 2) }
+    })
+}

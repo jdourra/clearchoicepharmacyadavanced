@@ -14,7 +14,7 @@ import { staffAuthFetch } from "@/lib/staff-session"
 import { formatPhoneDisplay } from "@/lib/phone"
 import { canAdminCancelIntake } from "@/lib/admin-cancel-eligibility"
 import { AdminCancelIntakeButton } from "@/components/admin-cancel-actions"
-import { weightLossIntakeNeedsOlaSendAlert } from "@/lib/ola/handoff-status"
+import { edIntakeNeedsOlaSendAlert, weightLossIntakeNeedsOlaSendAlert } from "@/lib/ola/handoff-status"
 
 type IntakeRow = {
   serviceType: string
@@ -223,6 +223,15 @@ export default function AdminIntakesPage() {
                   </Badge>
                   {intake.serviceType === "weight_loss" &&
                   weightLossIntakeNeedsOlaSendAlert(intake.status, intake.partnerStatus, intake.partnerCaseId) ? (
+                    <Badge variant="destructive">Not sent to Ola</Badge>
+                  ) : null}
+                  {intake.serviceType === "mens_health" &&
+                  edIntakeNeedsOlaSendAlert(
+                    intake.status,
+                    intake.partnerStatus,
+                    intake.partnerCaseId,
+                    intake.treatmentLabel
+                  ) ? (
                     <Badge variant="destructive">Not sent to Ola</Badge>
                   ) : null}
                   {intake.patientId ? (

@@ -36,6 +36,7 @@ import {
   calculateEdOrderPricing,
   edLiveVisitAddon,
   getEdTrocheProduct,
+  ED_COMBO_STRENGTHS,
   resolveEdBillingPlan,
   type EdBillingPlan,
 } from "@/lib/ed-troche-catalog"
@@ -68,6 +69,7 @@ type FormData = {
   // Step 1: Product Selection
   selectedProduct: string
   selectedBillingPlan: BillingPlan
+  selectedStrength: string
   selectedAddOns: EdFormulationAddOn[]
   
   // Step 2: Demographics Module
@@ -140,6 +142,7 @@ type FormData = {
 const initialFormData: FormData = {
   selectedProduct: "",
   selectedBillingPlan: "quarterly",
+  selectedStrength: "",
   selectedAddOns: [],
   firstName: "",
   lastName: "",
@@ -220,6 +223,10 @@ function getEdStepValidation(formData: FormData, currentStep: number, questionna
         add("selectedProduct")
         return { valid: false, message: "Please select a treatment option to continue.", fields }
       }
+      if (formData.selectedProduct === "combination-troche" && !formData.selectedStrength) {
+        add("selectedStrength")
+        return { valid: false, message: "Please choose the combination strength.", fields }
+      }
       return { valid: true, message: "", fields: [] }
 
     case 2: {
@@ -292,9 +299,10 @@ export function ClinicalIntakeForm({
   initialBillingPlan = "quarterly",
 }: ClinicalIntakeFormProps = {}) {
   const productPrefilled = Boolean(initialProduct && getEdTrocheProduct(initialProduct))
-  const minStep = productPrefilled ? 2 : 1
+  const comboNeedsStrength = initialProduct === "combination-troche"
+  const minStep = productPrefilled && !comboNeedsStrength ? 2 : 1
 
-  const [step, setStep] = useState(productPrefilled ? 2 : 1)
+  const [step, setStep] = useState(productPrefilled && !comboNeedsStrength ? 2 : 1)
   const [formData, setFormData] = useState<FormData>({
     ...initialFormData,
     selectedProduct: initialProduct || "",
@@ -408,6 +416,13 @@ export function ClinicalIntakeForm({
   }
   
   const handleSubmit = async () => {
+    if (formData.selectedProduct === "combination-troche" && !formData.selectedStrength) {
+      setError("Please choose the combination strength.")
+      setValidationFields(["selectedStrength"])
+      setFieldErrors(new Set(["selectedStrength"]))
+      setStep(1)
+      return
+    }
     if (!validateStep(step)) return
     
     setIsSubmitting(true)
@@ -462,6 +477,7 @@ export function ClinicalIntakeForm({
         treatment: {
           selectedProduct: formData.selectedProduct,
           selectedBillingPlan: formData.selectedBillingPlan,
+          selectedStrength: formData.selectedStrength,
           selectedAddOns: formData.selectedAddOns,
           edDuration: "",
           edSeverity: questionnaire.erectionDifficulty,
@@ -776,7 +792,10 @@ export function ClinicalIntakeForm({
               <button
                 key={formulation.id}
                 type="button"
-                onClick={() => updateFormData("selectedProduct", formulation.id)}
+                onClick={() => {
+                  updateFormData("selectedProduct", formulation.id)
+                  if (formulation.id !== "combination-troche") updateFormData("selectedStrength", "")
+                }}
                 className={cn(
                   "w-full text-left rounded-xl border p-5 transition-all",
                   selected ? "border-primary ring-2 ring-primary/20 bg-primary/5" : "hover:border-primary/50"
@@ -815,6 +834,32 @@ export function ClinicalIntakeForm({
             )
           })}
         </div>
+
+        {formData.selectedProduct === "combination-troche" ? (
+          <div className="space-y-3" data-field="selectedStrength">
+            <p className="text-sm font-medium">Combination strength *</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {ED_COMBO_STRENGTHS.map((strength) => {
+                const selected = formData.selectedStrength === strength.id
+                return (
+                  <button
+                    key={strength.id}
+                    type="button"
+                    onClick={() => updateFormData("selectedStrength", strength.id)}
+                    className={cn(
+                      "rounded-xl border p-4 text-left",
+                      selected ? "border-primary ring-2 ring-primary/20 bg-primary/5" : "hover:border-primary/50",
+                      isInvalid("selectedStrength") && !selected ? "border-destructive" : ""
+                    )}
+                  >
+                    <p className="font-medium">{strength.label}</p>
+                    <p className="text-xs text-muted-foreground mt-1">8 sublingual troches</p>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ) : null}
 
         <Alert>
           <Shield className="h-4 w-4" />

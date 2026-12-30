@@ -150,10 +150,17 @@ export async function listClinicalIntakes(options?: {
 
   const queries = await Promise.all([
     sql(
-      `SELECT id, first_name, last_name, email, phone, state, status, selected_product, stripe_payment_intent_id, payment_status, patient_id, created_at
+      `SELECT id, first_name, last_name, email, phone, state, status, selected_product, stripe_payment_intent_id, payment_status, patient_id, created_at,
+              partner_status, partner_case_id
        FROM patient_intake ${statusSql} ORDER BY created_at DESC LIMIT ${limit}`,
       statusParams
-    ).catch(() => []),
+    ).catch(() =>
+      sql(
+        `SELECT id, first_name, last_name, email, phone, state, status, selected_product, stripe_payment_intent_id, payment_status, patient_id, created_at
+         FROM patient_intake ${statusSql} ORDER BY created_at DESC LIMIT ${limit}`,
+        statusParams
+      ).catch(() => [])
+    ),
     sql(
       `SELECT id, first_name, last_name, email, phone, state, status, selected_program, stripe_payment_intent_id, payment_status, patient_id, created_at,
               CASE

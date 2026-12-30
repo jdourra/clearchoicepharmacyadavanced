@@ -85,10 +85,10 @@ export const ED_FORMULATIONS: EdTrocheProduct[] = [
     subtitle: "Dual-Action Combination",
     description:
       "Dual-action troche combining fast Sildenafil onset with extended Tadalafil duration in one compounded lozenge.",
-    dosage: "Custom compounded strengths",
+    dosage: "60 mg / 12 mg or 110 mg / 22 mg",
     frequency: "As directed by physician",
     supplyLabel: "8 sublingual troches",
-    features: ["Fast onset + long duration", "Dual PDE5 action", "Physician-customized", "Pharmacy compounded"],
+    features: ["Fast onset + long duration", "Dual PDE5 action", "Two listed strengths", "Pharmacy compounded"],
     image: {
       src: "/images/combination-troches.png",
       alt: "Sildenafil and Tadalafil combination troches blister pack dispensed by a partner pharmacy",
@@ -102,6 +102,21 @@ export const ALL_ED_TROCHES = ED_FORMULATIONS
 
 export function getEdTrocheProduct(id: string): EdTrocheProduct | undefined {
   return ED_FORMULATIONS.find((p) => p.id === id)
+}
+
+export const ED_COMBO_STRENGTHS = [
+  { id: "60mg12mg", label: "Sildenafil 60 mg + tadalafil 12 mg" },
+  { id: "110mg22mg", label: "Sildenafil 110 mg + tadalafil 22 mg" },
+] as const
+
+export type EdComboStrength = (typeof ED_COMBO_STRENGTHS)[number]["id"]
+
+export function isEdComboStrength(value: string): value is EdComboStrength {
+  return ED_COMBO_STRENGTHS.some((item) => item.id === value)
+}
+
+export function edComboStrengthLabel(value: string | null | undefined): string {
+  return ED_COMBO_STRENGTHS.find((item) => item.id === value)?.label || ""
 }
 
 export const ED_PRODUCT_IDS = ED_FORMULATIONS.map((p) => p.id)

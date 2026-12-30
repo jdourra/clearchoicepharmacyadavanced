@@ -36,3 +36,23 @@ export function weightLossIntakeNeedsOlaSendAlert(
   if (!PENDING_REVIEW_STATUSES.has(String(status || "").trim())) return false
   return !weightLossIntakeReachedOla(partnerStatus, partnerCaseId)
 }
+
+export function edIntakeReachedOla(
+  partnerStatus: string | null | undefined,
+  partnerCaseId?: string | null
+): boolean {
+  return weightLossIntakeReachedOla(partnerStatus, partnerCaseId)
+}
+
+/** Pending tadalafil or combination intakes that still need a send to Ola. Sildenafil is excluded. */
+export function edIntakeNeedsOlaSendAlert(
+  status: string | null | undefined,
+  partnerStatus: string | null | undefined,
+  partnerCaseId: string | null | undefined,
+  product: string | null | undefined
+): boolean {
+  const productId = String(product || "").trim()
+  if (productId !== "tadalafil-daily" && productId !== "combination-troche") return false
+  if (!PENDING_REVIEW_STATUSES.has(String(status || "").trim())) return false
+  return !edIntakeReachedOla(partnerStatus, partnerCaseId)
+}

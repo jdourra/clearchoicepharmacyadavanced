@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
 import { sql } from "@/lib/db"
-import { ED_PRODUCT_LABELS, calculateEdOrderPricing, edLiveVisitAddon, type EdBillingPlan } from "@/lib/ed-troche-catalog"
+import {
+  ED_PRODUCT_LABELS,
+  calculateEdOrderPricing,
+  edComboStrengthLabel,
+  edLiveVisitAddon,
+  isEdComboStrength,
+  type EdBillingPlan,
+} from "@/lib/ed-troche-catalog"
 import { formatEdAddOnsWithPricing, parseEdAddOns, type EdFormulationAddOn } from "@/lib/ed-add-ons"
 import { requireIntakePaymentSubmission, type IntakePaymentMetadata } from "@/lib/intake-payment"
 import { paymentStatusFromHold } from "@/lib/intake-payment-status"
@@ -12,10 +19,16 @@ import { confirmSyncVisit, parseSyncVisit } from "@/lib/sync-visit"
 import { linkIntakePatientAndPayment } from "@/lib/ensure-patient-from-intake"
 import {
   edOlaHardStop,
+  edOlaQuestionPairs,
   formatEdOlaSummary,
   missingEdOlaFields,
   type EdOlaAnswers,
 } from "@/lib/ed-ola-questionnaire"
+import { notifyClinicianQueue } from "@/lib/telehealth/manual-queue"
+import { edIntakeReachedOla } from "@/lib/ola/handoff-status"
+import { handoffEdToOla } from "@/lib/ola/ed-handoff"
+import { edIntakeUsesOla } from "@/lib/ola/config"
+import { notifyEdOlaNotSent } from "@/lib/ola/notify-not-sent"
 
 /**
  * Patient Intake API Route
@@ -63,6 +76,7 @@ type ClinicalIntakePayload = {
   treatmentInfo: {
     selectedProduct: string
     selectedBillingPlan: EdBillingPlan
+    selectedStrength: string
     selectedAddOns?: EdFormulationAddOn[]
     edDuration: string
     edSeverity: string
@@ -249,6 +263,7 @@ export async function POST(request: NextRequest) {
       treatmentInfo: {
         selectedProduct: rawData.treatment?.selectedProduct || "",
         selectedBillingPlan: (rawData.treatment?.selectedBillingPlan || "quarterly") as EdBillingPlan,
+        selectedStrength: typeof rawData.treatment?.selectedStrength === "string" ? rawData.treatment.selectedStrength : "",
         selectedAddOns: parseEdAddOns(
           Array.isArray(rawData.treatment?.selectedAddOns)
             ? (rawData.treatment.selectedAddOns as string[]).join(",")
@@ -325,6 +340,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: questionnaireStop.reason, hardStop: true }, { status: 422 })
     }
     const questionnaireSummary = formatEdOlaSummary(questionnaire)
+    if (data.treatmentInfo.selectedProduct === "combination-troche" && !isEdComboStrength(data.treatmentInfo.selectedStrength)) {
+      return NextResponse.json(
+        { error: "Please choose the combination strength: 60 mg / 12 mg or 110 mg / 22 mg." },
+        { status: 400 }
+      )
+    }
 
     const hasHardStop =
       data.contraindications.takesNitrates ||
@@ -425,9 +446,15 @@ export async function POST(request: NextRequest) {
       )
       await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ed_questionnaire JSONB`, [])
       await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ed_questionnaire_summary TEXT`, [])
+      await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS selected_strength TEXT`, [])
       await sql(
-        `UPDATE patient_intake SET ed_questionnaire = $2::jsonb, ed_questionnaire_summary = $3 WHERE id = $1`,
-        [submissionId, JSON.stringify(questionnaire), questionnaireSummary]
+        `UPDATE patient_intake SET ed_questionnaire = $2::jsonb, ed_questionnaire_summary = $3, selected_strength = $4 WHERE id = $1`,
+        [
+          submissionId,
+          JSON.stringify(questionnaire),
+          questionnaireSummary,
+          data.treatmentInfo.selectedProduct === "combination-troche" ? data.treatmentInfo.selectedStrength : null,
+        ]
       )
       if (visit) {
         await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS visit_schedule JSONB`, [])
@@ -461,6 +488,108 @@ export async function POST(request: NextRequest) {
       stripePaymentIntentId: data.identity.stripePaymentIntentId,
       paymentStatus: paymentStatusFromHold(data.identity.stripePaymentIntentId),
     })
+
+    const paymentOnFile = Boolean(data.identity.stripePaymentIntentId)
+    const gender = questionnaire.sexAtBirth === "female" ? "female" : "male"
+    const productLabel = ED_PRODUCT_LABELS[data.treatmentInfo.selectedProduct] || data.treatmentInfo.selectedProduct
+    const strengthLabel = edComboStrengthLabel(data.treatmentInfo.selectedStrength)
+    let handoffDetail = "Saved for staff review."
+    let handoffStatus = "waiting_for_payment"
+    let handoffCaseId: string | null = null
+
+    if (edIntakeUsesOla(data.treatmentInfo.selectedProduct)) {
+      try {
+        const handoff = await handoffEdToOla({
+          submissionId,
+          firstName: data.patientInfo.firstName,
+          lastName: data.patientInfo.lastName,
+          email: data.patientInfo.email,
+          phone: data.patientInfo.phone,
+          dateOfBirth: data.patientInfo.dateOfBirth,
+          gender,
+          address: data.patientInfo.address,
+          city: data.patientInfo.city,
+          state: data.patientInfo.state,
+          zipCode: data.patientInfo.zipCode,
+          product: data.treatmentInfo.selectedProduct,
+          billingPlan: data.treatmentInfo.selectedBillingPlan,
+          comboStrength: data.treatmentInfo.selectedStrength || null,
+          allergies: questionnaire.otherAllergies,
+          paymentOnFile,
+          questions: [
+            { question: "Product", answer: productLabel },
+            { question: "Billing plan", answer: data.treatmentInfo.selectedBillingPlan },
+            {
+              question: "Supply",
+              answer:
+                data.treatmentInfo.selectedProduct === "tadalafil-daily"
+                  ? data.treatmentInfo.selectedBillingPlan === "quarterly"
+                    ? "90 tadalafil troches"
+                    : "30 tadalafil troches"
+                  : "8 combination troches",
+            },
+            {
+              question: "Requested strength",
+              answer:
+                data.treatmentInfo.selectedProduct === "tadalafil-daily"
+                  ? "Tadalafil 20 mg or 40 mg, clinician selects"
+                  : strengthLabel || "Not selected",
+            },
+            ...edOlaQuestionPairs(questionnaire),
+          ],
+          schedule: visit ?? null,
+          idFrontKey: data.identity.idFrontKey || null,
+          idBackKey: data.identity.idBackKey || null,
+        })
+        handoffDetail = handoff.detail
+        handoffStatus = handoff.partnerStatus
+        handoffCaseId = handoff.partnerCaseId
+        try {
+          await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS partner_case_id TEXT`, []).catch(() => [])
+          await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ola_patient_guid TEXT`, []).catch(() => [])
+          await sql(`ALTER TABLE patient_intake ADD COLUMN IF NOT EXISTS ola_sent_at TIMESTAMPTZ`, []).catch(() => [])
+          const sentToOla = edIntakeReachedOla(handoff.partnerStatus, handoff.partnerCaseId)
+          await sql(
+            `UPDATE patient_intake
+             SET partner_name = $2, partner_status = $3, partner_case_id = $4,
+                 ola_patient_guid = COALESCE($5, ola_patient_guid),
+                 ola_sent_at = CASE WHEN $6 THEN NOW() ELSE ola_sent_at END
+             WHERE id = $1`,
+            [submissionId, handoff.partnerName, handoff.partnerStatus, handoff.partnerCaseId, handoff.patientGuid, sentToOla]
+          )
+        } catch (persistError) {
+          console.error("Failed to store ED clinician network handoff result:", persistError)
+        }
+      } catch (handoffError) {
+        console.error("ED clinician handoff failed:", handoffError)
+        handoffDetail = "Clinician network handoff failed after the intake was saved."
+        handoffStatus = "clinician_network_error"
+      }
+    }
+
+    const sentToOla = edIntakeReachedOla(handoffStatus, handoffCaseId)
+    const patientName = `${data.patientInfo.firstName} ${data.patientInfo.lastName}`.trim()
+    if (edIntakeUsesOla(data.treatmentInfo.selectedProduct)) {
+      await notifyClinicianQueue({
+        submissionId,
+        subject: sentToOla
+          ? `[MENS_HEALTH ${submissionId}] Ready for the clinician network — ${patientName}`
+          : `[MENS_HEALTH ${submissionId}] NOT SENT to Ola — ${patientName}`,
+        body: `${formatClinicalSummary(data, questionnaireSummary)}\nClinician network: ${handoffDetail}\n`,
+      })
+      if (!sentToOla) {
+        await notifyEdOlaNotSent({
+          submissionId,
+          firstName: data.patientInfo.firstName,
+          lastName: data.patientInfo.lastName,
+          paymentStatus: paymentOnFile ? "authorized" : "awaiting_pharmacy",
+          partnerStatus: handoffStatus,
+          reason: handoffDetail,
+        }).catch((error) => {
+          console.error("ED Ola not-sent alert failed:", error)
+        })
+      }
+    }
 
     return NextResponse.json(
       {

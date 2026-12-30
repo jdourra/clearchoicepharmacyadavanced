@@ -34,7 +34,12 @@ import { formatWeightLossSupplyFromKitCount } from "@/lib/weight-loss-catalog"
 import { WeightLossChargeHighlight } from "@/components/weight-loss-charge-highlight"
 import { formatPaymentStatus } from "@/lib/intake-payment-status"
 import { olaDecisionNotice } from "@/lib/ola/webhook-decision"
-import { weightLossIntakeNeedsOlaSendAlert, weightLossIntakeReachedOla } from "@/lib/ola/handoff-status"
+import {
+  edIntakeNeedsOlaSendAlert,
+  edIntakeReachedOla,
+  weightLossIntakeNeedsOlaSendAlert,
+  weightLossIntakeReachedOla,
+} from "@/lib/ola/handoff-status"
 import { staffAuthFetch } from "@/lib/staff-session"
 import {
   buildWeightLossApprovalNote,
@@ -211,6 +216,7 @@ export function AdminIntakeDetailView({
   const [liveVisitRequired, setLiveVisitRequired] = useState(false)
   const [markingPaid, setMarkingPaid] = useState<string | null>(null)
   const [confirmingZelle, setConfirmingZelle] = useState(false)
+  const [sendingOla, setSendingOla] = useState(false)
   const [sendingReceipt, setSendingReceipt] = useState(false)
   const [receiptSentAt, setReceiptSentAt] = useState<string | null>(
     detail.receipt_sent_at ? String(detail.receipt_sent_at) : null
@@ -235,6 +241,8 @@ export function AdminIntakeDetailView({
   const [messageStatus, setMessageStatus] = useState("")
 
   const isWeightLoss = serviceType === "weight_loss"
+  const isMensHealth = serviceType === "mens_health"
+  const edProductId = String(detail.selected_product ?? "")
   const weightLossProgramId = String(detail.selected_program ?? "")
   const patientRequestedDose = isWeightLoss
     ? getPatientRequestedWeightLossDose(detail)
@@ -302,13 +310,28 @@ export function AdminIntakeDetailView({
   const payAtPharmacy =
     transferService &&
     (!hasStripeHold || paymentStatus === "awaiting_pharmacy" || paymentStatus === "failed")
-  const clinicianDecision = isWeightLoss ? olaDecisionNotice(String(detail.ola_decision ?? "")) : null
+  const clinicianDecision =
+    isWeightLoss || isMensHealth ? olaDecisionNotice(String(detail.ola_decision ?? "")) : null
   const alreadySentToClinician =
-    isWeightLoss &&
-    weightLossIntakeReachedOla(
+    (isWeightLoss &&
+      weightLossIntakeReachedOla(
+        detail.partner_status != null ? String(detail.partner_status) : null,
+        detail.partner_case_id != null ? String(detail.partner_case_id) : null
+      )) ||
+    (isMensHealth &&
+      edIntakeReachedOla(
+        detail.partner_status != null ? String(detail.partner_status) : null,
+        detail.partner_case_id != null ? String(detail.partner_case_id) : null
+      ))
+  const canSendEdToOla =
+    isMensHealth &&
+    edIntakeNeedsOlaSendAlert(
+      String(detail.status ?? ""),
       detail.partner_status != null ? String(detail.partner_status) : null,
-      detail.partner_case_id != null ? String(detail.partner_case_id) : null
-    )
+      detail.partner_case_id != null ? String(detail.partner_case_id) : null,
+      edProductId
+    ) &&
+    ["authorized", "captured", "paid", "paid_in_person", "paid_zelle"].includes(paymentStatus)
   const canConfirmZelle =
     transferService &&
     !hasStripeHold &&
@@ -363,6 +386,36 @@ export function AdminIntakeDetailView({
       setError(err instanceof Error ? err.message : "Could not send this intake")
     } finally {
       setConfirmingZelle(false)
+    }
+  }
+
+  const sendEdToOla = async () => {
+    setSendingOla(true)
+    setError("")
+    setReviewMessage("")
+    try {
+      const res = await staffAuthFetch(`/api/admin/intakes/mens_health/${id}/send-ola`, {
+        method: "POST",
+      })
+      const result = await res.json()
+      if (!res.ok) {
+        throw new Error(result.error || "Could not send this intake")
+      }
+      setZelleReceipt({
+        transactionId: String(result.transactionId || id),
+        orderId: String(result.orderId || ""),
+        sentAt: typeof result.sentAt === "string" ? result.sentAt : null,
+      })
+      setReviewMessage(
+        result.alreadySent
+          ? "This intake was already sent."
+          : String(result.detail || "The intake was sent for clinician review.")
+      )
+      router.refresh()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send this intake")
+    } finally {
+      setSendingOla(false)
     }
   }
 
@@ -827,12 +880,19 @@ export function AdminIntakeDetailView({
                         Send the intake only after that deposit arrives.
                       </p>
                     )}
-                    {isWeightLoss &&
-                    weightLossIntakeNeedsOlaSendAlert(
-                      String(detail.status ?? ""),
-                      detail.partner_status != null ? String(detail.partner_status) : null,
-                      detail.partner_case_id != null ? String(detail.partner_case_id) : null
-                    ) ? (
+                    {(isWeightLoss &&
+                      weightLossIntakeNeedsOlaSendAlert(
+                        String(detail.status ?? ""),
+                        detail.partner_status != null ? String(detail.partner_status) : null,
+                        detail.partner_case_id != null ? String(detail.partner_case_id) : null
+                      )) ||
+                    (isMensHealth &&
+                      edIntakeNeedsOlaSendAlert(
+                        String(detail.status ?? ""),
+                        detail.partner_status != null ? String(detail.partner_status) : null,
+                        detail.partner_case_id != null ? String(detail.partner_case_id) : null,
+                        edProductId
+                      )) ? (
                       <div className="mt-3 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm space-y-1">
                         <p className="font-medium text-destructive">Not sent to Ola</p>
                         <p>
@@ -855,7 +915,7 @@ export function AdminIntakeDetailView({
                         ) : null}
                       </div>
                     ) : null}
-                    {isWeightLoss && (alreadySentToClinician || zelleReceipt) ? (
+                    {(isWeightLoss || isMensHealth) && (alreadySentToClinician || zelleReceipt) ? (
                       <div className="mt-3 rounded-md border bg-muted/40 p-3 text-sm space-y-1">
                         <p className="font-medium">Sent for clinician review</p>
                         <p>Transaction id: {zelleReceipt?.transactionId || id}</p>
@@ -866,6 +926,17 @@ export function AdminIntakeDetailView({
                           Sent at:{" "}
                           {zelleReceipt?.sentAt ||
                             (detail.ola_sent_at ? new Date(String(detail.ola_sent_at)).toISOString() : "recorded")}
+                        </p>
+                      </div>
+                    ) : null}
+                    {canSendEdToOla ? (
+                      <div className="mt-3 space-y-2">
+                        <Button type="button" disabled={sendingOla} onClick={sendEdToOla}>
+                          {sendingOla ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                          Send to Ola
+                        </Button>
+                        <p className="text-xs text-muted-foreground">
+                          Sends this paid tadalafil or combination intake to the clinician network.
                         </p>
                       </div>
                     ) : null}

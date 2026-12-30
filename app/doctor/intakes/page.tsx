@@ -12,7 +12,7 @@ import { formatPaymentStatus } from "@/lib/intake-payment-status"
 import { PRIMARY_PHYSICIAN } from "@/lib/clinical-provider"
 import { staffAuthFetch } from "@/lib/staff-session"
 import { formatPhoneDisplay } from "@/lib/phone"
-import { weightLossIntakeNeedsOlaSendAlert } from "@/lib/ola/handoff-status"
+import { edIntakeNeedsOlaSendAlert, weightLossIntakeNeedsOlaSendAlert } from "@/lib/ola/handoff-status"
 
 type IntakeRow = {
   serviceType: string
@@ -154,6 +154,15 @@ export default function DoctorIntakesPage() {
                   <Badge variant="secondary">{formatPaymentStatus(intake.paymentStatus)}</Badge>
                   {intake.serviceType === "weight_loss" &&
                   weightLossIntakeNeedsOlaSendAlert(intake.status, intake.partnerStatus, intake.partnerCaseId) ? (
+                    <Badge variant="destructive">Not sent to Ola</Badge>
+                  ) : null}
+                  {intake.serviceType === "mens_health" &&
+                  edIntakeNeedsOlaSendAlert(
+                    intake.status,
+                    intake.partnerStatus,
+                    intake.partnerCaseId,
+                    intake.treatmentLabel
+                  ) ? (
                     <Badge variant="destructive">Not sent to Ola</Badge>
                   ) : null}
                   <Button asChild size="sm">

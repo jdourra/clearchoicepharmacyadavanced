@@ -72,7 +72,7 @@ export const ED_PRODUCT_CONTENT: Record<string, EdProductContent> = {
     benefits: [
       "Dual PDE5 pathway support",
       "Fast onset plus extended window",
-      "Physician-customized strengths",
+      "60 mg / 12 mg or 110 mg / 22 mg",
       "Pharmacy-compounded in one troche",
     ],
     kitIncludes: [
