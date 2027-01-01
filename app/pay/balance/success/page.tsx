@@ -3,6 +3,7 @@ import Link from "next/link"
 import { CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { syncBalanceRequestFromStripe } from "@/lib/patient-balance"
 
 export const metadata: Metadata = {
   title: "Payment received",
@@ -15,6 +16,13 @@ export default async function BalancePaySuccessPage({
   searchParams: Promise<{ request?: string }>
 }) {
   const { request } = await searchParams
+  const synced = request
+    ? await syncBalanceRequestFromStripe(request).catch((error) => {
+        console.error("[pay/balance/success] payment sync failed:", error)
+        return null
+      })
+    : null
+  const intakeInvoice = Boolean(synced?.description.match(/\bCCR-[A-Z0-9-]+\b/i))
 
   return (
     <div className="min-h-screen bg-muted/30 flex items-center justify-center p-4">
@@ -28,7 +36,14 @@ export default async function BalancePaySuccessPage({
             Thank you. Your payment to Clear Choice Pharmacy was submitted successfully.
             {request ? ` Reference: ${request}` : null}
           </p>
-          <p>A receipt may also appear on your card statement from Stripe.</p>
+          {intakeInvoice ? (
+            <p>
+              A receipt will be emailed to you. A clinician licensed in your state will review the
+              intake.
+            </p>
+          ) : (
+            <p>A receipt may also appear on your card statement from Stripe.</p>
+          )}
           <Button asChild className="w-full">
             <Link href="/">Return to Clear Choice Pharmacy</Link>
           </Button>

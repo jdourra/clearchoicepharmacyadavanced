@@ -6,8 +6,11 @@ import type { ClinicalProgramSubmission, PortalPrescription } from "@/lib/patien
 import { formatPaymentStatus } from "@/lib/intake-payment-status"
 import {
   canPatientReorderWeightLoss,
+  reorderNeedsPayment,
+  weightLossReorderHoldAmount,
   weightLossReorderSummary,
 } from "@/lib/patient-glp-reorder"
+import { requiresSyncVisit } from "@/lib/us-states"
 import { PENDING_INTAKE_STATUSES } from "@/lib/telehealth/intake-registry"
 
 function weightLossCanReorder(rows: Record<string, unknown>[], row: Record<string, unknown>): boolean {
@@ -74,12 +77,22 @@ export async function GET(request: Request) {
       ).catch(() => []),
       sql(
         `SELECT id, status, selected_program, selected_billing_plan, selected_dose_tier,
-                additional_concerns, payment_status, created_at
+                additional_concerns, payment_status, created_at, state, reorder_of_id,
+                stripe_payment_intent_id, billing_kit_count
          FROM weight_loss_intake
          ${intakeMatchSql}
          ORDER BY created_at DESC`,
         [patientId, email]
-      ).catch(() => []),
+      ).catch(() =>
+        sql(
+          `SELECT id, status, selected_program, selected_billing_plan, selected_dose_tier,
+                  additional_concerns, payment_status, created_at
+           FROM weight_loss_intake
+           ${intakeMatchSql}
+           ORDER BY created_at DESC`,
+          [patientId, email]
+        ).catch(() => [])
+      ),
       sql(
         `SELECT id, status, selected_package, selected_package_title, preferred_date, preferred_time_window, created_at
          FROM iv_booking_requests
@@ -162,6 +175,10 @@ export async function GET(request: Request) {
           href: "/weight-loss",
           canReorder: weightLossCanReorder(weightLossRows, row),
           reorderSummary: weightLossReorderSummary(row),
+          reorderHoldAmount: weightLossReorderHoldAmount(row),
+          reorderState: row.state != null ? String(row.state) : undefined,
+          reorderNeedsVideoVisit: requiresSyncVisit(row.state),
+          needsReorderPayment: reorderNeedsPayment(row),
         })
       ),
       ...ivRows.map((row: Record<string, unknown>) => ({

@@ -47,6 +47,7 @@ import {
   type WeightLossDiabetesStatus,
 } from "@/lib/weight-loss-approval-note"
 import type { ClinicalRxPayload } from "@/lib/clinical-prescription-types"
+import type { PatientBalanceRequest } from "@/lib/patient-balance-types"
 import { ExternalLink, ChevronDown, Loader2, Printer, Mail } from "lucide-react"
 import {
   Collapsible,
@@ -218,6 +219,12 @@ export function AdminIntakeDetailView({
   const [confirmingZelle, setConfirmingZelle] = useState(false)
   const [sendingOla, setSendingOla] = useState(false)
   const [sendingReceipt, setSendingReceipt] = useState(false)
+  const [sendingInvoice, setSendingInvoice] = useState(false)
+  const [invoiceAmount, setInvoiceAmount] = useState<number | null>(null)
+  const [invoiceReason, setInvoiceReason] = useState<string | null>(null)
+  const [invoiceCanSend, setInvoiceCanSend] = useState(false)
+  const [invoiceUnpaid, setInvoiceUnpaid] = useState(false)
+  const [invoiceRequests, setInvoiceRequests] = useState<PatientBalanceRequest[]>([])
   const [receiptSentAt, setReceiptSentAt] = useState<string | null>(
     detail.receipt_sent_at ? String(detail.receipt_sent_at) : null
   )
@@ -292,6 +299,32 @@ export function AdminIntakeDetailView({
       })
       .catch(() => {})
   }, [])
+
+  useEffect(() => {
+    if (portal !== "admin") return
+    let active = true
+    staffAuthFetch(`/api/admin/intakes/${serviceType}/${id}/invoice`)
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}))
+        if (!active) return
+        if (!res.ok) {
+          setInvoiceCanSend(false)
+          setInvoiceReason(typeof data.error === "string" ? data.error : "Could not load the invoice.")
+          return
+        }
+        setInvoiceCanSend(data.canSend === true)
+        setInvoiceUnpaid(data.unpaid === true)
+        setInvoiceAmount(typeof data.amount === "number" ? data.amount : null)
+        setInvoiceReason(typeof data.reason === "string" ? data.reason : null)
+        setInvoiceRequests(Array.isArray(data.requests) ? data.requests : [])
+      })
+      .catch(() => {
+        if (active) setInvoiceReason("Could not load the invoice.")
+      })
+    return () => {
+      active = false
+    }
+  }, [portal, serviceType, id])
 
   const patientName = `${detail.first_name ?? ""} ${detail.last_name ?? ""}`.trim()
   const layout = buildIntakeReviewLayout(
@@ -416,6 +449,33 @@ export function AdminIntakeDetailView({
       setError(err instanceof Error ? err.message : "Could not send this intake")
     } finally {
       setSendingOla(false)
+    }
+  }
+
+  const sendInvoice = async () => {
+    setSendingInvoice(true)
+    setError("")
+    setReviewMessage("")
+    try {
+      const res = await staffAuthFetch(`/api/admin/intakes/${serviceType}/${id}/invoice`, {
+        method: "POST",
+      })
+      const result = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error(typeof result.error === "string" ? result.error : "Could not send the invoice.")
+      }
+      if (result.request) {
+        setInvoiceRequests((current) => [result.request as PatientBalanceRequest, ...current])
+      }
+      setReviewMessage(
+        result.emailSent
+          ? `Invoice emailed for $${Number(result.amount).toFixed(2)}.`
+          : `Invoice created for $${Number(result.amount).toFixed(2)}, but the email failed: ${result.emailError || "unknown error"}.`
+      )
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send the invoice.")
+    } finally {
+      setSendingInvoice(false)
     }
   }
 
@@ -938,6 +998,51 @@ export function AdminIntakeDetailView({
                         <p className="text-xs text-muted-foreground">
                           Sends this paid tadalafil or combination intake to the clinician network.
                         </p>
+                      </div>
+                    ) : null}
+                    {portal === "admin" && (invoiceUnpaid || invoiceRequests.length > 0) ? (
+                      <div className="mt-3 rounded-md border p-3 space-y-2">
+                        <p className="text-sm font-medium">Unpaid invoice</p>
+                        {invoiceAmount != null ? (
+                          <p className="text-sm">
+                            Amount due: <strong>${invoiceAmount.toFixed(2)}</strong>
+                          </p>
+                        ) : null}
+                        {invoiceRequests.length > 0 ? (
+                          <div className="space-y-1">
+                            {invoiceRequests.map((request) => (
+                              <p key={request.id} className="text-xs text-muted-foreground">
+                                {request.status === "paid" ? "Paid" : "Sent"} ${request.amount.toFixed(2)} ·{" "}
+                                {new Date(request.createdAt).toLocaleString()}
+                                {request.paymentUrl ? (
+                                  <>
+                                    {" · "}
+                                    <a
+                                      href={request.paymentUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="text-primary underline-offset-2 hover:underline"
+                                    >
+                                      Open payment link
+                                    </a>
+                                  </>
+                                ) : null}
+                              </p>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-xs text-muted-foreground">No invoice has been sent for this order yet.</p>
+                        )}
+                        {invoiceCanSend ? (
+                          <Button type="button" disabled={sendingInvoice} onClick={() => void sendInvoice()}>
+                            {sendingInvoice ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Mail className="h-4 w-4 mr-2" />}
+                            {invoiceRequests.some((request) => request.status === "pending")
+                              ? "Send invoice again"
+                              : "Send invoice"}
+                          </Button>
+                        ) : invoiceReason ? (
+                          <p className="text-xs text-muted-foreground">{invoiceReason}</p>
+                        ) : null}
                       </div>
                     ) : null}
                     {canConfirmZelle ? (

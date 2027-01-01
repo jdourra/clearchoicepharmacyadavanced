@@ -21,6 +21,12 @@ export interface ClinicalProgramSubmission {
   /** Present on a fulfilled GLP order the patient can reorder without a new intake. */
   canReorder?: boolean
   reorderSummary?: string
+  /** Card hold amount for a reorder of this order, or for an unpaid reorder. */
+  reorderHoldAmount?: number
+  reorderState?: string
+  reorderNeedsVideoVisit?: boolean
+  /** Unpaid reorder that still needs the same card hold as a new intake. */
+  needsReorderPayment?: boolean
 }
 
 export interface PortalPrescription {

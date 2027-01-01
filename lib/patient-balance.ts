@@ -130,6 +130,8 @@ export async function createAndEmailBalanceRequest(params: {
   amountDollars: number
   description: string
   staffId?: string | null
+  intakeId?: string | null
+  serviceType?: string | null
 }): Promise<{ request: PatientBalanceRequest; emailSent: boolean; emailError?: string }> {
   if (!isStripeConfigured()) {
     throw new Error("Stripe is not configured on this server.")
@@ -156,14 +158,41 @@ export async function createAndEmailBalanceRequest(params: {
     cancelUrl: `${SITE_URL}/pay/balance/cancel?request=${encodeURIComponent(id)}`,
   })
 
-  const rows = await sql(
-    `INSERT INTO patient_balance_requests (
-      id, patient_id, amount_cents, description, status,
-      stripe_checkout_session_id, payment_url, emailed_to, created_by_staff_id
-    ) VALUES ($1, $2, $3, $4, 'pending', $5, $6, $7, $8)
-    RETURNING *`,
-    [id, params.patientId, amountCents, description, sessionId, url, email, params.staffId || null]
-  )
+  await sql(`ALTER TABLE patient_balance_requests ADD COLUMN IF NOT EXISTS intake_id TEXT`, []).catch(() => [])
+  await sql(`ALTER TABLE patient_balance_requests ADD COLUMN IF NOT EXISTS service_type TEXT`, []).catch(() => [])
+
+  let rows: Record<string, unknown>[]
+  try {
+    rows = await sql(
+      `INSERT INTO patient_balance_requests (
+        id, patient_id, amount_cents, description, status,
+        stripe_checkout_session_id, payment_url, emailed_to, created_by_staff_id,
+        intake_id, service_type
+      ) VALUES ($1, $2, $3, $4, 'pending', $5, $6, $7, $8, $9, $10)
+      RETURNING *`,
+      [
+        id,
+        params.patientId,
+        amountCents,
+        description,
+        sessionId,
+        url,
+        email,
+        params.staffId || null,
+        params.intakeId?.trim() || null,
+        params.serviceType?.trim() || null,
+      ]
+    )
+  } catch {
+    rows = await sql(
+      `INSERT INTO patient_balance_requests (
+        id, patient_id, amount_cents, description, status,
+        stripe_checkout_session_id, payment_url, emailed_to, created_by_staff_id
+      ) VALUES ($1, $2, $3, $4, 'pending', $5, $6, $7, $8)
+      RETURNING *`,
+      [id, params.patientId, amountCents, description, sessionId, url, email, params.staffId || null]
+    )
+  }
 
   const request = mapRequest(rows[0] as Record<string, unknown>)
   const amountLabel = `$${(amountCents / 100).toFixed(2)}`
@@ -218,17 +247,17 @@ export async function markBalanceRequestPaidFromSession(
 
   if (!existing[0]) return false
   const row = existing[0] as Record<string, unknown>
-  if (String(row.status) === "paid") return true
-
-  await sql(
-    `UPDATE patient_balance_requests
-     SET status = 'paid',
-         stripe_payment_intent_id = COALESCE($2, stripe_payment_intent_id),
-         paid_at = NOW(),
-         updated_at = NOW()
-     WHERE id = $1`,
-    [requestId, paymentIntentId]
-  )
+  if (String(row.status) !== "paid") {
+    await sql(
+      `UPDATE patient_balance_requests
+       SET status = 'paid',
+           stripe_payment_intent_id = COALESCE($2, stripe_payment_intent_id),
+           paid_at = NOW(),
+           updated_at = NOW()
+       WHERE id = $1`,
+      [requestId, paymentIntentId]
+    )
+  }
 
   const existingLedger = await sql(
     `SELECT id FROM patient_payment_ledger WHERE source = 'balance_request' AND source_id = $1 LIMIT 1`,
@@ -252,6 +281,18 @@ export async function markBalanceRequestPaidFromSession(
     )
   }
 
+  const { fulfillPaidIntakeInvoice } = await import("@/lib/intake-invoice-paid")
+  await fulfillPaidIntakeInvoice({
+    requestId,
+    patientId: String(row.patient_id),
+    description: String(row.description ?? ""),
+    intakeId: row.intake_id != null ? String(row.intake_id) : null,
+    serviceType: row.service_type != null ? String(row.service_type) : null,
+    stripePaymentIntentId: paymentIntentId,
+  }).catch((error) => {
+    console.error("[balance] intake fulfillment after payment failed:", error)
+  })
+
   return true
 }
 
@@ -260,8 +301,23 @@ export async function syncBalanceRequestFromStripe(requestId: string): Promise<P
     () => []
   )
   if (!rows[0]) return null
-  const request = mapRequest(rows[0] as Record<string, unknown>)
-  if (request.status === "paid" || !request.stripeCheckoutSessionId || !isStripeConfigured()) {
+  const row = rows[0] as Record<string, unknown>
+  const request = mapRequest(row)
+  if (request.status === "paid") {
+    const { fulfillPaidIntakeInvoice } = await import("@/lib/intake-invoice-paid")
+    await fulfillPaidIntakeInvoice({
+      requestId,
+      patientId: String(row.patient_id),
+      description: String(row.description ?? ""),
+      intakeId: row.intake_id != null ? String(row.intake_id) : null,
+      serviceType: row.service_type != null ? String(row.service_type) : null,
+      stripePaymentIntentId: request.stripePaymentIntentId,
+    }).catch((error) => {
+      console.error("[balance] intake fulfillment after paid sync failed:", error)
+    })
+    return request
+  }
+  if (!request.stripeCheckoutSessionId || !isStripeConfigured()) {
     return request
   }
 

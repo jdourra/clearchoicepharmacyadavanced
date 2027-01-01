@@ -296,7 +296,12 @@ export function PatientPortalContent() {
             </TabsContent>
 
             <TabsContent value="orders">
-              <OrdersTab orders={orders} clinicalPrograms={clinicalPrograms} onReordered={reloadPortal} />
+              <OrdersTab
+                orders={orders}
+                clinicalPrograms={clinicalPrograms}
+                patientEmail={user?.email || ""}
+                onReordered={reloadPortal}
+              />
             </TabsContent>
 
             <TabsContent value="messages">
@@ -316,7 +321,11 @@ export function PatientPortalContent() {
             </TabsContent>
 
             <TabsContent value="programs">
-              <ProgramsTab programs={clinicalPrograms} onReordered={reloadPortal} />
+              <ProgramsTab
+                programs={clinicalPrograms}
+                patientEmail={user?.email || ""}
+                onReordered={reloadPortal}
+              />
             </TabsContent>
 
             <TabsContent value="therapy">
@@ -420,10 +429,12 @@ function orderAcceptsPayment(order: Order): boolean {
 function OrdersTab({
   orders,
   clinicalPrograms,
+  patientEmail,
   onReordered,
 }: {
   orders: Order[]
   clinicalPrograms: ClinicalProgramSubmission[]
+  patientEmail: string
   onReordered: () => void
 }) {
   if (orders.length === 0 && clinicalPrograms.length === 0) {
@@ -487,16 +498,38 @@ function OrdersTab({
                     </div>
                   </div>
                   {program.type === "weight_loss" &&
-                    program.paymentStatus === "awaiting_pharmacy" && (
+                    program.paymentStatus === "awaiting_pharmacy" &&
+                    !program.needsReorderPayment && (
                       <p className="text-sm text-muted-foreground mt-4">
                         {weightLossPaymentPatientNote()} If treatment is approved, RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which ships your medication.
                       </p>
                     )}
+                  {program.needsReorderPayment && (
+                    <p className="text-sm text-muted-foreground mt-4">
+                      This reorder is waiting for the same card hold used on a new intake. The hold is charged only if a clinician approves.
+                    </p>
+                  )}
                   <div className="mt-2 flex flex-wrap items-center gap-3">
                     {program.canReorder ? (
                       <GlpReorderButton
                         intakeId={program.id}
                         summary={program.reorderSummary}
+                        email={patientEmail}
+                        holdAmount={program.reorderHoldAmount ?? 0}
+                        state={program.reorderState}
+                        needsVideoVisit={program.reorderNeedsVideoVisit}
+                        onReordered={onReordered}
+                      />
+                    ) : null}
+                    {program.needsReorderPayment ? (
+                      <GlpReorderButton
+                        intakeId={program.id}
+                        summary={program.reorderSummary}
+                        email={patientEmail}
+                        holdAmount={program.reorderHoldAmount ?? 0}
+                        state={program.reorderState}
+                        needsVideoVisit={program.reorderNeedsVideoVisit}
+                        payExisting
                         onReordered={onReordered}
                       />
                     ) : null}
@@ -657,9 +690,11 @@ function PrescriptionsTab({ prescriptions }: { prescriptions: PortalPrescription
 
 function ProgramsTab({
   programs,
+  patientEmail,
   onReordered,
 }: {
   programs: ClinicalProgramSubmission[]
+  patientEmail: string
   onReordered: () => void
 }) {
   if (programs.length === 0) {
@@ -712,9 +747,16 @@ function ProgramsTab({
                   )}
                 </div>
               </div>
-              {program.type === "weight_loss" && program.paymentStatus === "awaiting_pharmacy" && (
+              {program.type === "weight_loss" &&
+                program.paymentStatus === "awaiting_pharmacy" &&
+                !program.needsReorderPayment && (
                 <p className="text-sm text-muted-foreground mt-4">
                   {weightLossPaymentPatientNote()} If treatment is approved, RxAve routes the prescription to a compounding pharmacy licensed to dispense in the patient's state, which ships your medication.
+                </p>
+              )}
+              {program.needsReorderPayment && (
+                <p className="text-sm text-muted-foreground mt-4">
+                  This reorder is waiting for the same card hold used on a new intake. The hold is charged only if a clinician approves.
                 </p>
               )}
               <p className="text-sm text-muted-foreground mt-4">
@@ -725,6 +767,22 @@ function ProgramsTab({
                   <GlpReorderButton
                     intakeId={program.id}
                     summary={program.reorderSummary}
+                    email={patientEmail}
+                    holdAmount={program.reorderHoldAmount ?? 0}
+                    state={program.reorderState}
+                    needsVideoVisit={program.reorderNeedsVideoVisit}
+                    onReordered={onReordered}
+                  />
+                ) : null}
+                {program.needsReorderPayment ? (
+                  <GlpReorderButton
+                    intakeId={program.id}
+                    summary={program.reorderSummary}
+                    email={patientEmail}
+                    holdAmount={program.reorderHoldAmount ?? 0}
+                    state={program.reorderState}
+                    needsVideoVisit={program.reorderNeedsVideoVisit}
+                    payExisting
                     onReordered={onReordered}
                   />
                 ) : null}

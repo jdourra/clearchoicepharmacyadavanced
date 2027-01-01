@@ -18,12 +18,16 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => ({}))
     const intakeId = typeof body.intakeId === "string" ? body.intakeId : ""
     const note = typeof body.note === "string" ? body.note : ""
+    const stripePaymentIntentId =
+      typeof body.stripePaymentIntentId === "string" ? body.stripePaymentIntentId : ""
 
     const result = await createWeightLossReorder({
       patientId: String(patients[0].id),
       email: String(patients[0].email),
       sourceIntakeId: intakeId,
       note,
+      stripePaymentIntentId,
+      visit: body.visit,
     })
 
     return NextResponse.json({
@@ -33,7 +37,11 @@ export async function POST(request: Request) {
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not submit the reorder."
-    const status = /not found|not ready|already waiting|Choose the order|under 2000/.test(message) ? 400 : 500
+    const status = /not found|not ready|already waiting|Choose the order|under 2000|Authorize|card hold|Payment|video visit|reorder price|already used|does not match/.test(
+      message
+    )
+      ? 400
+      : 500
     if (status === 500) console.error("[patient-portal/reorder]", error)
     return NextResponse.json({ error: message }, { status })
   }
