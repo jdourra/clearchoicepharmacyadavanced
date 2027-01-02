@@ -33,15 +33,30 @@ export default function HomePage() {
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-sky-200 mb-3">
               Clear Choice Pharmacy
             </p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance max-w-2xl mb-3 sm:mb-4">
-              <span className="block text-sky-300">Online <span className="whitespace-nowrap">GLP-1</span> Weight Loss</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-balance max-w-5xl mb-3 sm:mb-4">
+              <span className="block text-sky-300">Compounded Tirzepatide Online</span>
               <span className="block mt-1 text-white font-bold leading-tight">
-                Semaglutide &amp; Tirzepatide
+                Affordable Weight Loss. All-Inclusive Pricing.
               </span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-200 text-balance max-w-xl mb-6 sm:mb-8 leading-relaxed">
-              Affordable, provider-guided weight loss with compounded semaglutide or tirzepatide. Starting at $134/month with telehealth and shipping included. No insurance required
+            <p className="text-base sm:text-lg text-slate-200 text-balance max-w-2xl mb-4 leading-relaxed">
+              Get provider-guided weight loss without insurance. Your price includes medication, medical evaluation, injection supplies, and shipping — with no separate membership fees.
             </p>
+            <ul className="flex flex-wrap gap-2 mb-6 sm:mb-8 max-w-2xl">
+              {[
+                "Transparent pricing",
+                "Licensed medical providers",
+                "Shipping included",
+                "No separate membership fees",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs sm:text-sm text-slate-100"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto max-w-md sm:max-w-none">
               <Button
                 asChild
